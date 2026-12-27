@@ -4,7 +4,7 @@
 
 Last updated: December 27, 2026.
 
-These terms cover the use of the **Claude no Discord** extension and the Discord
+These terms cover the use of the **PairCoding** extension and the Discord
 application linked to it, maintained by Antonio Cavalcante. If you do not agree with
 them, do not use the extension.
 

@@ -1,0 +1,20 @@
+name: Suggest an idea / Sugerir uma ideia
+description: An improvement or new feature / Uma melhoria ou recurso novo
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What problem does it solve? / Que problema isso resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How do you picture the solution? / Como você imagina a solução?
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Would any new data be read, stored or shown on Discord? / Algum dado novo seria lido, guardado ou mostrado no Discord?

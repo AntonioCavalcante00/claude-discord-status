@@ -1,117 +1,118 @@
-# Claude no Discord
+# PairCoding
 
-**Português** | [English](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/README.en.md)
+[Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/README.pt-BR.md) | **English**
 
-[![Versão](https://img.shields.io/github/v/release/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/releases)
-[![Último commit](https://img.shields.io/github/last-commit/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/commits/main)
-[![Commits desde a última versão](https://img.shields.io/github/commits-since/AntonioCavalcante00/claude-discord-status/latest)](https://github.com/AntonioCavalcante00/claude-discord-status/commits/main)
-[![Issues abertas](https://img.shields.io/github/issues/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/issues)
-[![Issues resolvidas](https://img.shields.io/github/issues-closed/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/issues?q=is%3Aissue+is%3Aclosed)
-[![Licença](https://img.shields.io/github/license/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/LICENSE)
+[![Release](https://img.shields.io/github/v/release/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/releases)
+[![Last commit](https://img.shields.io/github/last-commit/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/commits/main)
+[![Commits since latest release](https://img.shields.io/github/commits-since/AntonioCavalcante00/claude-discord-status/latest)](https://github.com/AntonioCavalcante00/claude-discord-status/commits/main)
+[![Open issues](https://img.shields.io/github/issues/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/issues)
+[![Closed issues](https://img.shields.io/github/issues-closed/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/issues?q=is%3Aissue+is%3Aclosed)
+[![License](https://img.shields.io/github/license/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/LICENSE)
 
-Extensão para VS Code que mostra no seu status do Discord o que o Claude Code
-está fazendo: pensando, editando, lendo, rodando um comando ou esperando você.
+A VS Code extension that shows what Claude Code is doing in your Discord status:
+thinking, editing, reading, running a command or waiting for you.
 
-> Projeto independente, sem vínculo com a Anthropic, o Discord ou a Microsoft.
+> Independent project, not affiliated with Anthropic, Discord or Microsoft.
 
-## O que aparece no Discord
+## What appears on Discord
 
-| Animação | Quando | Texto |
+| Animation | When | Text |
 | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/thinking.gif" width="72" alt="Mascote pensando"> | Pensando | Claude está pensando |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/typing.gif" width="72" alt="Mascote digitando"> | Editando | Claude está escrevendo código |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/reading.gif" width="72" alt="Mascote lendo"> | Lendo ou pesquisando | Claude está analisando o código |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/terminal.gif" width="72" alt="Mascote no terminal"> | Usando o terminal | Claude está rodando um comando |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/waiting.gif" width="72" alt="Mascote esperando"> | Esperando você | Claude está esperando resposta |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/thinking.gif" width="72" alt="Mascot thinking"> | Thinking | Claude is thinking |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/typing.gif" width="72" alt="Mascot typing"> | Editing | Claude is writing code |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/reading.gif" width="72" alt="Mascot reading"> | Reading or searching | Claude is analyzing the code |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/terminal.gif" width="72" alt="Mascot at a terminal"> | Using the terminal | Claude is running a command |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/waiting.gif" width="72" alt="Mascot waiting"> | Waiting for you | Claude is waiting for a reply |
 
-O status também mostra há quanto tempo a sessão está aberta. O nome do arquivo
-e o do projeto só aparecem se você ativar.
+The status also shows how long the session has been open. File and project names
+appear only if you turn them on.
 
-## Requisitos
+## Requirements
 
-- VS Code 1.85 ou mais novo, com o Claude Code.
-- App de desktop do Discord aberto. A versão do navegador não funciona.
-- macOS. A extensão ainda não foi testada no Windows nem no Linux.
+- VS Code 1.85 or later, with Claude Code.
+- The Discord desktop app, running. Discord in the browser does not work.
+- macOS. The extension has not been tested on Windows or Linux yet.
 
-## Como usar
+## Getting started
 
-1. Baixe o `.vsix` da [última versão](https://github.com/AntonioCavalcante00/claude-discord-status/releases/latest).
-2. Com o app do Discord aberto, vá em **Extensões > … > Instalar do VSIX** no VS
-   Code e escolha o arquivo.
-3. Na mensagem que aparece, clique em **Conectar**.
-4. Abra uma sessão nova do Claude Code.
+1. Download the `.vsix` from the [latest release](https://github.com/AntonioCavalcante00/claude-discord-status/releases/latest).
+2. With the Discord app open, go to **Extensions > … > Install from VSIX** in VS
+   Code and choose the file.
+3. Click **Connect** in the message that appears.
+4. Start a new Claude Code session.
 
-Pronto: o status aparece sozinho. Não é preciso criar um aplicativo no Discord
-nem fazer login. Se fechar a mensagem, clique em **Claude:** na barra inferior e
-escolha **Conectar ao Claude Code**.
+That's it: the status shows up by itself. You don't need to create a Discord
+application or log in. If you closed the message, click **Claude:** in the status
+bar and choose **Connect to Claude Code**.
 
-## Configurações
+## Settings
 
-| Opção | Padrão | O que faz |
+| Setting | Default | What it does |
 | --- | --- | --- |
-| `claudeStatus.enabled` | ligado | Publica o status no Discord |
-| `claudeStatus.language` | `auto` | Idioma: `auto` (o do VS Code), `pt` ou `en` |
-| `claudeStatus.showFileName` | desligado | Mostra o nome do arquivo |
-| `claudeStatus.showProjectName` | desligado | Mostra o nome da pasta do projeto |
-| `claudeStatus.hiddenProjects` | vazio | Pastas de projeto que nunca aparecem |
-| `claudeStatus.imageBaseUrl` | este repositório | Endereço das animações; vazio desliga a imagem |
+| `claudeStatus.enabled` | on | Publishes the status to Discord |
+| `claudeStatus.language` | `auto` | Language: `auto` (same as VS Code), `pt` or `en` |
+| `claudeStatus.showFileName` | off | Shows the file name |
+| `claudeStatus.showProjectName` | off | Shows the project folder name |
+| `claudeStatus.hiddenProjects` | empty | Project folders that never appear |
+| `claudeStatus.imageBaseUrl` | this repository | Address of the animations; empty turns images off |
 
-## Se algo não funcionar
+## Troubleshooting
 
-| Barra inferior | O que fazer |
+| Status bar | What to do |
 | --- | --- |
-| não conectado | Escolha **Conectar ao Claude Code** no menu |
-| procurando o Discord | Abra o app de desktop do Discord |
-| ocioso | Abra uma sessão nova do Claude Code e envie uma mensagem |
+| not connected | Choose **Connect to Claude Code** in the menu |
+| looking for Discord | Open the Discord desktop app |
+| idle | Start a new Claude Code session and send a message |
 
-## Privacidade
+## Privacy
 
-Seu código, comandos, prompts e conversas **não são guardados nem enviados**.
-O autor não recebe nenhum dado: não há servidor, conta nem telemetria.
+Your code, commands, prompts and conversations are **never stored or sent**.
+The author receives no data: there is no server, account or telemetry.
 
-Nomes de arquivo e projeto podem revelar um cliente ou uma pessoa. Deixe essas
-opções desligadas em trabalho sigiloso.
+File and project names can reveal a client or a person. Keep those settings off
+for confidential work.
 
-Veja os detalhes e a LGPD em
-[PRIVACIDADE.md](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md).
+See [PRIVACY.md](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACY.md)
+for details.
 
-## Remover
+## Uninstalling
 
-Use **Remover hooks e apagar dados** no menu antes de desinstalar. O VS Code
-também roda essa limpeza depois da desinstalação, ao reiniciar o editor.
+Choose **Remove hooks and delete data** in the menu before uninstalling. VS Code
+also runs this cleanup after the extension is uninstalled, once you restart the
+editor.
 
-## Desenvolvimento
+## Development
 
 ```sh
-npm test          # testes
-npm run gifs      # recria as animações
-npm run package   # gera o .vsix
+npm test          # tests
+npm run gifs      # rebuild the animations
+npm run package   # build the .vsix
 ```
 
-## Contribuir
+## Contributing
 
-Relatos de problemas, ideias e código são bem-vindos. Testes no Windows e no
-Linux ajudam muito. Comece pelo
-[guia de contribuição](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/CONTRIBUTING.md).
+Bug reports, ideas and code are welcome. Testing on Windows and Linux helps a lot.
+Start with the
+[contributing guide](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/CONTRIBUTING.md).
 
-## Licença e créditos
+## License and credits
 
 Copyright (C) 2026 Antonio Cavalcante
 ([AntonioCavalcante00](https://github.com/AntonioCavalcante00)).
 
-Este programa é software livre, sob a
+This program is free software under the
 [GNU GPL](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/LICENSE),
-versão 3 ou, se você preferir, qualquer versão posterior. A licença vale também
-para as animações. Em resumo:
+version 3 or, at your option, any later version. The license also covers the
+animations. In short:
 
-- **Você pode** usar, estudar, modificar e redistribuir, inclusive cobrando.
-- **Se distribuir** uma cópia ou versão modificada, mantenha os avisos de
-  autoria, indique o que mudou, use a mesma licença e ofereça o código-fonte.
-- **Não há garantia:** o programa é fornecido como está.
+- **You may** use, study, modify and redistribute it, even for a fee.
+- **If you distribute** a copy or a modified version, keep the copyright notices,
+  state what you changed, use the same license and offer the source code.
+- **There is no warranty:** the program is provided as is.
 
-Este resumo não substitui o texto da licença, que é o que vale.
+This summary does not replace the license text, which is what applies.
 
-Se publicar uma versão sua, pedimos que use outro nome e outro aplicativo do
-Discord, para ninguém confundir os projetos.
+If you publish your own version, please use a different name and a different
+Discord application, so that nobody confuses the projects.
 
-Claude, Discord e Visual Studio Code são marcas de seus respectivos donos.
+Claude, Discord and Visual Studio Code are trademarks of their respective owners.

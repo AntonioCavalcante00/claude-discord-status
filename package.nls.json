@@ -1,8 +1,8 @@
 {
   "description": "Shows what Claude Code is doing in your Discord status. Unofficial project.",
-  "menu": "Claude no Discord: Options",
-  "connect": "Claude no Discord: Connect to Claude Code",
-  "remove": "Claude no Discord: Remove hooks and delete data",
+  "menu": "PairCoding: Options",
+  "connect": "PairCoding: Connect to Claude Code",
+  "remove": "PairCoding: Remove hooks and delete data",
   "enabled": "Publish the status to Discord.",
   "showFileName": "Show the file name (visible to anyone who can see your profile).",
   "showProjectName": "Show the project folder name (visible to anyone who can see your profile).",

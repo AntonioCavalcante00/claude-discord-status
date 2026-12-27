@@ -1,79 +1,79 @@
-# Como contribuir
+# Contributing
 
-**Português** | [English](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/CONTRIBUTING.en.md)
+[Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/CONTRIBUTING.pt-BR.md) | **English**
 
-Obrigado pelo interesse! Correções, ideias, testes em outros sistemas e melhorias
-nos textos são bem-vindos.
+Thanks for your interest! Fixes, ideas, testing on other systems and better wording
+are all welcome. You can write in Portuguese or English.
 
-## Problemas e ideias
+## Problems and ideas
 
-Abra uma [issue](https://github.com/AntonioCavalcante00/claude-discord-status/issues)
-e escolha o modelo. Veja antes se o assunto já existe. As issues são públicas:
-não inclua senhas, código sigiloso ou nomes de clientes.
+Open an [issue](https://github.com/AntonioCavalcante00/claude-discord-status/issues)
+and pick a template. Check first whether the topic already exists. Issues are
+public: do not include passwords, confidential code or client names.
 
-Para uma mudança grande, abra uma issue antes de programar. Assim combinamos o
-caminho e ninguém perde trabalho.
+For a large change, open an issue before you start coding, so we can agree on the
+approach and nobody's work is wasted.
 
-## Preparar o projeto
+## Setting up
 
-Você precisa do Node.js 20 ou mais novo. Não há dependências para instalar.
+You need Node.js 20 or later. There are no dependencies to install.
 
 ```sh
 git clone https://github.com/AntonioCavalcante00/claude-discord-status.git
 cd claude-discord-status
 npm test
-npm run package   # macOS ou Linux
-code --install-extension claude-discord-status-0.1.0.vsix --force
+npm run package   # macOS or Linux
+code --install-extension claude-discord-status-0.1.1.vsix --force
 ```
 
-Depois, recarregue a janela do VS Code.
+Then reload the VS Code window.
 
-## Organização
+## Layout
 
-| Caminho | O que faz |
+| Path | What it does |
 | --- | --- |
-| `src/extension.js` | Ponto de entrada: menu, barra inferior e atualização do status |
-| `src/hook.js` | Recebe os eventos do Claude Code e grava o estado |
-| `src/setup.js` | Instala e remove os hooks |
-| `src/activity.js` | Escolhe a sessão e monta o texto |
-| `src/discord.js` | Fala com o app do Discord |
-| `src/i18n.js` | Textos em português e inglês |
-| `src/paths.js` | Caminhos dos arquivos usados |
-| `src/uninstall.js` | Limpeza ao desinstalar |
-| `media/` | Animações |
-| `scripts/` | Gera as animações e o `.vsix` |
-| `test/` | Testes |
+| `src/extension.js` | Entry point: menu, status bar and status updates |
+| `src/hook.js` | Receives Claude Code events and records the state |
+| `src/setup.js` | Installs and removes the hooks |
+| `src/activity.js` | Picks the session and builds the text |
+| `src/discord.js` | Talks to the Discord app |
+| `src/i18n.js` | Portuguese and English texts |
+| `src/paths.js` | Paths of the files used |
+| `src/uninstall.js` | Cleanup on uninstall |
+| `media/` | Animations |
+| `scripts/` | Builds the animations and the `.vsix` |
+| `test/` | Tests |
 
-## Enviar uma mudança
+## Sending a change
 
-1. Faça um fork e crie uma branch.
-2. Mantenha a mudança pequena e com um só assunto.
-3. Inclua um teste quando mudar o comportamento.
-4. Se mudar um texto, atualize as versões em português e em inglês.
-5. Rode `npm test` e abra o pull request.
+1. Fork the repository and create a branch.
+2. Keep the change small and about one thing.
+3. Add a test when you change behavior.
+4. If you change a text, update both the Portuguese and English versions.
+5. Run `npm test` and open the pull request.
 
-## Regras do projeto
+## Project rules
 
-- **Privacidade primeiro:** nunca guarde nem envie código, comandos, prompts,
-  conversas ou caminhos completos. Nomes continuam desligados por padrão.
-- **Sem telemetria** e sem servidores.
-- **Sem dependências** novas, a não ser que haja um bom motivo.
-- **O hook não pode atrapalhar o Claude Code:** deve ser rápido e falhar em
-  silêncio.
-- **Sem logos ou mascotes de outras empresas.**
+- **Privacy first:** never store or send code, commands, prompts, conversations or
+  full paths. Names stay off by default.
+- **No telemetry** and no servers.
+- **No new dependencies** without a good reason.
+- **The hook must not get in Claude Code's way:** it has to be fast and fail
+  silently.
+- **No logos or mascots from other companies.**
 
-## Licença e autoria
+## License and authorship
 
-Ao enviar uma contribuição, você concorda em licenciá-la sob a GPL-3.0 ou
-posterior, a mesma licença do projeto. Os direitos autorais continuam seus.
+By sending a contribution, you agree to license it under the GPL-3.0 or later, the
+same license as the project. You keep your copyright.
 
-Envie apenas o que você criou ou tem permissão para compartilhar. Se usar algo de
-outro projeto, indique a origem e a licença, que precisa ser compatível com a
-GPL-3.0. Se usou IA, revise e teste o resultado: a responsabilidade é de quem
-envia.
+Send only what you created or have permission to share. If you use something from
+another project, state its source and license, which must be compatible with the
+GPL-3.0. If you used AI, review and test the result: whoever sends it is
+responsible for it.
 
-## Convivência
+## Conduct
 
-Trate todos com respeito. Ofensas, assédio, discriminação e exposição de dados
-pessoais não são aceitos. O mantenedor pode editar ou remover conteúdo e bloquear
-quem descumprir esta regra.
+Treat everyone with respect. Insults, harassment, discrimination and exposing
+personal data are not accepted. The maintainer may edit or remove content and block
+anyone who breaks this rule.

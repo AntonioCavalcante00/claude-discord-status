@@ -4,7 +4,7 @@
 
 Última atualização: 27 de dezembro de 2026.
 
-Estes termos valem para o uso da extensão **Claude no Discord** e do aplicativo do
+Estes termos valem para o uso da extensão **PairCoding** e do aplicativo do
 Discord ligado a ela, mantidos por Antonio Cavalcante. Se não concordar com eles,
 não use a extensão.
 

@@ -2,9 +2,9 @@
 
 **Português** | [English](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACY.md)
 
-Última atualização: 27 de dezembro de 2026. Vale para a versão 0.1.0.
+Última atualização: 27 de dezembro de 2026. Vale para a versão 0.1.1.
 
-Este documento explica o que a extensão **Claude no Discord** faz com seus
+Este documento explica o que a extensão **PairCoding** faz com seus
 dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
 13.709/2018).
 

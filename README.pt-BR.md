@@ -1,0 +1,117 @@
+# PairCoding
+
+**Português** | [English](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/README.md)
+
+[![Versão](https://img.shields.io/github/v/release/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/releases)
+[![Último commit](https://img.shields.io/github/last-commit/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/commits/main)
+[![Commits desde a última versão](https://img.shields.io/github/commits-since/AntonioCavalcante00/claude-discord-status/latest)](https://github.com/AntonioCavalcante00/claude-discord-status/commits/main)
+[![Issues abertas](https://img.shields.io/github/issues/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/issues)
+[![Issues resolvidas](https://img.shields.io/github/issues-closed/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/issues?q=is%3Aissue+is%3Aclosed)
+[![Licença](https://img.shields.io/github/license/AntonioCavalcante00/claude-discord-status)](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/LICENSE)
+
+Extensão para VS Code que mostra no seu status do Discord o que o Claude Code
+está fazendo: pensando, editando, lendo, rodando um comando ou esperando você.
+
+> Projeto independente, sem vínculo com a Anthropic, o Discord ou a Microsoft.
+
+## O que aparece no Discord
+
+| Animação | Quando | Texto |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/thinking.gif" width="72" alt="Mascote pensando"> | Pensando | Claude está pensando |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/typing.gif" width="72" alt="Mascote digitando"> | Editando | Claude está escrevendo código |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/reading.gif" width="72" alt="Mascote lendo"> | Lendo ou pesquisando | Claude está analisando o código |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/terminal.gif" width="72" alt="Mascote no terminal"> | Usando o terminal | Claude está rodando um comando |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/waiting.gif" width="72" alt="Mascote esperando"> | Esperando você | Claude está esperando resposta |
+
+O status também mostra há quanto tempo a sessão está aberta. O nome do arquivo
+e o do projeto só aparecem se você ativar.
+
+## Requisitos
+
+- VS Code 1.85 ou mais novo, com o Claude Code.
+- App de desktop do Discord aberto. A versão do navegador não funciona.
+- macOS. A extensão ainda não foi testada no Windows nem no Linux.
+
+## Como usar
+
+1. Baixe o `.vsix` da [última versão](https://github.com/AntonioCavalcante00/claude-discord-status/releases/latest).
+2. Com o app do Discord aberto, vá em **Extensões > … > Instalar do VSIX** no VS
+   Code e escolha o arquivo.
+3. Na mensagem que aparece, clique em **Conectar**.
+4. Abra uma sessão nova do Claude Code.
+
+Pronto: o status aparece sozinho. Não é preciso criar um aplicativo no Discord
+nem fazer login. Se fechar a mensagem, clique em **Claude:** na barra inferior e
+escolha **Conectar ao Claude Code**.
+
+## Configurações
+
+| Opção | Padrão | O que faz |
+| --- | --- | --- |
+| `claudeStatus.enabled` | ligado | Publica o status no Discord |
+| `claudeStatus.language` | `auto` | Idioma: `auto` (o do VS Code), `pt` ou `en` |
+| `claudeStatus.showFileName` | desligado | Mostra o nome do arquivo |
+| `claudeStatus.showProjectName` | desligado | Mostra o nome da pasta do projeto |
+| `claudeStatus.hiddenProjects` | vazio | Pastas de projeto que nunca aparecem |
+| `claudeStatus.imageBaseUrl` | este repositório | Endereço das animações; vazio desliga a imagem |
+
+## Se algo não funcionar
+
+| Barra inferior | O que fazer |
+| --- | --- |
+| não conectado | Escolha **Conectar ao Claude Code** no menu |
+| procurando o Discord | Abra o app de desktop do Discord |
+| ocioso | Abra uma sessão nova do Claude Code e envie uma mensagem |
+
+## Privacidade
+
+Seu código, comandos, prompts e conversas **não são guardados nem enviados**.
+O autor não recebe nenhum dado: não há servidor, conta nem telemetria.
+
+Nomes de arquivo e projeto podem revelar um cliente ou uma pessoa. Deixe essas
+opções desligadas em trabalho sigiloso.
+
+Veja os detalhes e a LGPD em
+[PRIVACIDADE.md](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md).
+
+## Remover
+
+Use **Remover hooks e apagar dados** no menu antes de desinstalar. O VS Code
+também roda essa limpeza depois da desinstalação, ao reiniciar o editor.
+
+## Desenvolvimento
+
+```sh
+npm test          # testes
+npm run gifs      # recria as animações
+npm run package   # gera o .vsix
+```
+
+## Contribuir
+
+Relatos de problemas, ideias e código são bem-vindos. Testes no Windows e no
+Linux ajudam muito. Comece pelo
+[guia de contribuição](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/CONTRIBUTING.pt-BR.md).
+
+## Licença e créditos
+
+Copyright (C) 2026 Antonio Cavalcante
+([AntonioCavalcante00](https://github.com/AntonioCavalcante00)).
+
+Este programa é software livre, sob a
+[GNU GPL](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/LICENSE),
+versão 3 ou, se você preferir, qualquer versão posterior. A licença vale também
+para as animações. Em resumo:
+
+- **Você pode** usar, estudar, modificar e redistribuir, inclusive cobrando.
+- **Se distribuir** uma cópia ou versão modificada, mantenha os avisos de
+  autoria, indique o que mudou, use a mesma licença e ofereça o código-fonte.
+- **Não há garantia:** o programa é fornecido como está.
+
+Este resumo não substitui o texto da licença, que é o que vale.
+
+Se publicar uma versão sua, pedimos que use outro nome e outro aplicativo do
+Discord, para ninguém confundir os projetos.
+
+Claude, Discord e Visual Studio Code são marcas de seus respectivos donos.

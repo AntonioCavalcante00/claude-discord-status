@@ -2,9 +2,9 @@
 
 [Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md) | **English**
 
-Last updated: December 27, 2026. Applies to version 0.1.0.
+Last updated: December 27, 2026. Applies to version 0.1.1.
 
-This document explains what the **Claude no Discord** extension does with your
+This document explains what the **PairCoding** extension does with your
 data. It was written with Brazil's General Data Protection Law (LGPD, Law
 13.709/2018) in mind.
 

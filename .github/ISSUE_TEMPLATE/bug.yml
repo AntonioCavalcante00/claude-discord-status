@@ -1,0 +1,34 @@
+name: Report a problem / Relatar um problema
+description: Something does not work as it should / Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Do not include passwords, tokens, confidential code or client names. English or Portuguese is fine.
+
+        As issues são públicas. Não inclua senhas, tokens, código sigiloso ou nomes de clientes.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect? / O que aconteceu e o que você esperava?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Como repetir o problema
+    validations:
+      required: true
+  - type: input
+    id: bar
+    attributes:
+      label: Text in the VS Code status bar / Texto na barra inferior do VS Code
+      placeholder: "Claude: looking for Discord"
+  - type: input
+    id: versions
+    attributes:
+      label: System and versions / Sistema e versões
+      placeholder: macOS 15, VS Code 1.95, PairCoding 0.1.1
+    validations:
+      required: true

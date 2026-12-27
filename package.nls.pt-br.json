@@ -1,8 +1,8 @@
 {
   "description": "Mostra no status do Discord o que o Claude Code está fazendo. Projeto não oficial.",
-  "menu": "Claude no Discord: Opções",
-  "connect": "Claude no Discord: Conectar ao Claude Code",
-  "remove": "Claude no Discord: Remover hooks e apagar dados",
+  "menu": "PairCoding: Opções",
+  "connect": "PairCoding: Conectar ao Claude Code",
+  "remove": "PairCoding: Remover hooks e apagar dados",
   "enabled": "Publicar o status no Discord.",
   "showFileName": "Mostrar o nome do arquivo (visível para quem vê seu perfil).",
   "showProjectName": "Mostrar o nome da pasta do projeto (visível para quem vê seu perfil).",

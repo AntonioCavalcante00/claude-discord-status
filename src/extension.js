@@ -120,7 +120,7 @@ function activate(context) {
       { label: `${text.menuProject}: ${onOff('showProjectName')}`, run: () => set('showProjectName', !config().get('showProjectName')) },
       { label: text.menuRemove, run: removeAll },
     ];
-    (await vscode.window.showQuickPick(items, { title: 'Claude no Discord' }))?.run();
+    (await vscode.window.showQuickPick(items, { title: 'PairCoding' }))?.run();
   }
 
   // Mantém o hook atualizado após atualizar a extensão ou o VS Code.
