@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Antonio Cavalcante
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 const os = require('os');
 const path = require('path');
 

@@ -1,0 +1,85 @@
+# Privacy
+
+[Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md) | **English**
+
+Last updated: December 27, 2026. Applies to version 0.1.0.
+
+This document explains what the **Claude no Discord** extension does with your
+data. It was written with Brazil's General Data Protection Law (LGPD, Law
+13.709/2018) in mind.
+
+## Summary
+
+- Records stay on your computer. The author neither receives nor accesses them.
+- Only the status goes to Discord, and you can turn it off at any time.
+- Code, commands, prompts and conversations are never stored or sent.
+
+## What data is used
+
+| Data | Purpose | Sent to Discord? |
+| --- | --- | --- |
+| State (editing, reading…) | Build the status | Yes |
+| Session start time | Show elapsed time | Yes |
+| Time of last activity | Tell whether the session is still active | No |
+| Claude Code session identifier | Tell sessions apart | No |
+| File name, without its path | Show in the status | Only if you turn it on |
+| Project folder name | Show in the status and hide projects | Only if you turn it on |
+| VS Code process number | Keep two windows from publishing at once | Yes, to the local app |
+| Application ID (the same for everyone) | Identify the application shown | Yes |
+
+Claude Code hands the extension the data for each event, which may contain code,
+commands or messages. It is read in memory, and only the items in the table are
+written to disk. You can check this in `src/hook.js`.
+
+## Where it is kept and for how long
+
+- **Session records:** in `~/.claude-discord-status/`. They are deleted when the
+  session ends. If a session stops unexpectedly, its record may remain until you
+  use the remove option.
+- **Hooks:** in `~/.claude/settings.json`. Before changing that file, the
+  extension saves a copy next to it, `settings.json.claude-status.bak`, with the
+  same contents. The copy is deleted on removal.
+- **Preferences:** in your VS Code settings.
+
+## Who the data is shared with
+
+- **Discord:** receives the status through the app on your computer and shows it
+  to anyone who can see your profile. From then on,
+  [Discord's privacy policy](https://discord.com/privacy) applies.
+- **GitHub:** hosts the animations. Discord fetches them from the address in
+  `claudeStatus.imageBaseUrl`. Leave it empty to use no images.
+
+The extension does not sell data, show ads or use telemetry.
+
+## Your choices
+
+The status starts only after you confirm the connection to Claude Code. After
+that, you can:
+
+- **stop publishing:** turn off **Discord status** in the menu;
+- **hide names:** keep the file and project settings off;
+- **hide a project:** add its folder to `claudeStatus.hiddenProjects`;
+- **see the data:** open the files in `~/.claude-discord-status/`;
+- **delete everything:** choose **Remove hooks and delete data** in the menu and
+  delete the `claudeStatus` entries from your VS Code settings.
+
+## Your rights
+
+The LGPD grants rights such as confirmation, access, correction, deletion and
+withdrawal of consent (art. 18). Because the author does not receive your data,
+the author cannot look it up or delete it: you do that yourself with the options
+above. For data already on Discord, contact Discord.
+
+## Other people's data
+
+File and folder names can identify clients, patients or colleagues. Before turning
+those settings on, make sure you are allowed to share that information. At work,
+follow your company's rules too.
+
+## Questions and changes
+
+Open an issue at
+<https://github.com/AntonioCavalcante00/claude-discord-status/issues>. Issues are
+public: do not include personal data, passwords or confidential code.
+
+Changes to this document are recorded in the repository history.

@@ -1,0 +1,12 @@
+{
+  "description": "Mostra no status do Discord o que o Claude Code está fazendo. Projeto não oficial.",
+  "menu": "Claude no Discord: Opções",
+  "connect": "Claude no Discord: Conectar ao Claude Code",
+  "remove": "Claude no Discord: Remover hooks e apagar dados",
+  "enabled": "Publicar o status no Discord.",
+  "showFileName": "Mostrar o nome do arquivo (visível para quem vê seu perfil).",
+  "showProjectName": "Mostrar o nome da pasta do projeto (visível para quem vê seu perfil).",
+  "hiddenProjects": "Pastas de projeto que nunca aparecem no Discord.",
+  "imageBaseUrl": "Endereço público da pasta com os GIFs (https). O Discord busca a imagem nesse endereço. Deixe vazio para não usar imagem.",
+  "language": "Idioma do menu, das mensagens e do status no Discord. \"auto\" segue o idioma do VS Code."
+}

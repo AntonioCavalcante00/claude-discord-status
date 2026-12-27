@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Antonio Cavalcante
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Gera o .vsix (um zip com manifesto) sem instalar dependências. Usa o `zip`
 // do macOS/Linux. Para publicar no Marketplace, use a ferramenta oficial vsce.
 const fs = require('fs');
@@ -7,8 +10,9 @@ const { execFileSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
 const pkg = require('../package.json');
+const nls = require('../package.nls.json');
 const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'vsix-'));
-for (const item of ['package.json', 'extension.js', 'src', 'media', 'README.md', 'PRIVACIDADE.md', 'LICENSE']) {
+for (const item of ['package.json', 'package.nls.json', 'package.nls.pt-br.json', 'src', 'media', 'README.md', 'README.en.md', 'PRIVACIDADE.md', 'PRIVACY.md', 'CONTRIBUTING.md', 'CONTRIBUTING.en.md', 'LICENSE']) {
   fs.cpSync(path.join(root, item), path.join(stage, 'extension', item), { recursive: true });
 }
 fs.writeFileSync(path.join(stage, '[Content_Types].xml'), `<?xml version="1.0" encoding="utf-8"?>
@@ -22,7 +26,7 @@ fs.writeFileSync(path.join(stage, 'extension.vsixmanifest'), `<?xml version="1.0
 <Metadata>
 <Identity Language="en-US" Id="${pkg.name}" Version="${pkg.version}" Publisher="${pkg.publisher}"/>
 <DisplayName>${pkg.displayName}</DisplayName>
-<Description xml:space="preserve">${pkg.description}</Description>
+<Description xml:space="preserve">${nls.description}</Description>
 <Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="${pkg.engines.vscode}"/>
 <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="ui"/></Properties>
 </Metadata>

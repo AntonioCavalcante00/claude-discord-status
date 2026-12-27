@@ -1,31 +1,34 @@
 {
   "name": "claude-discord-status",
   "displayName": "Claude no Discord",
-  "description": "Mostra no status do Discord o que o Claude Code está fazendo. Projeto não oficial.",
+  "description": "%description%",
   "version": "0.1.0",
   "publisher": "AntonioDev",
   "author": { "name": "Antonio Cavalcante" },
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "repository": { "type": "git", "url": "https://github.com/AntonioCavalcante00/claude-discord-status.git" },
+  "homepage": "https://github.com/AntonioCavalcante00/claude-discord-status#readme",
+  "bugs": { "url": "https://github.com/AntonioCavalcante00/claude-discord-status/issues" },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Other"],
   "extensionKind": ["ui"],
   "activationEvents": ["onStartupFinished"],
-  "main": "./extension.js",
+  "main": "./src/extension.js",
   "contributes": {
     "commands": [
-      { "command": "claudeStatus.menu", "title": "Claude no Discord: Opções" },
-      { "command": "claudeStatus.connect", "title": "Claude no Discord: Conectar ao Claude Code" },
-      { "command": "claudeStatus.remove", "title": "Claude no Discord: Remover hooks e apagar dados" }
+      { "command": "claudeStatus.menu", "title": "%menu%" },
+      { "command": "claudeStatus.connect", "title": "%connect%" },
+      { "command": "claudeStatus.remove", "title": "%remove%" }
     ],
     "configuration": {
       "title": "Claude no Discord",
       "properties": {
-        "claudeStatus.enabled": { "type": "boolean", "default": true, "scope": "application", "description": "Publicar o status no Discord." },
-        "claudeStatus.showFileName": { "type": "boolean", "default": false, "scope": "application", "description": "Mostrar o nome do arquivo (visível para quem vê seu perfil)." },
-        "claudeStatus.showProjectName": { "type": "boolean", "default": false, "scope": "application", "description": "Mostrar o nome da pasta do projeto (visível para quem vê seu perfil)." },
-        "claudeStatus.hiddenProjects": { "type": "array", "items": { "type": "string" }, "default": [], "scope": "application", "description": "Pastas de projeto que nunca aparecem no Discord." },
-        "claudeStatus.imageBaseUrl": { "type": "string", "default": "https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media", "scope": "application", "description": "Endereço público da pasta com os GIFs (https). O Discord busca a imagem nesse endereço. Deixe vazio para não usar imagem." }
+        "claudeStatus.enabled": { "type": "boolean", "default": true, "scope": "application", "description": "%enabled%" },
+        "claudeStatus.language": { "type": "string", "enum": ["auto", "pt", "en"], "default": "auto", "scope": "application", "description": "%language%" },
+        "claudeStatus.showFileName": { "type": "boolean", "default": false, "scope": "application", "description": "%showFileName%" },
+        "claudeStatus.showProjectName": { "type": "boolean", "default": false, "scope": "application", "description": "%showProjectName%" },
+        "claudeStatus.hiddenProjects": { "type": "array", "items": { "type": "string" }, "default": [], "scope": "application", "description": "%hiddenProjects%" },
+        "claudeStatus.imageBaseUrl": { "type": "string", "default": "https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media", "scope": "application", "description": "%imageBaseUrl%" }
       }
     }
   },

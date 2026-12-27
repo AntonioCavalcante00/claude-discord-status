@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Antonio Cavalcante
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Chamado pelo Claude Code a cada evento. Guarda SOMENTE: estado, nome do
 // arquivo, nome da pasta do projeto e horários. Nunca conteúdo, comandos,
 // prompts ou caminhos completos. Arquivo autossuficiente: é copiado para

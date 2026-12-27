@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Antonio Cavalcante
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Desenha o mascote (personagem original) em pixel art e gera os GIFs.
 const fs = require('fs');
 const path = require('path');

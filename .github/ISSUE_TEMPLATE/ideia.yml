@@ -1,0 +1,20 @@
+name: Sugerir uma ideia
+description: Uma melhoria ou recurso novo
+labels: [enhancement]
+body:
+  - type: textarea
+    id: necessidade
+    attributes:
+      label: Que problema isso resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Como você imagina a solução?
+    validations:
+      required: true
+  - type: textarea
+    id: privacidade
+    attributes:
+      label: Algum dado novo seria lido, guardado ou mostrado no Discord?

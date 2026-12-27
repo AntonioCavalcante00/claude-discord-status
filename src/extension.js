@@ -1,9 +1,13 @@
+// Copyright (C) 2026 Antonio Cavalcante
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 const fs = require('fs');
 const vscode = require('vscode');
-const { DATA_DIR, SESSIONS_DIR, LEADER_FILE } = require('./src/paths');
-const { readSessions, pickSession, buildActivity } = require('./src/activity');
-const { DiscordIPC } = require('./src/discord');
-const setup = require('./src/setup');
+const { DATA_DIR, SESSIONS_DIR, LEADER_FILE } = require('./paths');
+const { readSessions, pickSession, buildActivity } = require('./activity');
+const { DiscordIPC } = require('./discord');
+const setup = require('./setup');
+const { TEXTS, pickLanguage } = require('./i18n');
 
 // App do Discord usado por todos. É um identificador público, não uma senha.
 const CLIENT_ID = '1586574038958866444';
@@ -22,6 +26,8 @@ function activate(context) {
   bar.show();
 
   const config = () => vscode.workspace.getConfiguration('claudeStatus');
+  const language = () => pickLanguage(config().get('language'), vscode.env.language);
+  const t = () => TEXTS[language()];
   const say = (text) => { bar.text = `$(broadcast) Claude: ${text}`; };
 
   // Só uma janela do VS Code publica: a última que teve foco.
@@ -53,10 +59,10 @@ function activate(context) {
 
   async function tick() {
     const options = config();
-    if (!options.get('enabled')) { disconnect(); return say('desligado'); }
-    if (!setup.isInstalled()) return say('não conectado');
+    if (!options.get('enabled')) { disconnect(); return say(t().off); }
+    if (!setup.isInstalled()) return say(t().notConnected);
     if (!client) await connect();
-    if (!client?.ready) return say('procurando o Discord');
+    if (!client?.ready) return say(t().searching);
 
     const activity = isLeader()
       ? buildActivity(pickSession(readSessions(SESSIONS_DIR)), {
@@ -64,9 +70,10 @@ function activate(context) {
         showProjectName: options.get('showProjectName'),
         hiddenProjects: options.get('hiddenProjects'),
         imageBaseUrl: options.get('imageBaseUrl'),
+        language: language(),
       })
       : null;
-    say(activity ? 'no Discord' : 'ocioso');
+    say(activity ? t().active : t().idle);
 
     const json = JSON.stringify(activity);
     if (json !== lastSent && Date.now() - lastSentAt >= MIN_SEND_GAP && client.setActivity(activity)) {
@@ -78,22 +85,18 @@ function activate(context) {
   const set = (key, value) => config().update(key, value, vscode.ConfigurationTarget.Global);
 
   async function connectClaude() {
+    const text = t();
     const answer = await vscode.window.showInformationMessage(
-      'Conectar ao Claude Code?',
-      {
-        modal: true,
-        detail: 'A extensão vai adicionar hooks em ~/.claude/settings.json (com cópia de segurança). ' +
-          'Ela anota neste computador só o estado, o nome do arquivo, o nome da pasta do projeto e horários. ' +
-          'Nunca código, comandos ou conversas. Os nomes só aparecem no Discord se você ativar.',
-      },
-      'Conectar',
+      text.askTitle,
+      { modal: true, detail: text.askDetail },
+      text.askButton,
     );
-    if (answer !== 'Conectar') return;
+    if (answer !== text.askButton) return;
     try {
       setup.install();
-      vscode.window.showInformationMessage('Conectado. Abra uma sessão nova do Claude Code.');
+      vscode.window.showInformationMessage(text.connected);
     } catch (error) {
-      vscode.window.showErrorMessage(`Não foi possível conectar: ${error.message}`);
+      vscode.window.showErrorMessage(`${text.connectFailed}: ${error.message}`);
     }
   }
 
@@ -101,20 +104,21 @@ function activate(context) {
     try {
       setup.uninstall();
       disconnect();
-      vscode.window.showInformationMessage('Hooks e dados locais removidos.');
+      vscode.window.showInformationMessage(t().removed);
     } catch (error) {
-      vscode.window.showErrorMessage(`Não foi possível remover: ${error.message}`);
+      vscode.window.showErrorMessage(`${t().removeFailed}: ${error.message}`);
     }
   }
 
   async function menu() {
-    const onOff = (key) => (config().get(key) ? 'ligado' : 'desligado');
+    const text = t();
+    const onOff = (key) => (config().get(key) ? text.on : text.off);
     const items = [
-      { label: 'Conectar ao Claude Code', run: connectClaude },
-      { label: `Status no Discord: ${onOff('enabled')}`, run: () => set('enabled', !config().get('enabled')) },
-      { label: `Mostrar nome do arquivo: ${onOff('showFileName')}`, run: () => set('showFileName', !config().get('showFileName')) },
-      { label: `Mostrar nome do projeto: ${onOff('showProjectName')}`, run: () => set('showProjectName', !config().get('showProjectName')) },
-      { label: 'Remover hooks e apagar dados', run: removeAll },
+      { label: text.menuConnect, run: connectClaude },
+      { label: `${text.menuStatus}: ${onOff('enabled')}`, run: () => set('enabled', !config().get('enabled')) },
+      { label: `${text.menuFile}: ${onOff('showFileName')}`, run: () => set('showFileName', !config().get('showFileName')) },
+      { label: `${text.menuProject}: ${onOff('showProjectName')}`, run: () => set('showProjectName', !config().get('showProjectName')) },
+      { label: text.menuRemove, run: removeAll },
     ];
     (await vscode.window.showQuickPick(items, { title: 'Claude no Discord' }))?.run();
   }

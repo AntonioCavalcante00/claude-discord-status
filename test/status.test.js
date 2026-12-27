@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Antonio Cavalcante
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -45,11 +48,12 @@ test('sessão ocupada vence a parada; antigas expiram; SessionEnd apaga', () => 
 test('instala e remove sem mexer no que já existia', () => {
   const settingsFile = path.join(tmp, 'settings.json');
   const original = { model: 'x', hooks: { Stop: [{ hooks: [{ type: 'command', command: 'echo meu' }] }] } };
-  fs.writeFileSync(settingsFile, JSON.stringify(original));
+  fs.writeFileSync(settingsFile, JSON.stringify(original), { mode: 0o600 });
   setup.install({ settingsFile });
   setup.install({ settingsFile });
   const installed = JSON.parse(fs.readFileSync(settingsFile));
   assert.strictEqual(installed.hooks.Stop.length, 2);
+  assert.strictEqual(fs.statSync(settingsFile).mode & 0o777, 0o600);
 
   // Executa o comando instalado exatamente como o Claude Code faria.
   const command = installed.hooks.PreToolUse[0].hooks[0].command;
@@ -92,4 +96,20 @@ test('conversa com um Discord falso', { skip: process.platform === 'win32' }, as
   client.close();
   server.close();
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('idiomas: mesmos textos nos dois e escolha automática', () => {
+  const { TEXTS, pickLanguage } = require('../src/i18n');
+  assert.deepStrictEqual(Object.keys(TEXTS.en).sort(), Object.keys(TEXTS.pt).sort());
+  assert.deepStrictEqual(Object.keys(TEXTS.en.verbs).sort(), Object.keys(TEXTS.pt.verbs).sort());
+  assert.deepStrictEqual(['pt-br', 'en', 'fr'].map((l) => pickLanguage('auto', l)), ['pt', 'en', 'en']);
+  assert.strictEqual(pickLanguage('en', 'pt-br'), 'en');
+  const session = { state: 'writing', file: 'a.js', project: 'loja', startedAt: 0 };
+  const activity = buildActivity(session, { showFileName: true, showProjectName: true, language: 'en' });
+  assert.deepStrictEqual([activity.details, activity.state], ['Claude is editing a.js', 'Project: loja']);
+  const manifest = fs.readFileSync(path.join(__dirname, '../package.json'), 'utf8');
+  const keys = [...manifest.matchAll(/"%(\w+)%"/g)].map((m) => m[1]).sort();
+  for (const file of ['package.nls.json', 'package.nls.pt-br.json']) {
+    assert.deepStrictEqual(Object.keys(require(`../${file}`)).sort(), keys);
+  }
 });

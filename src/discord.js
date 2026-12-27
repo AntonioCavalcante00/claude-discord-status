@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Antonio Cavalcante
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Cliente mínimo do IPC local do Discord. Não acessa a internet.
 const net = require('net');
 const path = require('path');

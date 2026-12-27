@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Antonio Cavalcante
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Instala e remove os hooks em ~/.claude/settings.json sem tocar no resto.
 const fs = require('fs');
 const path = require('path');
@@ -25,7 +28,9 @@ function writeSettings(file, settings) {
   if (exists && fs.readFileSync(target, 'utf8') === text) return;
   if (exists) fs.copyFileSync(target, `${file}.claude-status.bak`);
   const tmp = `${target}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, text);
+  // O arquivo pode conter chaves: mantém a permissão que ele já tinha.
+  const mode = exists ? fs.statSync(target).mode & 0o777 : 0o600;
+  fs.writeFileSync(tmp, text, { mode });
   fs.renameSync(tmp, target);
 }
 
