@@ -26,18 +26,19 @@ e o do projeto só aparecem se você ativar.
 
 ## Como usar
 
-1. Em <https://discord.com/developers/applications>, crie um aplicativo. O nome
-   dele é o que aparece no status. Copie o **Application ID**.
-2. Instale a extensão e clique em **Claude:** na barra inferior do VS Code.
-3. Escolha **Definir Application ID do Discord** e cole o número.
-4. Escolha **Conectar ao Claude Code** e abra uma sessão nova do Claude.
+1. Instale a extensão no VS Code, com o app do Discord aberto.
+2. Na mensagem que aparece, clique em **Conectar**.
+3. Abra uma sessão nova do Claude Code.
+
+Pronto: o status aparece sozinho. Não é preciso criar um aplicativo no Discord
+nem fazer login. Se fechar a mensagem, clique em **Claude:** na barra inferior e
+escolha **Conectar ao Claude Code**.
 
 ## Configurações
 
 | Opção | Padrão | O que faz |
 | --- | --- | --- |
 | `claudeStatus.enabled` | ligado | Publica o status no Discord |
-| `claudeStatus.clientId` | vazio | Application ID do seu aplicativo |
 | `claudeStatus.showFileName` | desligado | Mostra o nome do arquivo |
 | `claudeStatus.showProjectName` | desligado | Mostra o nome da pasta do projeto |
 | `claudeStatus.hiddenProjects` | vazio | Pastas de projeto que nunca aparecem |
@@ -47,7 +48,6 @@ e o do projeto só aparecem se você ativar.
 
 | Barra inferior | O que fazer |
 | --- | --- |
-| falta o Application ID | Defina o ID pelo menu |
 | não conectado | Escolha **Conectar ao Claude Code** no menu |
 | procurando o Discord | Abra o app de desktop do Discord |
 | ocioso | Abra uma sessão nova do Claude Code e envie uma mensagem |

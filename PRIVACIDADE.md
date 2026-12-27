@@ -23,7 +23,7 @@ dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
 | Nome do arquivo, sem o caminho | Mostrar no status | Só se você ativar |
 | Nome da pasta do projeto | Mostrar no status e ocultar projetos | Só se você ativar |
 | Número do processo do VS Code | Evitar que duas janelas publiquem juntas | Sim, ao app local |
-| Application ID do Discord | Identificar o aplicativo exibido | Sim |
+| Application ID (o mesmo para todos) | Identificar o aplicativo exibido | Sim |
 
 O Claude Code entrega à extensão os dados de cada evento, que podem conter
 trechos de código, comandos ou mensagens. Eles são lidos na memória, e apenas os
@@ -52,8 +52,7 @@ A extensão não vende dados, não exibe anúncios e não usa telemetria.
 
 ## Suas escolhas
 
-O status só começa depois que você define o Application ID e confirma a conexão
-com o Claude Code. Depois disso, você pode:
+O status só começa depois que você confirma a conexão com o Claude Code. Depois disso, você pode:
 
 - **parar de publicar:** desligue **Status no Discord** no menu;
 - **esconder nomes:** deixe desligadas as opções de arquivo e projeto;

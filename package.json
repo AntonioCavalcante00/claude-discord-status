@@ -22,7 +22,6 @@
       "title": "Claude no Discord",
       "properties": {
         "claudeStatus.enabled": { "type": "boolean", "default": true, "scope": "application", "description": "Publicar o status no Discord." },
-        "claudeStatus.clientId": { "type": "string", "default": "", "scope": "application", "description": "Application ID do seu aplicativo no Discord." },
         "claudeStatus.showFileName": { "type": "boolean", "default": false, "scope": "application", "description": "Mostrar o nome do arquivo (visível para quem vê seu perfil)." },
         "claudeStatus.showProjectName": { "type": "boolean", "default": false, "scope": "application", "description": "Mostrar o nome da pasta do projeto (visível para quem vê seu perfil)." },
         "claudeStatus.hiddenProjects": { "type": "array", "items": { "type": "string" }, "default": [], "scope": "application", "description": "Pastas de projeto que nunca aparecem no Discord." },

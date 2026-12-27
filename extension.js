@@ -5,6 +5,8 @@ const { readSessions, pickSession, buildActivity } = require('./src/activity');
 const { DiscordIPC } = require('./src/discord');
 const setup = require('./src/setup');
 
+// App do Discord usado por todos. É um identificador público, não uma senha.
+const CLIENT_ID = '1586574038958866444';
 const TICK = 2000;
 const MIN_SEND_GAP = 4000; // o Discord limita a frequência de atualização
 const RECONNECT = 15000;
@@ -39,10 +41,10 @@ function activate(context) {
 
   const disconnect = () => { client?.close(); client = null; lastSent = 'null'; };
 
-  async function connect(clientId) {
+  async function connect() {
     if (Date.now() - lastAttempt < RECONNECT) return;
     lastAttempt = Date.now();
-    const next = new DiscordIPC(clientId);
+    const next = new DiscordIPC(CLIENT_ID);
     next.on('close', () => { if (client === next) disconnect(); });
     next.on('failure', (message) => console.warn('[claude-status] Discord:', message));
     client = next;
@@ -51,12 +53,9 @@ function activate(context) {
 
   async function tick() {
     const options = config();
-    const clientId = options.get('clientId').trim();
     if (!options.get('enabled')) { disconnect(); return say('desligado'); }
-    if (!/^\d{17,20}$/.test(clientId)) return say('falta o Application ID');
     if (!setup.isInstalled()) return say('não conectado');
-    if (client && client.clientId !== clientId) disconnect();
-    if (!client) await connect(clientId);
+    if (!client) await connect();
     if (!client?.ready) return say('procurando o Discord');
 
     const activity = isLeader()
@@ -108,20 +107,10 @@ function activate(context) {
     }
   }
 
-  async function setClientId() {
-    const value = await vscode.window.showInputBox({
-      prompt: 'Application ID (discord.com/developers/applications)',
-      value: config().get('clientId'),
-      validateInput: (v) => (/^\d{17,20}$/.test(v.trim()) ? null : 'São só números, de 17 a 20 dígitos'),
-    });
-    if (value) await set('clientId', value.trim());
-  }
-
   async function menu() {
     const onOff = (key) => (config().get(key) ? 'ligado' : 'desligado');
     const items = [
       { label: 'Conectar ao Claude Code', run: connectClaude },
-      { label: 'Definir Application ID do Discord', run: setClientId },
       { label: `Status no Discord: ${onOff('enabled')}`, run: () => set('enabled', !config().get('enabled')) },
       { label: `Mostrar nome do arquivo: ${onOff('showFileName')}`, run: () => set('showFileName', !config().get('showFileName')) },
       { label: `Mostrar nome do projeto: ${onOff('showProjectName')}`, run: () => set('showProjectName', !config().get('showProjectName')) },
@@ -134,7 +123,14 @@ function activate(context) {
   if (setup.isInstalled()) {
     try { setup.install(); } catch (error) { console.warn('[claude-status]', error.message); }
   }
-  if (vscode.window.state.focused) claimLeader();
+  // Na primeira vez, oferece a conexão sozinho. Depois, só pelo menu.
+  const offerOnce = () => {
+    if (setup.isInstalled() || context.globalState.get('offered')) return;
+    context.globalState.update('offered', true);
+    connectClaude();
+  };
+  const onFocus = () => { claimLeader(); offerOnce(); };
+  if (vscode.window.state.focused) onFocus();
 
   let running = false;
   const timer = setInterval(async () => {
@@ -147,7 +143,7 @@ function activate(context) {
   context.subscriptions.push(
     bar,
     { dispose: () => { clearInterval(timer); disconnect(); } },
-    vscode.window.onDidChangeWindowState((state) => { if (state.focused) claimLeader(); }),
+    vscode.window.onDidChangeWindowState((state) => { if (state.focused) onFocus(); }),
     vscode.commands.registerCommand('claudeStatus.menu', menu),
     vscode.commands.registerCommand('claudeStatus.connect', connectClaude),
     vscode.commands.registerCommand('claudeStatus.remove', removeAll),
