@@ -8,7 +8,7 @@ const { execFileSync } = require('child_process');
 const root = path.join(__dirname, '..');
 const pkg = require('../package.json');
 const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'vsix-'));
-for (const item of ['package.json', 'extension.js', 'src', 'media', 'README.md', 'LICENSE']) {
+for (const item of ['package.json', 'extension.js', 'src', 'media', 'README.md', 'PRIVACIDADE.md', 'LICENSE']) {
   fs.cpSync(path.join(root, item), path.join(stage, 'extension', item), { recursive: true });
 }
 fs.writeFileSync(path.join(stage, '[Content_Types].xml'), `<?xml version="1.0" encoding="utf-8"?>
