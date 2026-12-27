@@ -1,0 +1,38 @@
+{
+  "name": "claude-discord-status",
+  "displayName": "Claude no Discord",
+  "description": "Mostra no status do Discord o que o Claude Code está fazendo. Projeto não oficial.",
+  "version": "0.1.0",
+  "publisher": "AntonioDev",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/AntonioCavalcante00/claude-discord-status.git" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "claudeStatus.menu", "title": "Claude no Discord: Opções" },
+      { "command": "claudeStatus.connect", "title": "Claude no Discord: Conectar ao Claude Code" },
+      { "command": "claudeStatus.remove", "title": "Claude no Discord: Remover hooks e apagar dados" }
+    ],
+    "configuration": {
+      "title": "Claude no Discord",
+      "properties": {
+        "claudeStatus.enabled": { "type": "boolean", "default": true, "scope": "application", "description": "Publicar o status no Discord." },
+        "claudeStatus.clientId": { "type": "string", "default": "", "scope": "application", "description": "Application ID do seu aplicativo no Discord." },
+        "claudeStatus.showFileName": { "type": "boolean", "default": false, "scope": "application", "description": "Mostrar o nome do arquivo (visível para quem vê seu perfil)." },
+        "claudeStatus.showProjectName": { "type": "boolean", "default": false, "scope": "application", "description": "Mostrar o nome da pasta do projeto (visível para quem vê seu perfil)." },
+        "claudeStatus.hiddenProjects": { "type": "array", "items": { "type": "string" }, "default": [], "scope": "application", "description": "Pastas de projeto que nunca aparecem no Discord." },
+        "claudeStatus.imageBaseUrl": { "type": "string", "default": "https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media", "scope": "application", "description": "Endereço público da pasta com os GIFs (https). O Discord busca a imagem nesse endereço. Deixe vazio para não usar imagem." }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "gifs": "node scripts/make-gifs.js",
+    "package": "node scripts/package.js",
+    "vscode:uninstall": "node ./src/uninstall.js"
+  }
+}
