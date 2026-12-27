@@ -20,9 +20,15 @@ está fazendo: pensando, editando, lendo, rodando um comando ou esperando você.
 | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/thinking.gif" width="72" alt="Mascote pensando"> | Pensando | Claude está pensando |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/typing.gif" width="72" alt="Mascote digitando"> | Editando | Claude está escrevendo código |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/reading.gif" width="72" alt="Mascote lendo"> | Lendo ou pesquisando | Claude está analisando o código |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/reading.gif" width="72" alt="Mascote lendo"> | Lendo ou pesquisando no código | Claude está analisando o código |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/terminal.gif" width="72" alt="Mascote no terminal"> | Usando o terminal | Claude está rodando um comando |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/waiting.gif" width="72" alt="Mascote esperando"> | Esperando você | Claude está esperando resposta |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/waiting.gif" width="72" alt="Mascote esperando"> | Esperando sua resposta | Claude está esperando resposta |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/web.gif" width="72" alt="Mascote com um globo"> | Pesquisando ou abrindo um site | Claude está pesquisando na web |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/testing.gif" width="72" alt="Mascote com tubos de ensaio"> | Rodando testes | Claude está rodando os testes |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/git.gif" width="72" alt="Mascote guardando um documento"> | Fazendo commit ou push | Claude está salvando no Git |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/team.gif" width="72" alt="Dois mascotes"> | Usando outros agentes | Claude está trabalhando em equipe |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/permission.gif" width="72" alt="Mascote levantando a mão"> | Precisa da sua aprovação | Claude precisa de permissão |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/done.gif" width="72" alt="Mascote comemorando"> | Terminou de responder | Claude terminou a tarefa |
 
 O status também mostra há quanto tempo a sessão está aberta. O nome do arquivo
 e o do projeto só aparecem se você ativar.

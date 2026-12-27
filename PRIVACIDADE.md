@@ -2,7 +2,7 @@
 
 **Português** | [English](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACY.md)
 
-Última atualização: 27 de dezembro de 2026. Vale para a versão 0.1.3.
+Última atualização: 27 de dezembro de 2026. Vale para a versão 0.2.0.
 
 Este documento explica o que a extensão **PairCoding** faz com seus
 dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
@@ -18,7 +18,7 @@ dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
 
 | Dado | Para quê | Vai para o Discord? |
 | --- | --- | --- |
-| Estado (editando, lendo…) | Montar o status | Sim |
+| Estado (editando, rodando testes…) | Montar o status | Sim |
 | Horário de início da sessão | Mostrar o tempo decorrido | Sim |
 | Horário da última atividade | Saber se a sessão ainda está ativa | Não |
 | Identificador da sessão do Claude Code | Separar uma sessão da outra | Não |
@@ -29,7 +29,9 @@ dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
 
 O Claude Code entrega à extensão os dados de cada evento, que podem conter
 trechos de código, comandos ou mensagens. Eles são lidos na memória, e apenas os
-itens da tabela são gravados. Você pode conferir em `src/hook.js`.
+itens da tabela são gravados. Por exemplo, a extensão olha um
+comando para saber se ele roda testes ou usa o Git, e anota só essa categoria,
+nunca o comando. Você pode conferir em `src/hook.js`.
 
 ## Onde ficam e por quanto tempo
 

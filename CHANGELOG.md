@@ -1,5 +1,17 @@
 # Changelog / Versões
 
+## 0.2.0
+
+- Six new statuses, each with its own animation: searching the web, running tests,
+  saving to Git, working as a team, needs permission and finished the task.
+- To recognize tests and Git, the extension looks at the command in memory and
+  records only the category. The command itself is never stored.
+
+**Português:** seis novos status, cada um com sua animação: pesquisando na web,
+rodando os testes, salvando no Git, trabalhando em equipe, precisa de permissão e
+terminou a tarefa. Para reconhecer testes e Git, a extensão olha o comando na memória
+e anota só a categoria. O comando nunca é guardado.
+
 ## 0.1.3
 
 - Choose the language from the menu. New: Spanish, French and German.

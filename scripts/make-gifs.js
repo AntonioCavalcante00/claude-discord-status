@@ -70,6 +70,63 @@ const SCENES = {
     mascot(rect, { dy: f === 1 ? 1 : 0, eyes: blink ? 'closed' : 'open' });
     for (let k = 0; k <= Math.min(f, 2); k++) rect(11 + k * 4, 25, 2, 2, LIGHT);
   }) },
+  web: { delay: 30, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    mascot(rect, { look: [-1, 0, 1, 0][f] });
+    // Globo girando: a terra anda para a direita dentro do círculo.
+    const rows = [[14, 4], [12, 8], [11, 10], [11, 10], [11, 10], [11, 10], [12, 8], [14, 4]];
+    const land = ['..##....', '.####..#', '.###..##', '..##.###', '..#...##', '..##...#', '...#....', '..##....'];
+    rows.forEach(([x, w], y) => {
+      for (let i = x; i < x + w; i++) rect(i, 22 + y, 1, 1, land[y][(i - f * 2 + 16) % 8] === '#' ? GREEN : LIGHT);
+    });
+    rect(22, 23, 4, 1, WHITE); rect(21, 24, 1, 3, WHITE); rect(26, 24, 1, 3, WHITE);
+    rect(22, 27, 4, 1, WHITE); rect(26, 28, 2, 2, GREY);
+  }) },
+  testing: { delay: 35, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    mascot(rect, { eyes: f === 3 ? 'closed' : 'open' });
+    for (const [k, x] of [8, 14, 20].entries()) {
+      rect(x - 1, 21, 6, 1, LIGHT);
+      rect(x, 22, 4, 8, LIGHT); rect(x + 1, 22, 2, 7, DARK);
+      const level = Math.min(6, 2 + ((f + k) % 4) * 2);
+      rect(x + 1, 29 - level, 2, level, k === 1 ? BODY : GREEN);
+    }
+  }) },
+  git: { delay: 35, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    mascot(rect, { dy: f === 3 ? 1 : 0, eyes: f === 3 ? 'closed' : 'open' });
+    if (f < 3) { rect(13, 21 + f * 2, 6, 6, WHITE); rect(14, 22 + f * 2, 4, 1, GREY); rect(14, 24 + f * 2, 3, 1, GREY); }
+    rect(8, 26, 16, 5, GREY); rect(8, 26, 16, 1, LIGHT);
+    if (f === 3) {
+      rect(7, 24, 18, 2, LIGHT);
+      rect(13, 28, 1, 1, GREEN); rect(14, 29, 1, 1, GREEN); rect(15, 28, 1, 1, GREEN); rect(16, 27, 2, 1, GREEN);
+    }
+  }) },
+  team: { delay: 30, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    for (const [k, x] of [2, 17].entries()) {
+      const y = 7 + ((f + k) % 2);
+      const color = k ? GREEN : BODY;
+      rect(x + 5, y, 3, 1, color); rect(x + 6, y + 1, 1, 2, k ? GREY : SHADE);
+      rect(x + 2, y + 3, 9, 1, color); rect(x, y + 4, 13, 9, color); rect(x + 1, y + 13, 11, 1, k ? GREY : SHADE);
+      for (const e of [3, 8]) { rect(x + e, y + 6, 2, 3, WHITE); rect(x + e + (k ? 0 : 1), y + 7, 1, 2, DARK); }
+    }
+    // Uma mensagem passa de um para o outro.
+    rect(4, 25, 9, 4, GREY); rect(19, 25, 9, 4, GREY);
+    rect(5, 26, 7, 2, DARK); rect(20, 26, 7, 2, DARK);
+    rect(13 + [0, 2, 4, 2][f], 23, 2, 2, WHITE);
+  }) },
+  permission: { delay: 30, frames: [0, 1, 0, 1].map((up) => ({ rect }) => {
+    mascot(rect, {});
+    rect(25, 12, 2, 3, SHADE); rect(26, 7 - up, 2, 7 + up, BODY);
+    rect(25, 3 - up, 5, 4, BODY); rect(25, 2 - up, 1, 1, BODY); rect(27, 2 - up, 1, 1, BODY); rect(29, 2 - up, 1, 1, BODY);
+    rect(15, 23, 2, 4, up ? WHITE : LIGHT); rect(15, 28, 2, 2, up ? WHITE : LIGHT);
+  }) },
+  done: { delay: 25, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    const dy = [3, 1, 0, 1][f];
+    for (const [k, [x, c]] of [[2, GREEN], [6, WHITE], [27, LIGHT], [30, GREEN], [4, BODY], [28, BODY]].entries()) {
+      rect(x, (k * 7 + f * 4) % 20, 1, 2, c);
+    }
+    rect(4, 8 + dy, 2, 6, BODY); rect(26, 8 + dy, 2, 6, BODY); rect(5, 13 + dy, 2, 2, SHADE); rect(25, 13 + dy, 2, 2, SHADE);
+    mascot(rect, { dy, eyes: f === 0 ? 'closed' : 'open' });
+    for (const [x, y] of [[11, 27], [12, 28], [13, 29], [14, 28], [15, 27], [16, 26], [17, 25]]) rect(x, y, 2, 2, GREEN);
+  }) },
 };
 
 function lzw(pixels, minSize) {

@@ -20,9 +20,15 @@ thinking, editing, reading, running a command or waiting for you.
 | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/thinking.gif" width="72" alt="Mascot thinking"> | Thinking | Claude is thinking |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/typing.gif" width="72" alt="Mascot typing"> | Editing | Claude is writing code |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/reading.gif" width="72" alt="Mascot reading"> | Reading or searching | Claude is analyzing the code |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/reading.gif" width="72" alt="Mascot reading"> | Reading or searching the code | Claude is analyzing the code |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/terminal.gif" width="72" alt="Mascot at a terminal"> | Using the terminal | Claude is running a command |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/waiting.gif" width="72" alt="Mascot waiting"> | Waiting for you | Claude is waiting for a reply |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/waiting.gif" width="72" alt="Mascot waiting"> | Waiting for your answer | Claude is waiting for a reply |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/web.gif" width="72" alt="Mascot with a globe"> | Searching or opening a website | Claude is searching the web |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/testing.gif" width="72" alt="Mascot with test tubes"> | Running tests | Claude is running the tests |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/git.gif" width="72" alt="Mascot filing a document"> | Committing or pushing | Claude is saving to Git |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/team.gif" width="72" alt="Two mascots"> | Using other agents | Claude is working as a team |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/permission.gif" width="72" alt="Mascot raising a hand"> | Needs your approval | Claude needs permission |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/done.gif" width="72" alt="Mascot celebrating"> | Finished replying | Claude finished the task |
 
 The status also shows how long the session has been open. File and project names
 appear only if you turn them on.

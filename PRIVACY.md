@@ -2,7 +2,7 @@
 
 [Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md) | **English**
 
-Last updated: December 27, 2026. Applies to version 0.1.3.
+Last updated: December 27, 2026. Applies to version 0.2.0.
 
 This document explains what the **PairCoding** extension does with your
 data. It was written with Brazil's General Data Protection Law (LGPD, Law
@@ -18,7 +18,7 @@ data. It was written with Brazil's General Data Protection Law (LGPD, Law
 
 | Data | Purpose | Sent to Discord? |
 | --- | --- | --- |
-| State (editing, reading…) | Build the status | Yes |
+| State (editing, running tests…) | Build the status | Yes |
 | Session start time | Show elapsed time | Yes |
 | Time of last activity | Tell whether the session is still active | No |
 | Claude Code session identifier | Tell sessions apart | No |
@@ -29,7 +29,9 @@ data. It was written with Brazil's General Data Protection Law (LGPD, Law
 
 Claude Code hands the extension the data for each event, which may contain code,
 commands or messages. It is read in memory, and only the items in the table are
-written to disk. You can check this in `src/hook.js`.
+written to disk. For example, the extension looks at a command to tell whether it runs
+tests or uses Git, and records only that category, never the command. You can check
+this in `src/hook.js`.
 
 ## Where it is kept and for how long
 

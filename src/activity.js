@@ -9,7 +9,11 @@ const { TEXTS } = require('./i18n');
 const WORKING_TTL = 10 * 60 * 1000;
 const WAITING_TTL = 5 * 60 * 1000;
 
-const IMAGES = { writing: 'typing', reading: 'reading', terminal: 'terminal', thinking: 'thinking', waiting: 'waiting' };
+const IMAGES = {
+  writing: 'typing', reading: 'reading', terminal: 'terminal', thinking: 'thinking', waiting: 'waiting',
+  web: 'web', testing: 'testing', git: 'git', team: 'team', permission: 'permission', done: 'done',
+};
+const IDLE = ['waiting', 'permission', 'done'];
 
 function readSessions(dir) {
   let names;
@@ -23,7 +27,7 @@ function readSessions(dir) {
 
 // Quem está trabalhando vence quem está esperando; depois, o mais recente.
 function pickSession(sessions, now = Date.now()) {
-  const busy = (s) => (s.state === 'waiting' ? 0 : 1);
+  const busy = (s) => (IDLE.includes(s.state) ? 0 : 1);
   return sessions
     .filter((s) => IMAGES[s.state] && now - s.updatedAt < (busy(s) ? WORKING_TTL : WAITING_TTL))
     .sort((a, b) => busy(b) - busy(a) || b.updatedAt - a.updatedAt)[0] || null;

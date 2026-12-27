@@ -14,20 +14,40 @@ const DIR = process.env.CLAUDE_STATUS_DIR || path.join(os.homedir(), '.claude-di
 const TOOLS = {
   Edit: 'writing', Write: 'writing', NotebookEdit: 'writing',
   Read: 'reading', Grep: 'reading', Glob: 'reading',
-  WebFetch: 'reading', WebSearch: 'reading',
+  WebFetch: 'web', WebSearch: 'web',
+  Agent: 'team', Task: 'team',
   Bash: 'terminal', PowerShell: 'terminal',
   AskUserQuestion: 'waiting',
 };
 
+// Olha o comando só na memória e devolve a categoria. O comando nunca é gravado.
+const GIT = /^git\s+(-[cC]\s+\S+\s+)*(commit|push)\b/;
+const TESTS = new RegExp('^((npm|pnpm|yarn|bun)\\s+(run\\s+)?test|(python3?\\s+-m\\s+)?pytest|jest|vitest|mocha|phpunit|rspec' +
+  '|playwright\\s+test|cypress\\s+run|node\\s+--test|php\\s+artisan\\s+test|make\\s+test' +
+  '|(go|cargo|dotnet|deno|flutter|swift)\\s+test|(mvn|gradle|\\./mvnw|\\./gradlew)\\s+test)(?![\\w./-])');
+
+function commandState(command) {
+  const parts = String(command || '').split(/&&|\|\||[;|\n]/)
+    .map((part) => part.trim().replace(/^((\w+=\S*|npx|bunx|sudo|time)\s+)+/, ''));
+  if (parts.some((part) => GIT.test(part))) return 'git';
+  if (parts.some((part) => TESTS.test(part))) return 'testing';
+  return 'terminal';
+}
+
 function stateFor(input) {
   switch (input.hook_event_name) {
-    case 'PreToolUse': return TOOLS[input.tool_name] || 'thinking';
-    case 'UserPromptSubmit':
-    case 'PostToolUse': return 'thinking';
-    case 'SessionStart':
-    case 'Stop': return 'waiting';
+    case 'PreToolUse': {
+      if (input.agent_id) return 'team'; // ferramenta usada por outro agente
+      const state = TOOLS[input.tool_name] || 'thinking';
+      return state === 'terminal' ? commandState(input.tool_input?.command) : state;
+    }
+    case 'PostToolUse':
+    case 'PostToolUseFailure': return input.agent_id ? 'team' : 'thinking';
+    case 'UserPromptSubmit': return 'thinking';
+    case 'SessionStart': return 'waiting';
+    case 'Stop': return 'done';
     case 'Notification':
-      return input.notification_type === 'permission_prompt' ? 'waiting' : null;
+      return input.notification_type === 'permission_prompt' ? 'permission' : null;
     default: return null;
   }
 }

@@ -23,7 +23,7 @@ git clone https://github.com/AntonioCavalcante00/claude-discord-status.git
 cd claude-discord-status
 npm test
 npm run package
-code --install-extension paircoding-0.1.3.vsix --force
+code --install-extension paircoding-0.2.0.vsix --force
 ```
 
 Then reload the VS Code window.

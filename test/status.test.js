@@ -119,3 +119,31 @@ test('idiomas: mesmos textos em todos e escolha automática', () => {
     assert.deepStrictEqual(Object.keys(require(`../${file}`)).sort(), keys);
   }
 });
+
+test('novos status: guarda só a categoria, nunca o comando', () => {
+  const { stateFor } = require('../src/hook');
+  const bash = (command) => stateFor({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command } });
+  for (const c of ['npm test', 'cd app && npm run test:unit', 'CI=1 npx vitest run', 'python3 -m pytest -q', 'go test ./...']) {
+    assert.strictEqual(bash(c), 'testing', c);
+  }
+  for (const c of ['git commit -m "x"', 'npm test && git push origin main', 'git -C app commit -m x']) assert.strictEqual(bash(c), 'git', c);
+  for (const c of ['ls', 'git status', 'cat jest.config.js', 'pip install pytest', 'echo git push', '']) assert.strictEqual(bash(c), 'terminal', c);
+
+  assert.strictEqual(stateFor({ hook_event_name: 'PreToolUse', tool_name: 'WebSearch' }), 'web');
+  assert.strictEqual(stateFor({ hook_event_name: 'PreToolUse', tool_name: 'Read', agent_id: 'x' }), 'team');
+  assert.strictEqual(stateFor({ hook_event_name: 'Notification', notification_type: 'permission_prompt' }), 'permission');
+  assert.strictEqual(stateFor({ hook_event_name: 'Stop' }), 'done');
+
+  handle({ session_id: 'c', hook_event_name: 'PreToolUse', tool_name: 'Bash', cwd: '/x/loja',
+    tool_input: { command: 'TOKEN=SEGREDO git push https://SEGREDO@host' } });
+  const raw = fs.readFileSync(path.join(process.env.CLAUDE_STATUS_DIR, 'sessions', 'c.json'), 'utf8');
+  assert.strictEqual(JSON.parse(raw).state, 'git');
+  assert.doesNotMatch(raw, /SEGREDO|push|TOKEN/);
+
+  // Todo status tem texto e animação.
+  const { TEXTS } = require('../src/i18n');
+  for (const state of Object.keys(TEXTS.pt.verbs)) {
+    const { assets } = buildActivity({ state, startedAt: 0 }, { imageBaseUrl: 'https://e.com' });
+    assert.ok(fs.existsSync(path.join(__dirname, '../media', path.basename(assets.large_image))), state);
+  }
+});

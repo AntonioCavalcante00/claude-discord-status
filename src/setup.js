@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { DATA_DIR, HOOK_FILE, SETTINGS_FILE } = require('./paths');
 
-const EVENTS = ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'Notification', 'Stop', 'SessionEnd'];
+const EVENTS = ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'PostToolUseFailure', 'Notification', 'Stop', 'SessionEnd'];
 
 const isOurs = (hook) => String(hook.command || '').includes(HOOK_FILE);
 
