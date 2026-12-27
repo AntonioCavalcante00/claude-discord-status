@@ -114,11 +114,10 @@ function activate(context) {
     const text = t();
     const onOff = (key) => (config().get(key) ? text.on : text.off);
     const items = [
-      { label: text.menuConnect, run: connectClaude },
+      ...(setup.isInstalled() ? [] : [{ label: text.menuConnect, run: connectClaude }]),
       { label: `${text.menuStatus}: ${onOff('enabled')}`, run: () => set('enabled', !config().get('enabled')) },
       { label: `${text.menuFile}: ${onOff('showFileName')}`, run: () => set('showFileName', !config().get('showFileName')) },
       { label: `${text.menuProject}: ${onOff('showProjectName')}`, run: () => set('showProjectName', !config().get('showProjectName')) },
-      { label: text.menuRemove, run: removeAll },
     ];
     (await vscode.window.showQuickPick(items, { title: 'PairCoding' }))?.run();
   }

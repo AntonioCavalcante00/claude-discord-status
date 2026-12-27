@@ -1,8 +1,8 @@
 {
-  "name": "claude-discord-status",
-  "displayName": "PairCoding: Claude Code status for Discord",
+  "name": "paircoding",
+  "displayName": "PairCoding",
   "description": "%description%",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "AntonioDev",
   "author": { "name": "Antonio Cavalcante" },
   "icon": "media/icon.png",
@@ -12,6 +12,7 @@
   "bugs": { "url": "https://github.com/AntonioCavalcante00/claude-discord-status/issues" },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Other"],
+  "keywords": ["discord", "rich presence", "claude code", "status"],
   "extensionKind": ["ui"],
   "activationEvents": ["onStartupFinished"],
   "main": "./src/extension.js",
@@ -36,7 +37,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "gifs": "node scripts/make-gifs.js",
-    "package": "node scripts/package.js",
+    "package": "npx --yes @vscode/vsce@4 package --no-dependencies",
     "vscode:uninstall": "node ./src/uninstall.js"
   }
 }

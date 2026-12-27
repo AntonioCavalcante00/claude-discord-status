@@ -2,7 +2,7 @@
 
 [Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md) | **English**
 
-Last updated: December 27, 2026. Applies to version 0.1.1.
+Last updated: December 27, 2026. Applies to version 0.1.2.
 
 This document explains what the **PairCoding** extension does with your
 data. It was written with Brazil's General Data Protection Law (LGPD, Law
@@ -35,7 +35,7 @@ written to disk. You can check this in `src/hook.js`.
 
 - **Session records:** in `~/.claude-discord-status/`. They are deleted when the
   session ends. If a session stops unexpectedly, its record may remain until you
-  use the remove option.
+  delete the data.
 - **Hooks:** in `~/.claude/settings.json`. Before changing that file, the
   extension saves a copy next to it, `settings.json.claude-status.bak`, with the
   same contents. The copy is deleted on removal.
@@ -60,7 +60,8 @@ that, you can:
 - **hide names:** keep the file and project settings off;
 - **hide a project:** add its folder to `claudeStatus.hiddenProjects`;
 - **see the data:** open the files in `~/.claude-discord-status/`;
-- **delete everything:** choose **Remove hooks and delete data** in the menu and
+- **delete everything:** in the Command Palette (Cmd+Shift+P), run
+  **PairCoding: Disconnect and delete data** and
   delete the `claudeStatus` entries from your VS Code settings.
 
 ## Your rights

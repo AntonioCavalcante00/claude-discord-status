@@ -77,7 +77,8 @@ Veja os detalhes e a LGPD em
 
 ## Remover
 
-Use **Remover hooks e apagar dados** no menu antes de desinstalar. O VS Code
+Abra a Paleta de Comandos (Cmd+Shift+P) e use
+**PairCoding: Desconectar e apagar dados** antes de desinstalar. O VS Code
 também roda essa limpeza depois da desinstalação, ao reiniciar o editor.
 
 ## Desenvolvimento

@@ -1,0 +1,10 @@
+.git/**
+.github/**
+.gitignore
+scripts/**
+test/**
+HISTORICO.md
+*.vsix
+paircoding-icon.png
+*.png
+!media/icon.png

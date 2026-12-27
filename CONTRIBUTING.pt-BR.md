@@ -16,14 +16,14 @@ caminho e ninguém perde trabalho.
 
 ## Preparar o projeto
 
-Você precisa do Node.js 20 ou mais novo. Não há dependências para instalar.
+Você precisa do Node.js 22 ou mais novo. Não há dependências para instalar.
 
 ```sh
 git clone https://github.com/AntonioCavalcante00/claude-discord-status.git
 cd claude-discord-status
 npm test
-npm run package   # macOS ou Linux
-code --install-extension claude-discord-status-0.1.1.vsix --force
+npm run package
+code --install-extension paircoding-0.1.2.vsix --force
 ```
 
 Depois, recarregue a janela do VS Code.
@@ -41,7 +41,7 @@ Depois, recarregue a janela do VS Code.
 | `src/paths.js` | Caminhos dos arquivos usados |
 | `src/uninstall.js` | Limpeza ao desinstalar |
 | `media/` | Animações |
-| `scripts/` | Gera as animações e o `.vsix` |
+| `scripts/` | Gera as animações |
 | `test/` | Testes |
 
 ## Enviar uma mudança

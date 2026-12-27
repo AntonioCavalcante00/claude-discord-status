@@ -77,7 +77,8 @@ for details.
 
 ## Uninstalling
 
-Choose **Remove hooks and delete data** in the menu before uninstalling. VS Code
+Open the Command Palette (Cmd+Shift+P) and run
+**PairCoding: Disconnect and delete data** before uninstalling. VS Code
 also runs this cleanup after the extension is uninstalled, once you restart the
 editor.
 

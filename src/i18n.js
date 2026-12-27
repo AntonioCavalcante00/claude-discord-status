@@ -14,11 +14,10 @@ const TEXTS = {
     askButton: 'Conectar',
     connected: 'Conectado. Abra uma sessão nova do Claude Code.',
     connectFailed: 'Não foi possível conectar',
-    removed: 'Hooks e dados locais removidos.',
+    removed: 'Desconectado. Os dados locais foram apagados.',
     removeFailed: 'Não foi possível remover',
     menuConnect: 'Conectar ao Claude Code', menuStatus: 'Status no Discord',
     menuFile: 'Mostrar nome do arquivo', menuProject: 'Mostrar nome do projeto',
-    menuRemove: 'Remover hooks e apagar dados',
     project: 'Projeto',
     // [com nome do arquivo, sem nome do arquivo]
     verbs: {
@@ -39,11 +38,10 @@ const TEXTS = {
     askButton: 'Connect',
     connected: 'Connected. Start a new Claude Code session.',
     connectFailed: 'Could not connect',
-    removed: 'Hooks and local data removed.',
+    removed: 'Disconnected. Local data was deleted.',
     removeFailed: 'Could not remove',
     menuConnect: 'Connect to Claude Code', menuStatus: 'Discord status',
     menuFile: 'Show file name', menuProject: 'Show project name',
-    menuRemove: 'Remove hooks and delete data',
     project: 'Project',
     verbs: {
       writing: ['Claude is editing', 'Claude is writing code'],

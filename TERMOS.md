@@ -25,8 +25,8 @@ não use a extensão.
    ou deixar de funcionar, por exemplo, se o Discord ou o Claude Code mudarem. Na
    medida permitida pela lei, o autor não responde por danos causados pelo uso.
    Direitos que a lei não permite excluir continuam valendo.
-7. **Encerramento.** Você pode parar quando quiser: use **Remover hooks e apagar
-   dados** no menu e desinstale a extensão.
+7. **Encerramento.** Você pode parar quando quiser: use **PairCoding: Desconectar
+   e apagar dados** na Paleta de Comandos e desinstale a extensão.
 8. **Mudanças e lei aplicável.** Mudanças ficam registradas no histórico do
    repositório. Aplica-se a lei brasileira.
 

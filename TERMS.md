@@ -25,8 +25,8 @@ them, do not use the extension.
    stop working, for example if Discord or Claude Code changes. To the extent the law
    allows, the author is not liable for damage caused by its use. Rights that cannot
    be excluded by law still apply.
-7. **Ending use.** You can stop at any time: choose **Remove hooks and delete data**
-   in the menu and uninstall the extension.
+7. **Ending use.** You can stop at any time: run **PairCoding: Disconnect and delete data**
+   in the Command Palette and uninstall the extension.
 8. **Changes and governing law.** Changes are recorded in the repository history.
    Brazilian law applies.
 

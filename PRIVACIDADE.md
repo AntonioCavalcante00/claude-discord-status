@@ -2,7 +2,7 @@
 
 **Português** | [English](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACY.md)
 
-Última atualização: 27 de dezembro de 2026. Vale para a versão 0.1.1.
+Última atualização: 27 de dezembro de 2026. Vale para a versão 0.1.2.
 
 Este documento explica o que a extensão **PairCoding** faz com seus
 dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
@@ -35,7 +35,7 @@ itens da tabela são gravados. Você pode conferir em `src/hook.js`.
 
 - **Registros de sessão:** em `~/.claude-discord-status/`. São apagados quando a
   sessão termina. Se ela for interrompida de forma inesperada, o registro pode
-  permanecer até você usar a opção de remover.
+  permanecer até você apagar os dados.
 - **Hooks:** em `~/.claude/settings.json`. Antes de alterar esse arquivo, a
   extensão cria ao lado a cópia `settings.json.claude-status.bak`, com o mesmo
   conteúdo. A cópia é apagada na remoção.
@@ -60,7 +60,8 @@ O status só começa depois que você confirma a conexão com o Claude Code. Dep
 - **esconder nomes:** deixe desligadas as opções de arquivo e projeto;
 - **ocultar um projeto:** adicione a pasta em `claudeStatus.hiddenProjects`;
 - **ver os dados:** abra os arquivos em `~/.claude-discord-status/`;
-- **apagar tudo:** use **Remover hooks e apagar dados** no menu e apague as
+- **apagar tudo:** na Paleta de Comandos (Cmd+Shift+P), use
+  **PairCoding: Desconectar e apagar dados** e apague as
   opções `claudeStatus` nas configurações do VS Code.
 
 ## Seus direitos na LGPD

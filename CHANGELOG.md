@@ -1,5 +1,17 @@
 # Changelog / Versões
 
+## 0.1.2
+
+- Simpler menu: only the everyday options. To disconnect and delete your data, use
+  the Command Palette (Cmd+Shift+P).
+- The extension ID is now `AntonioDev.paircoding`. If you installed an earlier
+  version, uninstall it and restart VS Code before installing this one.
+
+**Português:** menu mais simples, só com as opções do dia a dia. Para desconectar e
+apagar os dados, use a Paleta de Comandos (Cmd+Shift+P). O ID da extensão agora é
+`AntonioDev.paircoding`: se você tem uma versão anterior, desinstale-a e reinicie o
+VS Code antes de instalar esta.
+
 ## 0.1.1
 
 - The extension is now called **PairCoding**, and it has an icon.
