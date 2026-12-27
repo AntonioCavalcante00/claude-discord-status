@@ -23,7 +23,7 @@ git clone https://github.com/AntonioCavalcante00/claude-discord-status.git
 cd claude-discord-status
 npm test
 npm run package
-code --install-extension paircoding-0.1.2.vsix --force
+code --install-extension paircoding-0.1.3.vsix --force
 ```
 
 Then reload the VS Code window.
@@ -37,7 +37,7 @@ Then reload the VS Code window.
 | `src/setup.js` | Installs and removes the hooks |
 | `src/activity.js` | Picks the session and builds the text |
 | `src/discord.js` | Talks to the Discord app |
-| `src/i18n.js` | Portuguese and English texts |
+| `src/i18n.js` | Texts in every language |
 | `src/paths.js` | Paths of the files used |
 | `src/uninstall.js` | Cleanup on uninstall |
 | `media/` | Animations |
@@ -49,7 +49,8 @@ Then reload the VS Code window.
 1. Fork the repository and create a branch.
 2. Keep the change small and about one thing.
 3. Add a test when you change behavior.
-4. If you change a text, update both the Portuguese and English versions.
+4. If you change a text, update every language in `src/i18n.js`. Corrections from
+   native speakers and new languages are welcome.
 5. Run `npm test` and open the pull request.
 
 ## Project rules

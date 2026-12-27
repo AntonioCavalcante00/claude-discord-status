@@ -110,6 +110,14 @@ function activate(context) {
     }
   }
 
+  async function chooseLanguage() {
+    const current = config().get('language');
+    const items = [['auto', t().auto], ...Object.entries(TEXTS).map(([id, text]) => [id, text.name])]
+      .map(([id, label]) => ({ id, label, description: id === current ? '✓' : '' }));
+    const choice = await vscode.window.showQuickPick(items, { title: t().menuLanguage });
+    if (choice) await set('language', choice.id);
+  }
+
   async function menu() {
     const text = t();
     const onOff = (key) => (config().get(key) ? text.on : text.off);
@@ -118,6 +126,7 @@ function activate(context) {
       { label: `${text.menuStatus}: ${onOff('enabled')}`, run: () => set('enabled', !config().get('enabled')) },
       { label: `${text.menuFile}: ${onOff('showFileName')}`, run: () => set('showFileName', !config().get('showFileName')) },
       { label: `${text.menuProject}: ${onOff('showProjectName')}`, run: () => set('showProjectName', !config().get('showProjectName')) },
+      { label: `${text.menuLanguage}: ${text.name}`, run: chooseLanguage },
     ];
     (await vscode.window.showQuickPick(items, { title: 'PairCoding' }))?.run();
   }

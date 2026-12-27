@@ -50,7 +50,7 @@ bar and choose **Connect to Claude Code**.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `claudeStatus.enabled` | on | Publishes the status to Discord |
-| `claudeStatus.language` | `auto` | Language: `auto` (same as VS Code), `pt` or `en` |
+| `claudeStatus.language` | `auto` | Language: `auto` (same as VS Code), `pt`, `en`, `es`, `fr` or `de` |
 | `claudeStatus.showFileName` | off | Shows the file name |
 | `claudeStatus.showProjectName` | off | Shows the project folder name |
 | `claudeStatus.hiddenProjects` | empty | Project folders that never appear |

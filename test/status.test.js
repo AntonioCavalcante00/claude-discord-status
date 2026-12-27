@@ -98,11 +98,17 @@ test('conversa com um Discord falso', { skip: process.platform === 'win32' }, as
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('idiomas: mesmos textos nos dois e escolha automática', () => {
+test('idiomas: mesmos textos em todos e escolha automática', () => {
   const { TEXTS, pickLanguage } = require('../src/i18n');
-  assert.deepStrictEqual(Object.keys(TEXTS.en).sort(), Object.keys(TEXTS.pt).sort());
-  assert.deepStrictEqual(Object.keys(TEXTS.en.verbs).sort(), Object.keys(TEXTS.pt.verbs).sort());
-  assert.deepStrictEqual(['pt-br', 'en', 'fr'].map((l) => pickLanguage('auto', l)), ['pt', 'en', 'en']);
+  const options = JSON.parse(fs.readFileSync(path.join(__dirname, '../package.json'), 'utf8'))
+    .contributes.configuration.properties['claudeStatus.language'];
+  assert.deepStrictEqual(options.enum, ['auto', ...Object.keys(TEXTS)]);
+  assert.strictEqual(options.enumItemLabels.length, options.enum.length);
+  for (const text of Object.values(TEXTS)) {
+    assert.deepStrictEqual(Object.keys(text).sort(), Object.keys(TEXTS.pt).sort());
+    assert.deepStrictEqual(Object.keys(text.verbs).sort(), Object.keys(TEXTS.pt.verbs).sort());
+  }
+  assert.deepStrictEqual(['pt-br', 'en', 'fr', 'ja'].map((l) => pickLanguage('auto', l)), ['pt', 'en', 'fr', 'en']);
   assert.strictEqual(pickLanguage('en', 'pt-br'), 'en');
   const session = { state: 'writing', file: 'a.js', project: 'loja', startedAt: 0 };
   const activity = buildActivity(session, { showFileName: true, showProjectName: true, language: 'en' });

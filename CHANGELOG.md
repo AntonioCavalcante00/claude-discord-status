@@ -1,5 +1,11 @@
 # Changelog / Versões
 
+## 0.1.3
+
+- Choose the language from the menu. New: Spanish, French and German.
+
+**Português:** escolha o idioma pelo menu. Novos: espanhol, francês e alemão.
+
 ## 0.1.2
 
 - Simpler menu: only the everyday options. To disconnect and delete your data, use

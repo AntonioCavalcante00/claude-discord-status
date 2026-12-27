@@ -50,7 +50,7 @@ escolha **Conectar ao Claude Code**.
 | Opção | Padrão | O que faz |
 | --- | --- | --- |
 | `claudeStatus.enabled` | ligado | Publica o status no Discord |
-| `claudeStatus.language` | `auto` | Idioma: `auto` (o do VS Code), `pt` ou `en` |
+| `claudeStatus.language` | `auto` | Idioma: `auto` (o do VS Code), `pt`, `en`, `es`, `fr` ou `de` |
 | `claudeStatus.showFileName` | desligado | Mostra o nome do arquivo |
 | `claudeStatus.showProjectName` | desligado | Mostra o nome da pasta do projeto |
 | `claudeStatus.hiddenProjects` | vazio | Pastas de projeto que nunca aparecem |
