@@ -50,14 +50,25 @@ function moodFor(startedAt, now = Date.now()) {
 // faltam (negativo) ou passaram da Páscoa. Algumas datas são só de um idioma.
 const SEASONS = {
   carnival: { emoji: '🎭', only: 'pt', when: ({ easter }) => easter >= -51 && easter <= -46 },
+  stpatrick: { emoji: '🍀', only: 'en', when: ({ md }) => md >= 315 && md <= 317 },
   easter: { emoji: '🐰', when: ({ easter }) => easter >= -7 && easter <= 0 },
   junina: { emoji: '🌽', only: 'pt', when: ({ md }) => md >= 610 && md <= 630 },
+  bastille: { emoji: '🎇', only: 'fr', when: ({ md }) => md === 713 || md === 714 },
   programmer: { emoji: '🤓', when: ({ md }) => md === 912 || md === 913 },
+  oktoberfest: { emoji: '🥨', only: 'de', when: ({ md, year }) => md >= oktoberfest(year)[0] && md <= oktoberfest(year)[1] },
   halloween: { emoji: '🎃', when: ({ md }) => md >= 1024 && md <= 1031 },
   muertos: { emoji: '💀', only: 'es', when: ({ md }) => md === 1101 || md === 1102 },
   christmas: { emoji: '🎄', when: ({ md }) => md >= 1201 && md <= 1226 },
   newyear: { emoji: '🎆', when: ({ md }) => md >= 1227 || md <= 102 },
 };
+
+// Do primeiro sábado depois de 15 de setembro ao primeiro domingo de outubro, ou até
+// o feriado de 3 de outubro, se esse domingo cair antes.
+function oktoberfest(year) {
+  const saturday = 16 + ((6 - new Date(year, 8, 16).getDay() + 7) % 7);
+  const sunday = 1 + ((7 - new Date(year, 9, 1).getDay()) % 7);
+  return [900 + saturday, 1000 + Math.max(3, sunday)];
+}
 
 // Domingo de Páscoa, pelo algoritmo gregoriano de Meeus.
 function easterOf(year) {
@@ -71,7 +82,7 @@ function easterOf(year) {
 function seasonFor(now = Date.now(), language = 'pt') {
   const date = new Date(now);
   const [year, month, day] = [date.getFullYear(), date.getMonth(), date.getDate()];
-  const today = { md: (month + 1) * 100 + day, easter: (Date.UTC(year, month, day) - easterOf(year)) / 86400000 };
+  const today = { year, md: (month + 1) * 100 + day, easter: (Date.UTC(year, month, day) - easterOf(year)) / 86400000 };
   return Object.keys(SEASONS).find((id) => (!SEASONS[id].only || SEASONS[id].only === language) && SEASONS[id].when(today)) || null;
 }
 

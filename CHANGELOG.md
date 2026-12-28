@@ -1,5 +1,15 @@
 # Changelog / Versões
 
+## 0.7.0
+
+- Every language now has its own tradition. New looks: St. Patrick's Day in English,
+  Bastille Day in French and Oktoberfest in German.
+- The README lists holidays for everyone and local traditions separately.
+
+**Português:** agora cada idioma tem a sua própria tradição. Novos visuais: Dia de São
+Patrício em inglês, Festa Nacional da França em francês e Oktoberfest em alemão. O
+README separa as datas de todos e as tradições locais.
+
 ## 0.6.0
 
 - Six new holiday looks: Carnival, Easter, Festa Junina, Programmer Day, Halloween and

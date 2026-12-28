@@ -12,7 +12,7 @@ const [BG, BODY, SHADE, WHITE, DARK, GREY, LIGHT, GREEN] = PALETTE.keys();
 // Cores extras, usadas só nos GIFs de datas comemorativas (16 cores em vez de 8).
 const EXTRA = ['#e23b3b', '#ffd34d', '#8b5cf6', '#ff7eb6', '#4da3ff', '#ff9a2e', '#d9a441', '#000000'];
 const PARTY_PALETTE = [...PALETTE, ...EXTRA];
-const [RED, GOLD, PURPLE, PINK, BLUE, ORANGE, STRAW] = [8, 9, 10, 11, 12, 13, 14];
+const [RED, GOLD, PURPLE, PINK, BLUE, ORANGE, STRAW, OWN] = [8, 9, 10, 11, 12, 13, 14, 15]; // OWN: cor própria do tema
 let season = null; // null ou o nome de um tema
 
 function canvas() {
@@ -23,13 +23,17 @@ function canvas() {
   return { px, rect };
 }
 
-const burst = (dot, cx, cy, r, color) => {
+const burst = (dot, cx, cy, r, color, last = GOLD) => {
   if (r === 0) return dot(cx, cy, WHITE);
   for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
     const reach = x && y ? Math.max(1, r - 1) : r;
-    dot(cx + x * reach, cy + y * reach, r === 3 ? GOLD : color);
+    dot(cx + x * reach, cy + y * reach, r === 3 ? last : color);
   }
 };
+// Figura pequena feita de texto: # pinta.
+const stamp = (dot, x, y, rows, color) => rows.forEach((row, j) => {
+  [...row].forEach((c, i) => { if (c === '#') dot(x + i, y + j, color); });
+});
 // Pontos que caem dos dois lados do mascote.
 const falling = (dot, f, colors) => {
   for (const [k, x] of [1, 5, 9, 23, 27, 30].entries()) {
@@ -120,7 +124,7 @@ const THEMES = {
     backdrop(dot, f) {
       for (const [k, [x, y]] of [[0, 8], [25, 17], [0, 20]].entries()) {
         const bat = (f + k) % 2 ? ['#.....#', '##.#.##', '.#####.', '...#...'] : ['.......', '..###..', '#######', '#.#.#.#'];
-        bat.forEach((row, j) => [...row].forEach((c, i) => { if (c === '#') dot(x + i, y + j, PURPLE); }));
+        stamp(dot, x, y, bat, PURPLE);
       }
       for (const [k, [x, y]] of [[3, 2], [29, 11], [2, 15], [29, 24]].entries()) dot(x, y, (k + f) % 2 ? ORANGE : GREY);
     },
@@ -139,6 +143,47 @@ const THEMES = {
       for (const x of [12, 14, 16, 18]) rect(x + 1, 17 + dy, 1, 1, WHITE);
     },
     backdrop: (dot, f) => falling(dot, f, [ORANGE, GOLD]),
+  },
+  stpatrick: { // cartola verde e trevos
+    color: '#2f9e44',
+    hat(rect, dy) {
+      rect(10, dy, 12, 3, OWN); rect(10, 3 + dy, 12, 2, DARK); rect(14, 3 + dy, 4, 2, GOLD); rect(15, 3 + dy, 2, 1, DARK);
+      rect(6, 5 + dy, 20, 2, OWN);
+    },
+    small: [null, OWN, GOLD, OWN],
+    backdrop(dot, f) {
+      for (const [k, [x, y]] of [[0, 3], [27, 8], [0, 17], [27, 22]].entries()) {
+        stamp(dot, x, y + ((f + k) % 2), ['##.##', '#####', '.###.', '#####', '##.##', '..##.'], k % 2 ? OWN : GREEN);
+      }
+    },
+  },
+  bastille: { // boina e fogos nas cores da França
+    hat(rect, dy) {
+      rect(15, 1 + dy, 2, 1, BLUE); rect(10, 2 + dy, 14, 1, BLUE); rect(7, 3 + dy, 19, 3, BLUE); rect(9, 6 + dy, 14, 1, DARK);
+      rect(20, 2 + dy, 4, 4, RED); rect(21, 3 + dy, 2, 2, WHITE);
+    },
+    small: [null, BLUE, WHITE, RED],
+    backdrop(dot, f) {
+      for (const [x, y, late, color] of [[4, 9, 0, BLUE], [28, 15, 2, WHITE], [3, 22, 1, RED], [29, 26, 3, BLUE]]) {
+        burst(dot, x, y, (f + late) % 4, color, color);
+      }
+    },
+  },
+  oktoberfest: { // chapéu tirolês, losangos da Baviera e canecas
+    color: '#2f9e44',
+    hat(rect, dy) {
+      rect(12, dy, 8, 1, OWN); rect(10, 1 + dy, 12, 3, OWN); rect(10, 4 + dy, 12, 1, GOLD); rect(7, 5 + dy, 18, 2, OWN);
+      rect(22, 1 + dy, 2, 4, WHITE); rect(23, dy, 2, 3, WHITE); rect(22, 4 + dy, 1, 1, RED);
+    },
+    small: [WHITE, OWN, GOLD, OWN],
+    backdrop(dot, f) {
+      for (let x = 0; x < SIZE; x++) for (let y = 0; y < 3; y++) dot(x, y, ((x + f) >> 1) % 2 === (y >> 1) ? BLUE : WHITE);
+      for (const [k, x] of [0, 27].entries()) { // caneca com espuma
+        const y = 24 - ((f + k) % 2);
+        stamp(dot, x, y, ['.##..', '####.'], WHITE);
+        stamp(dot, x, y + 2, ['####.', '#####', '###.#', '#####', '####.'], GOLD);
+      }
+    },
   },
 };
 
@@ -384,9 +429,10 @@ function paint(draw, f, theme) {
 
 function gif(frames, delay, theme = null) {
   const bits = theme ? 4 : 3;
+  const colors = theme ? [...PARTY_PALETTE.slice(0, OWN), THEMES[theme].color || PARTY_PALETTE[OWN]] : PALETTE;
   const side = SIZE * SCALE;
   const bytes = [...Buffer.from('GIF89a'), ...u16(side), ...u16(side), 0xef + bits, 0, 0];
-  for (const hex of theme ? PARTY_PALETTE : PALETTE) bytes.push(...Buffer.from(hex.slice(1), 'hex'));
+  for (const hex of colors) bytes.push(...Buffer.from(hex.slice(1), 'hex'));
   bytes.push(0x21, 0xff, 11, ...Buffer.from('NETSCAPE2.0'), 3, 1, 0, 0, 0); // repete para sempre
   for (const [f, draw] of frames.entries()) {
     const art = paint(draw, f, theme);

@@ -44,16 +44,26 @@ normal, desligue **Mascote com humor** no menu.
 Em datas comemorativas, todas as animações se enfeitam sozinhas, conforme a data do seu
 computador. Para desligar, use **Datas comemorativas** no menu.
 
+**Para todos**
+
 | Animação | Data | Quando |
 | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/carnival/typing.gif" width="72" alt="Mascote de máscara com penas"> | Carnaval 🎭 | Da sexta à Quarta-feira de Cinzas, em português |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/easter/typing.gif" width="72" alt="Mascote com orelhas de coelho"> | Páscoa 🐰 | Na semana até o domingo de Páscoa |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/junina/typing.gif" width="72" alt="Mascote de chapéu de palha"> | Festa Junina 🌽 | 10 a 30 de junho, em português |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/programmer/typing.gif" width="72" alt="Mascote de óculos"> | Dia do Programador 🤓 | 12 e 13 de setembro |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/halloween/typing.gif" width="72" alt="Mascote de chapéu de bruxa"> | Halloween 🎃 | 24 a 31 de outubro |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/muertos/typing.gif" width="72" alt="Mascote com o rosto pintado de caveira"> | Dia dos Mortos 💀 | 1 e 2 de novembro, em espanhol |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/typing.gif" width="72" alt="Mascote de gorro de Natal"> | Natal 🎄 | 1 a 26 de dezembro |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/typing.gif" width="72" alt="Mascote de chapéu de festa"> | Ano Novo 🎆 | 27 de dezembro a 2 de janeiro |
+
+**Tradições locais**, conforme o idioma da extensão
+
+| Animação | Idioma | Data | Quando |
+| --- | --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/carnival/typing.gif" width="72" alt="Mascote de máscara com penas"> | 🇧🇷 Português | Carnaval 🎭 | Da sexta à Quarta-feira de Cinzas |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/junina/typing.gif" width="72" alt="Mascote de chapéu de palha"> | 🇧🇷 Português | Festa Junina 🌽 | 10 a 30 de junho |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/stpatrick/typing.gif" width="72" alt="Mascote de cartola verde"> | 🇮🇪 Inglês | Dia de São Patrício 🍀 | 15 a 17 de março |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/muertos/typing.gif" width="72" alt="Mascote com o rosto pintado de caveira"> | 🇲🇽 Espanhol | Dia dos Mortos 💀 | 1 e 2 de novembro |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/bastille/typing.gif" width="72" alt="Mascote de boina"> | 🇫🇷 Francês | Festa Nacional da França 🎇 | 13 e 14 de julho |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/oktoberfest/typing.gif" width="72" alt="Mascote de chapéu tirolês"> | 🇩🇪 Alemão | Oktoberfest 🥨 | Durante a festa em Munique |
 
 O status também mostra há quanto tempo você está usando o Claude Code. O tempo
 continua entre conversas e projetos e recomeça depois de uma pausa de uma hora. O nome do arquivo

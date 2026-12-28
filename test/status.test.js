@@ -274,6 +274,14 @@ test('festas: datas certas e todas as animações enfeitadas', () => {
   }
   assert.deepStrictEqual([on(6, 24, 'pt'), on(6, 24, 'en'), on(9, 13, 'fr'), on(10, 31, 'de')], ['junina', null, 'programmer', 'halloween']);
   assert.deepStrictEqual([on(11, 1, 'es'), on(11, 2, 'es'), on(11, 3, 'es'), on(11, 1, 'pt')], ['muertos', 'muertos', null, null]);
+  assert.deepStrictEqual([on(3, 17, 'en'), on(3, 17, 'pt'), on(7, 14, 'fr'), on(7, 14, 'en')], ['stpatrick', null, 'bastille', null]);
+  // Datas oficiais da Oktoberfest de Munique.
+  for (const [year, start, end] of [[2022, 17, 3], [2023, 16, 3], [2024, 21, 6], [2025, 20, 5]]) {
+    assert.deepStrictEqual([on(9, start - 1, 'de', year), on(9, start, 'de', year), on(10, end, 'de', year), on(10, end + 1, 'de', year)],
+      [null, 'oktoberfest', 'oktoberfest', null], String(year));
+  }
+  // Todo idioma tem pelo menos uma data só dele.
+  for (const id of Object.keys(TEXTS)) assert.ok(Object.values(SEASONS).some(({ only }) => only === id), id);
   for (const season of Object.keys(SEASONS)) {
     for (const state of Object.keys(TEXTS.pt.verbs)) {
       const { assets } = buildActivity({ state, startedAt: 0 }, { season, imageBaseUrl: 'https://e.com' });

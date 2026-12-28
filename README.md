@@ -44,16 +44,26 @@ one, turn off **Mascot moods** in the menu.
 On holidays, every animation dresses up by itself, following your computer's date. To
 turn this off, use **Holiday looks** in the menu.
 
+**For everyone**
+
 | Animation | Holiday | When |
 | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/carnival/typing.gif" width="72" alt="Mascot in a feathered mask"> | Carnival 🎭 | Friday to Ash Wednesday, in Portuguese |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/easter/typing.gif" width="72" alt="Mascot with bunny ears"> | Easter 🐰 | The week before Easter Sunday |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/junina/typing.gif" width="72" alt="Mascot in a straw hat"> | Festa Junina 🌽 | June 10 to 30, in Portuguese |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/easter/typing.gif" width="72" alt="Mascot with bunny ears"> | Easter 🐰 | The week up to Easter Sunday |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/programmer/typing.gif" width="72" alt="Mascot in glasses"> | Programmer Day 🤓 | September 12 and 13 |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/halloween/typing.gif" width="72" alt="Mascot in a witch hat"> | Halloween 🎃 | October 24 to 31 |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/muertos/typing.gif" width="72" alt="Mascot in skull face paint"> | Day of the Dead 💀 | November 1 and 2, in Spanish |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/typing.gif" width="72" alt="Mascot in a Santa hat"> | Christmas 🎄 | December 1 to 26 |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/typing.gif" width="72" alt="Mascot in a party hat"> | New Year 🎆 | December 27 to January 2 |
+
+**Local traditions**, according to the extension language
+
+| Animation | Language | Holiday | When |
+| --- | --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/carnival/typing.gif" width="72" alt="Mascot in a feathered mask"> | 🇧🇷 Portuguese | Carnival 🎭 | Friday to Ash Wednesday |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/junina/typing.gif" width="72" alt="Mascot in a straw hat"> | 🇧🇷 Portuguese | Festa Junina 🌽 | June 10 to 30 |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/stpatrick/typing.gif" width="72" alt="Mascot in a green top hat"> | 🇮🇪 English | St. Patrick's Day 🍀 | March 15 to 17 |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/muertos/typing.gif" width="72" alt="Mascot in skull face paint"> | 🇲🇽 Spanish | Day of the Dead 💀 | November 1 and 2 |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/bastille/typing.gif" width="72" alt="Mascot in a beret"> | 🇫🇷 French | Bastille Day 🎇 | July 13 and 14 |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/oktoberfest/typing.gif" width="72" alt="Mascot in a Tyrolean hat"> | 🇩🇪 German | Oktoberfest 🥨 | During the festival in Munich |
 
 The status also shows how long you have been using Claude Code. The timer carries
 on across conversations and projects, and restarts after a one-hour break. File and project names
