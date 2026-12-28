@@ -40,7 +40,10 @@ e o do projeto só aparecem se você ativar.
 
 - VS Code 1.85 ou mais novo, com o Claude Code.
 - App de desktop do Discord aberto. A versão do navegador não funciona.
-- macOS. A extensão ainda não foi testada no Windows nem no Linux.
+- macOS, Windows ou Linux. No Windows e no Linux há testes automáticos, mas ainda
+  falta retorno do uso no dia a dia com o Discord.
+- VS Code no mesmo computador que o Discord. SSH remoto, WSL e contêineres não são
+  suportados.
 
 ## Como usar
 
@@ -111,8 +114,8 @@ npm run package   # gera o .vsix
 
 ## Contribuir
 
-Relatos de problemas, ideias e código são bem-vindos. Testes no Windows e no
-Linux ajudam muito. Comece pelo
+Relatos de problemas, ideias e código são bem-vindos. Relatos de uso no Windows e
+no Linux ajudam muito. Comece pelo
 [guia de contribuição](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/CONTRIBUTING.pt-BR.md).
 
 ## Licença e créditos

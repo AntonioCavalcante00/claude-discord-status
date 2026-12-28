@@ -2,13 +2,15 @@
 
 ## 0.4.0
 
+- Windows and Linux support, checked by automated tests on both systems.
 - New **View repository** button on the status, off by default. It works with public
   repositories on GitHub, GitLab and Bitbucket.
 - New status, with its own animation, for when Claude uses MCP tools. The name of the
   tool is not stored.
 - The description and README now detail which data is sent to Discord, when and why.
 
-**Português:** a descrição e o README agora detalham quais dados vão para o Discord,
+**Português:** suporte a Windows e Linux, com testes automáticos nos dois sistemas. A
+descrição e o README agora detalham quais dados vão para o Discord,
 quando e por quê. Novo botão **Ver repositório** no status, desligado por padrão, para
 repositórios públicos no GitHub, GitLab e Bitbucket. Novo status, com animação, para
 quando o Claude usa ferramentas MCP; o nome da ferramenta não é guardado.

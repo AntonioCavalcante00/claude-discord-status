@@ -40,7 +40,10 @@ appear only if you turn them on.
 
 - VS Code 1.85 or later, with Claude Code.
 - The Discord desktop app, running. Discord in the browser does not work.
-- macOS. The extension has not been tested on Windows or Linux yet.
+- macOS, Windows or Linux. Windows and Linux are covered by automated tests, but
+  still need feedback from everyday use with Discord.
+- VS Code running on the same computer as Discord. Remote SSH, WSL and containers
+  are not supported.
 
 ## Getting started
 
@@ -111,7 +114,7 @@ npm run package   # build the .vsix
 
 ## Contributing
 
-Bug reports, ideas and code are welcome. Testing on Windows and Linux helps a lot.
+Bug reports, ideas and code are welcome. Feedback from Windows and Linux helps a lot.
 Start with the
 [contributing guide](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/CONTRIBUTING.md).
 
