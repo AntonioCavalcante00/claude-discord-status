@@ -41,12 +41,19 @@ one, turn off **Mascot moods** in the menu.
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/tired.gif" width="72" alt="Tired mascot with a low battery"> | After 4 hours of use | Claude is tired but still thinking |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/sleepy.gif" width="72" alt="Sleepy mascot in a nightcap"> | From midnight to 5 a.m. | Claude is thinking half asleep |
 
-On holidays, every animation dresses up, following your computer's date. To turn this
-off, use **Christmas and New Year look** in the menu.
+On holidays, every animation dresses up by itself, following your computer's date. To
+turn this off, use **Holiday looks** in the menu.
 
-| Christmas: December 1 to 26 🎄 | New Year: December 27 to January 2 🎆 |
-| --- | --- |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/typing.gif" width="72" alt="Mascot in a Santa hat, with snow"> <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/coffee.gif" width="72" alt="Mascot in a Santa hat drinking coffee"> | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/typing.gif" width="72" alt="Mascot in a party hat, with fireworks"> <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/done.gif" width="72" alt="Mascot celebrating with fireworks"> |
+| Animation | Holiday | When |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/carnival/typing.gif" width="72" alt="Mascot in a feathered mask"> | Carnival 🎭 | Friday to Ash Wednesday, in Portuguese |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/easter/typing.gif" width="72" alt="Mascot with bunny ears"> | Easter 🐰 | The week before Easter Sunday |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/junina/typing.gif" width="72" alt="Mascot in a straw hat"> | Festa Junina 🌽 | June 10 to 30, in Portuguese |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/programmer/typing.gif" width="72" alt="Mascot in glasses"> | Programmer Day 🤓 | September 12 and 13 |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/halloween/typing.gif" width="72" alt="Mascot in a witch hat"> | Halloween 🎃 | October 24 to 31 |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/muertos/typing.gif" width="72" alt="Mascot in skull face paint"> | Day of the Dead 💀 | November 1 and 2, in Spanish |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/typing.gif" width="72" alt="Mascot in a Santa hat"> | Christmas 🎄 | December 1 to 26 |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/typing.gif" width="72" alt="Mascot in a party hat"> | New Year 🎆 | December 27 to January 2 |
 
 The status also shows how long you have been using Claude Code. The timer carries
 on across conversations and projects, and restarts after a one-hour break. File and project names
@@ -90,7 +97,7 @@ bar and choose **Connect to Claude Code**.
 | `claudeStatus.showRepository` | off | Shows a **View repository** button, for public repositories only |
 | `claudeStatus.showIdle` | on | Shows the sleeping mascot while idle |
 | `claudeStatus.showMood` | on | Lets the mascot change mood while thinking |
-| `claudeStatus.showSeason` | on | Dresses up the mascot for Christmas and New Year (not with a custom `imageBaseUrl`) |
+| `claudeStatus.showSeason` | on | Dresses up the mascot on holidays (not with a custom `imageBaseUrl`) |
 | `claudeStatus.hiddenProjects` | empty | Project folders that never appear |
 | `claudeStatus.imageBaseUrl` | this repository | Address of the animations; empty turns images off |
 

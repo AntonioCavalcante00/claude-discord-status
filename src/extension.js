@@ -80,7 +80,7 @@ function activate(context) {
     const sleeping = options.get('showIdle') ? { state: 'sleeping', startedAt: idleSince } : null;
 
     const link = options.get('showRepository') && working?.repository;
-    // Quem usa imagens próprias pode não ter a versão de festa delas.
+    // Quem usa imagens próprias pode não ter a versão comemorativa delas.
     const ownImages = options.get('imageBaseUrl') !== options.inspect('imageBaseUrl')?.defaultValue;
     const activity = isLeader()
       ? buildActivity(working || sleeping, {
@@ -90,7 +90,7 @@ function activate(context) {
         imageBaseUrl: options.get('imageBaseUrl'),
         language: language(),
         mood: working && options.get('showMood') ? moodFor(working.startedAt) : null,
-        season: options.get('showSeason') && !ownImages ? seasonFor() : null,
+        season: options.get('showSeason') && !ownImages ? seasonFor(Date.now(), language()) : null,
         repository: link && !options.get('hiddenProjects').includes(working.project) && isPublic(link) ? link : null,
       })
       : null;

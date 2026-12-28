@@ -1,5 +1,18 @@
 # Changelog / Versões
 
+## 0.6.0
+
+- Six new holiday looks: Carnival, Easter, Festa Junina, Programmer Day, Halloween and
+  Day of the Dead. They turn on by themselves on the date, with no update needed.
+  Carnival and Festa Junina appear only in Portuguese, and Day of the Dead only in
+  Spanish.
+- The menu option is now called **Holiday looks** and covers every holiday.
+
+**Português:** seis novos visuais: Carnaval, Páscoa, Festa Junina, Dia do Programador,
+Halloween e Dia dos Mortos. Eles ligam sozinhos na data, sem precisar atualizar.
+Carnaval e Festa Junina aparecem só em português, e Dia dos Mortos só em espanhol. A
+opção do menu agora se chama **Datas comemorativas** e vale para todas.
+
 ## 0.5.0
 
 - Mascot moods while Claude is thinking: coffee in the morning, tired after 4 hours of

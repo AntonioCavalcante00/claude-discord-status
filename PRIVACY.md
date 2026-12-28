@@ -2,7 +2,7 @@
 
 [Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md) | **English**
 
-Last updated: December 28, 2026. Applies to version 0.5.0.
+Last updated: December 28, 2026. Applies to version 0.6.0.
 
 This document explains what the **PairCoding** extension does with your
 data. It was written with Brazil's General Data Protection Law (LGPD, Law
@@ -20,7 +20,7 @@ data. It was written with Brazil's General Data Protection Law (LGPD, Law
 | --- | --- | --- |
 | State (editing, running tests…) | Build the status | Yes |
 | Time you started using it | Show elapsed time | Yes |
-| Time of day on your computer | Choose the mascot's mood; not stored | Only the mood, unless you turn it off |
+| Date and time on your computer | Choose the mascot's mood and holiday look; not stored | Only the mood and the look, unless you turn them off |
 | Total time today and a short code for each project | Show the daily summary in VS Code | No |
 | Time of last activity | Tell whether the session is still active | No |
 | Claude Code session identifier | Tell sessions apart | No |

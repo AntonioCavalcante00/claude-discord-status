@@ -41,12 +41,19 @@ normal, desligue **Mascote com humor** no menu.
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/tired.gif" width="72" alt="Mascote cansado, com a bateria fraca"> | Depois de 4 horas de uso | Claude está cansado, mas pensando |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/sleepy.gif" width="72" alt="Mascote com sono, de touca"> | Da meia-noite às 5h | Claude está pensando com sono |
 
-Nas festas, todas as animações ficam enfeitadas, conforme a data do seu computador. Para
-desligar, use **Clima de Natal e Ano Novo** no menu.
+Em datas comemorativas, todas as animações se enfeitam sozinhas, conforme a data do seu
+computador. Para desligar, use **Datas comemorativas** no menu.
 
-| Natal: 1 a 26 de dezembro 🎄 | Ano Novo: 27 de dezembro a 2 de janeiro 🎆 |
-| --- | --- |
-| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/typing.gif" width="72" alt="Mascote de gorro de Natal, com neve"> <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/coffee.gif" width="72" alt="Mascote de gorro de Natal tomando café"> | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/typing.gif" width="72" alt="Mascote de chapéu de festa, com fogos"> <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/done.gif" width="72" alt="Mascote comemorando com fogos"> |
+| Animação | Data | Quando |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/carnival/typing.gif" width="72" alt="Mascote de máscara com penas"> | Carnaval 🎭 | Da sexta à Quarta-feira de Cinzas, em português |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/easter/typing.gif" width="72" alt="Mascote com orelhas de coelho"> | Páscoa 🐰 | Na semana até o domingo de Páscoa |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/junina/typing.gif" width="72" alt="Mascote de chapéu de palha"> | Festa Junina 🌽 | 10 a 30 de junho, em português |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/programmer/typing.gif" width="72" alt="Mascote de óculos"> | Dia do Programador 🤓 | 12 e 13 de setembro |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/halloween/typing.gif" width="72" alt="Mascote de chapéu de bruxa"> | Halloween 🎃 | 24 a 31 de outubro |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/muertos/typing.gif" width="72" alt="Mascote com o rosto pintado de caveira"> | Dia dos Mortos 💀 | 1 e 2 de novembro, em espanhol |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/typing.gif" width="72" alt="Mascote de gorro de Natal"> | Natal 🎄 | 1 a 26 de dezembro |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/typing.gif" width="72" alt="Mascote de chapéu de festa"> | Ano Novo 🎆 | 27 de dezembro a 2 de janeiro |
 
 O status também mostra há quanto tempo você está usando o Claude Code. O tempo
 continua entre conversas e projetos e recomeça depois de uma pausa de uma hora. O nome do arquivo
@@ -90,7 +97,7 @@ escolha **Conectar ao Claude Code**.
 | `claudeStatus.showRepository` | desligado | Mostra o botão **Ver repositório**, só para repositórios públicos |
 | `claudeStatus.showIdle` | ligado | Mostra o mascote dormindo quando ocioso |
 | `claudeStatus.showMood` | ligado | Deixa o mascote mudar de humor enquanto pensa |
-| `claudeStatus.showSeason` | ligado | Enfeita o mascote no Natal e no Ano Novo (não vale com `imageBaseUrl` próprio) |
+| `claudeStatus.showSeason` | ligado | Enfeita o mascote em datas comemorativas (não vale com `imageBaseUrl` próprio) |
 | `claudeStatus.hiddenProjects` | vazio | Pastas de projeto que nunca aparecem |
 | `claudeStatus.imageBaseUrl` | este repositório | Endereço das animações; vazio desliga a imagem |
 

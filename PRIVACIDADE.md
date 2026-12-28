@@ -2,7 +2,7 @@
 
 **Português** | [English](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACY.md)
 
-Última atualização: 28 de dezembro de 2026. Vale para a versão 0.5.0.
+Última atualização: 28 de dezembro de 2026. Vale para a versão 0.6.0.
 
 Este documento explica o que a extensão **PairCoding** faz com seus
 dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
@@ -20,7 +20,7 @@ dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
 | --- | --- | --- |
 | Estado (editando, rodando testes…) | Montar o status | Sim |
 | Horário de início do uso | Mostrar o tempo decorrido | Sim |
-| Hora do seu computador | Escolher o humor do mascote; não é guardada | Só o humor, se você não desligar |
+| Data e hora do seu computador | Escolher o humor e o visual do mascote; não são guardadas | Só o humor e o visual, se você não desligar |
 | Tempo total de hoje e um código curto por projeto | Mostrar o resumo do dia no VS Code | Não |
 | Horário da última atividade | Saber se a sessão ainda está ativa | Não |
 | Identificador da sessão do Claude Code | Separar uma sessão da outra | Não |

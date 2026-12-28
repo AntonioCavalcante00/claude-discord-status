@@ -262,12 +262,19 @@ test('humor: muda pela hora e pelo tempo, só enquanto pensa', () => {
 });
 
 test('festas: datas certas e todas as animações enfeitadas', () => {
-  const { seasonFor } = require('../src/activity');
+  const { seasonFor, SEASONS } = require('../src/activity');
   const { TEXTS } = require('../src/i18n');
-  const on = (month, day) => seasonFor(new Date(2040, month - 1, day, 12).getTime());
+  const on = (month, day, language, year = 2040) => seasonFor(new Date(year, month - 1, day, 12).getTime(), language);
   assert.deepStrictEqual([on(11, 30), on(12, 1), on(12, 26), on(12, 27), on(12, 31), on(1, 2), on(1, 3)],
     [null, 'christmas', 'christmas', 'newyear', 'newyear', 'newyear', null]);
-  for (const season of ['christmas', 'newyear']) {
+  // Páscoa em 28/3/2027, 16/4/2028 e 1/4/2029; o Carnaval é 47 dias antes.
+  for (const [year, month, day, cm, cd] of [[2027, 3, 28, 2, 9], [2028, 4, 16, 2, 29], [2029, 4, 1, 2, 13]]) {
+    assert.deepStrictEqual([on(month, day, 'en', year), on(month, day + 1, 'en', year)], ['easter', null]);
+    assert.deepStrictEqual([on(cm, cd, 'pt', year), on(cm, cd, 'en', year)], ['carnival', null]);
+  }
+  assert.deepStrictEqual([on(6, 24, 'pt'), on(6, 24, 'en'), on(9, 13, 'fr'), on(10, 31, 'de')], ['junina', null, 'programmer', 'halloween']);
+  assert.deepStrictEqual([on(11, 1, 'es'), on(11, 2, 'es'), on(11, 3, 'es'), on(11, 1, 'pt')], ['muertos', 'muertos', null, null]);
+  for (const season of Object.keys(SEASONS)) {
     for (const state of Object.keys(TEXTS.pt.verbs)) {
       const { assets } = buildActivity({ state, startedAt: 0 }, { season, imageBaseUrl: 'https://e.com' });
       assert.ok(assets.large_image.startsWith(`https://e.com/${season}/`));

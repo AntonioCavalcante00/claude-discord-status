@@ -45,14 +45,34 @@ function moodFor(startedAt, now = Date.now()) {
   return hour < 10 ? 'coffee' : null;
 }
 
-// Festas, pela data do computador. A pasta das animações tem o mesmo nome.
-const EMOJI = { christmas: '🎄', newyear: '🎆' };
+// Datas comemorativas, pela data do computador. A pasta das animações tem o mesmo
+// nome. "md" é mês e dia juntos (1225 = 25 de dezembro) e "easter" é quantos dias
+// faltam (negativo) ou passaram da Páscoa. Algumas datas são só de um idioma.
+const SEASONS = {
+  carnival: { emoji: '🎭', only: 'pt', when: ({ easter }) => easter >= -51 && easter <= -46 },
+  easter: { emoji: '🐰', when: ({ easter }) => easter >= -7 && easter <= 0 },
+  junina: { emoji: '🌽', only: 'pt', when: ({ md }) => md >= 610 && md <= 630 },
+  programmer: { emoji: '🤓', when: ({ md }) => md === 912 || md === 913 },
+  halloween: { emoji: '🎃', when: ({ md }) => md >= 1024 && md <= 1031 },
+  muertos: { emoji: '💀', only: 'es', when: ({ md }) => md === 1101 || md === 1102 },
+  christmas: { emoji: '🎄', when: ({ md }) => md >= 1201 && md <= 1226 },
+  newyear: { emoji: '🎆', when: ({ md }) => md >= 1227 || md <= 102 },
+};
 
-function seasonFor(now = Date.now()) {
+// Domingo de Páscoa, pelo algoritmo gregoriano de Meeus.
+function easterOf(year) {
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  return Date.UTC(year, Math.floor(n / 31) - 1, (n % 31) + 1);
+}
+
+function seasonFor(now = Date.now(), language = 'pt') {
   const date = new Date(now);
-  const [month, day] = [date.getMonth() + 1, date.getDate()];
-  if (month === 12) return day <= 26 ? 'christmas' : 'newyear';
-  return month === 1 && day <= 2 ? 'newyear' : null;
+  const [year, month, day] = [date.getFullYear(), date.getMonth(), date.getDate()];
+  const today = { md: (month + 1) * 100 + day, easter: (Date.UTC(year, month, day) - easterOf(year)) / 86400000 };
+  return Object.keys(SEASONS).find((id) => (!SEASONS[id].only || SEASONS[id].only === language) && SEASONS[id].when(today)) || null;
 }
 
 // Tempo e número de projetos de hoje. Mostrado só no VS Code.
@@ -79,7 +99,7 @@ function buildActivity(session, options) {
   const state = session.state === 'thinking' && mood ? mood : session.state;
   const [withFile, generic] = TEXTS[language].verbs[state];
   const activity = {
-    details: clip(showFileName && session.file && withFile ? `${withFile} ${session.file}` : generic) + (season ? ` ${EMOJI[season]}` : ''),
+    details: clip(showFileName && session.file && withFile ? `${withFile} ${session.file}` : generic) + (season ? ` ${SEASONS[season].emoji}` : ''),
     timestamps: { start: Math.floor(session.startedAt / 1000) },
   };
   if (showProjectName && session.project) activity.state = clip(`${TEXTS[language].project}: ${session.project}`);
@@ -93,4 +113,4 @@ function buildActivity(session, options) {
   return activity;
 }
 
-module.exports = { readSessions, pickSession, buildActivity, moodFor, seasonFor, readToday, todayText };
+module.exports = { readSessions, pickSession, buildActivity, moodFor, seasonFor, SEASONS, readToday, todayText };

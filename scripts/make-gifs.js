@@ -9,10 +9,11 @@ const SIZE = 32;
 const SCALE = 16; // 512x512
 const PALETTE = ['#1e1f2b', '#e8825a', '#b85c3c', '#ffffff', '#1a1a1a', '#6b6f85', '#c9ccd8', '#5ee08a'];
 const [BG, BODY, SHADE, WHITE, DARK, GREY, LIGHT, GREEN] = PALETTE.keys();
-// Cores extras, usadas só nos GIFs de festa (16 cores em vez de 8).
-const [RED, GOLD] = [8, 9];
-const PARTY_PALETTE = [...PALETTE, '#e23b3b', '#ffd34d', ...Array(6).fill('#000000')];
-let season = null; // null, 'christmas' ou 'newyear'
+// Cores extras, usadas só nos GIFs de datas comemorativas (16 cores em vez de 8).
+const EXTRA = ['#e23b3b', '#ffd34d', '#8b5cf6', '#ff7eb6', '#4da3ff', '#ff9a2e', '#d9a441', '#000000'];
+const PARTY_PALETTE = [...PALETTE, ...EXTRA];
+const [RED, GOLD, PURPLE, PINK, BLUE, ORANGE, STRAW] = [8, 9, 10, 11, 12, 13, 14];
+let season = null; // null ou o nome de um tema
 
 function canvas() {
   const px = new Uint8Array(SIZE * SIZE).fill(BG);
@@ -22,40 +23,139 @@ function canvas() {
   return { px, rect };
 }
 
-// Gorro de Natal ou chapéu de festa, no lugar da antena.
-function hat(rect, dy) {
-  if (season === 'christmas') {
-    rect(15, dy, 9, 1, RED); rect(12, 1 + dy, 13, 2, RED); rect(10, 3 + dy, 12, 2, RED);
-    rect(9, 5 + dy, 14, 2, WHITE); rect(24, 3 + dy, 3, 3, WHITE);
-  } else if (season === 'newyear') {
-    rect(15, dy, 2, 1, WHITE); rect(13, 1 + dy, 6, 2, RED); rect(12, 3 + dy, 8, 2, GOLD); rect(11, 5 + dy, 10, 2, RED);
+const burst = (dot, cx, cy, r, color) => {
+  if (r === 0) return dot(cx, cy, WHITE);
+  for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
+    const reach = x && y ? Math.max(1, r - 1) : r;
+    dot(cx + x * reach, cy + y * reach, r === 3 ? GOLD : color);
   }
-}
+};
+// Pontos que caem dos dois lados do mascote.
+const falling = (dot, f, colors) => {
+  for (const [k, x] of [1, 5, 9, 23, 27, 30].entries()) {
+    for (const y of [0, 16]) dot(x + (f % 2), (y + k * 5 + f * 4) % SIZE, colors[(k + y / 16) % colors.length]);
+  }
+};
 
-// Versão pequena, com 5 pixels de largura.
+// Cada tema: hat (cabeça), small (5 pixels de largura), backdrop (só onde o fundo
+// está vazio), face (atrás dos olhos) e front (na frente dos olhos).
+const THEMES = {
+  christmas: {
+    hat(rect, dy) {
+      rect(15, dy, 9, 1, RED); rect(12, 1 + dy, 13, 2, RED); rect(10, 3 + dy, 12, 2, RED);
+      rect(9, 5 + dy, 14, 2, WHITE); rect(24, 3 + dy, 3, 3, WHITE);
+    },
+    small: [WHITE, RED, RED, WHITE],
+    backdrop: (dot, f) => falling(dot, f, [WHITE, LIGHT]),
+  },
+  newyear: {
+    hat(rect, dy) {
+      rect(15, dy, 2, 1, WHITE); rect(13, 1 + dy, 6, 2, RED); rect(12, 3 + dy, 8, 2, GOLD); rect(11, 5 + dy, 10, 2, RED);
+    },
+    small: [WHITE, RED, GOLD, RED],
+    backdrop(dot, f) {
+      for (const [x, y, late, color] of [[4, 5, 0, GOLD], [28, 16, 2, RED], [3, 21, 1, GREEN]]) burst(dot, x, y, (f + late) % 4, color);
+    },
+  },
+  carnival: { // penas e máscara
+    hat(rect, dy) {
+      for (const [x, y, c] of [[8, 3, GREEN], [11, 1, PINK], [14, 0, GOLD], [18, 1, BLUE], [21, 3, PURPLE]]) {
+        rect(x, y + dy, 3, 7 - y, c); rect(x + 1, y + 1 + dy, 1, 5 - y, WHITE);
+      }
+      rect(8, 6 + dy, 16, 2, GOLD); rect(15, 6 + dy, 2, 2, RED);
+    },
+    small: [PINK, GOLD, GREEN, GOLD],
+    face(rect, dy) { rect(9, 10 + dy, 14, 6, PURPLE); rect(8, 10 + dy, 1, 3, GOLD); rect(23, 10 + dy, 1, 3, GOLD); rect(15, 15 + dy, 2, 1, BODY); },
+    backdrop: (dot, f) => falling(dot, f, [PINK, GOLD, GREEN, BLUE, PURPLE]),
+  },
+  easter: { // orelhas de coelho e ovos pintados
+    hat(rect, dy) {
+      for (const x of [9, 18]) { rect(x + 1, dy, 3, 1, WHITE); rect(x, 1 + dy, 5, 7, WHITE); rect(x + 1, 2 + dy, 3, 5, PINK); }
+    },
+    small: [null, WHITE, PINK, WHITE],
+    ears: true,
+    front(rect, dy) { rect(15, 16 + dy, 2, 1, PINK); },
+    backdrop(dot, f) {
+      for (const [x, a, b] of [[1, PINK, GOLD], [27, BLUE, WHITE]]) {
+        const rows = [[1, 2], [0, 4], [0, 4], [0, 4], [1, 2]];
+        rows.forEach(([o, w], y) => { for (let k = o; k < o + w; k++) dot(x + k, 26 + y - (f % 2), y === 2 ? b : a); });
+      }
+      for (const [k, [x, y]] of [[3, 6], [28, 9], [2, 17], [29, 19]].entries()) dot(x, y, (k + f) % 2 ? GOLD : PINK);
+    },
+  },
+  junina: { // chapéu de palha e bandeirinhas
+    hat(rect, dy) {
+      rect(11, dy, 10, 1, STRAW); rect(10, 1 + dy, 12, 3, STRAW); rect(10, 4 + dy, 12, 1, RED); rect(6, 5 + dy, 20, 2, STRAW);
+      for (const x of [7, 11, 15, 19, 23]) rect(x, 7 + dy, 2, 1, STRAW);
+    },
+    small: [null, STRAW, RED, STRAW],
+    backdrop(dot, f) {
+      for (let x = 0; x < SIZE; x++) dot(x, 0, LIGHT);
+      for (const [k, x] of [0, 5, 24, 28].entries()) {
+        const c = [RED, GOLD, BLUE, GREEN][k];
+        const s = f % 2;
+        for (let i = 0; i < 4; i++) { dot(x + i, 1, c); dot(x + i, 2, c); if (i !== 1 + s) dot(x + i, 3, c); }
+      }
+      for (const [k, [x, y]] of [[3, 12], [28, 11], [2, 20], [29, 19]].entries()) dot(x, y - f, (k + f) % 2 ? ORANGE : GOLD); // faíscas
+    },
+  },
+  programmer: { // óculos e código caindo
+    front(rect, dy) {
+      for (const x of [10, 17]) { rect(x, 10 + dy, 5, 1, DARK); rect(x, 15 + dy, 5, 1, DARK); rect(x, 10 + dy, 1, 6, DARK); rect(x + 4, 10 + dy, 1, 6, DARK); }
+      rect(15, 12 + dy, 2, 1, DARK); rect(7, 12 + dy, 3, 1, DARK); rect(22, 12 + dy, 3, 1, DARK);
+    },
+    backdrop(dot, f) {
+      for (const [k, x] of [0, 2, 5, 26, 29, 31].entries()) {
+        const head = (k * 11 + f * 8) % SIZE;
+        for (let i = 0; i < 7; i++) if (i !== 2) dot(x, (head - i + SIZE) % SIZE, i === 0 ? WHITE : GREEN);
+      }
+    },
+  },
+  halloween: { // chapéu de bruxa e morcegos
+    hat(rect, dy) {
+      rect(17, dy, 4, 1, PURPLE); rect(14, 1 + dy, 5, 1, PURPLE); rect(13, 2 + dy, 6, 1, PURPLE); rect(12, 3 + dy, 8, 1, PURPLE);
+      rect(11, 4 + dy, 10, 1, ORANGE); rect(15, 4 + dy, 2, 1, GOLD); rect(6, 5 + dy, 20, 2, PURPLE);
+    },
+    small: [PURPLE, PURPLE, ORANGE, PURPLE],
+    backdrop(dot, f) {
+      for (const [k, [x, y]] of [[0, 8], [25, 17], [0, 20]].entries()) {
+        const bat = (f + k) % 2 ? ['#.....#', '##.#.##', '.#####.', '...#...'] : ['.......', '..###..', '#######', '#.#.#.#'];
+        bat.forEach((row, j) => [...row].forEach((c, i) => { if (c === '#') dot(x + i, y + j, PURPLE); }));
+      }
+      for (const [k, [x, y]] of [[3, 2], [29, 11], [2, 15], [29, 24]].entries()) dot(x, y, (k + f) % 2 ? ORANGE : GREY);
+    },
+  },
+  muertos: { // coroa de flores, rosto pintado e pétalas
+    hat(rect, dy) {
+      for (const [x, y, c] of [[7, 5, PINK], [11, 3, ORANGE], [15, 2, RED], [19, 3, ORANGE], [22, 5, PINK]]) {
+        rect(x + 1, y + dy, 2, 4, c); rect(x, y + 1 + dy, 4, 2, c); rect(x + 1, y + 1 + dy, 2, 2, GOLD);
+      }
+    },
+    small: [null, ORANGE, PINK, ORANGE],
+    face(rect, dy) {
+      rect(8, 9 + dy, 16, 10, WHITE); rect(8, 9 + dy, 1, 1, BODY); rect(23, 9 + dy, 1, 1, BODY);
+      for (const x of [10, 17]) { rect(x, 10 + dy, 5, 6, PURPLE); rect(x + 1, 10 + dy, 3, 6, PINK); }
+      rect(15, 15 + dy, 2, 1, DARK); rect(11, 17 + dy, 10, 1, DARK);
+      for (const x of [12, 14, 16, 18]) rect(x + 1, 17 + dy, 1, 1, WHITE);
+    },
+    backdrop: (dot, f) => falling(dot, f, [ORANGE, GOLD]),
+  },
+};
+
+const hat = (rect, dy) => THEMES[season]?.hat?.(rect, dy);
+
 function smallHat(rect, x, y) {
-  if (!season) return;
-  rect(x + 2, y, 1, 1, WHITE); rect(x + 1, y + 1, 3, 1, RED);
-  rect(x, y + 2, 5, 1, season === 'christmas' ? RED : GOLD); rect(x, y + 3, 5, 1, season === 'christmas' ? WHITE : RED);
+  const theme = THEMES[season];
+  if (!theme?.small) return;
+  if (theme.ears) { for (const e of [0, 3]) { rect(x + e, y, 2, 4, WHITE); rect(x + e, y + 1, 1, 2, PINK); } return; }
+  const [a, b, c, d] = theme.small;
+  if (a !== null) rect(x + 2, y, 1, 1, a);
+  rect(x + 1, y + 1, 3, 1, b); rect(x, y + 2, 5, 1, c); rect(x, y + 3, 5, 1, d);
 }
 
-// Neve ou fogos, só onde o fundo está vazio.
 function backdrop({ px }, f) {
   const dot = (x, y, c) => { if (x >= 0 && x < SIZE && y >= 0 && y < SIZE && px[y * SIZE + x] === BG) px[y * SIZE + x] = c; };
-  if (season === 'christmas') {
-    for (const [k, x] of [1, 5, 9, 23, 27, 30].entries()) {
-      for (const y of [0, 16]) dot(x + (f % 2), (y + k * 5 + f * 4) % SIZE, k % 2 ? LIGHT : WHITE);
-    }
-  } else if (season === 'newyear') {
-    for (const [cx, cy, late, color] of [[4, 5, 0, GOLD], [28, 16, 2, RED], [3, 21, 1, GREEN]]) {
-      const r = (f + late) % 4;
-      if (r === 0) dot(cx, cy, WHITE);
-      else for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
-        const reach = x && y ? Math.max(1, r - 1) : r;
-        dot(cx + x * reach, cy + y * reach, r === 3 ? GOLD : color);
-      }
-    }
-  }
+  THEMES[season]?.backdrop(dot, f);
 }
 
 // Bichinho redondo com uma antena.
@@ -66,6 +166,7 @@ function mascot(rect, { dy = 0, eyes = 'open', look = 0, bare = false } = {}) {
   rect(8, 7 + dy, 16, 2, BODY);
   rect(7, 9 + dy, 18, 10, BODY);
   rect(8, 19 + dy, 16, 2, SHADE);
+  THEMES[season]?.face?.(rect, dy);
   for (const x of [11, 18]) {
     if (eyes === 'closed') rect(x, 13 + dy, 3, 1, DARK);
     else {
@@ -74,6 +175,7 @@ function mascot(rect, { dy = 0, eyes = 'open', look = 0, bare = false } = {}) {
       if (eyes === 'half') rect(x, 11 + dy, 3, 2, SHADE); // pálpebra caída
     }
   }
+  THEMES[season]?.front?.(rect, dy);
   if (!bare) hat(rect, dy);
 }
 
@@ -306,10 +408,10 @@ function gif(frames, delay, theme = null) {
 }
 
 const out = path.join(__dirname, '..', 'media');
-for (const theme of ['christmas', 'newyear']) fs.mkdirSync(path.join(out, theme), { recursive: true });
+for (const theme of Object.keys(THEMES)) fs.mkdirSync(path.join(out, theme), { recursive: true });
 for (const [name, scene] of Object.entries(SCENES)) {
   fs.writeFileSync(path.join(out, `${name}.gif`), gif(scene.frames, scene.delay));
-  for (const theme of ['christmas', 'newyear']) {
+  for (const theme of Object.keys(THEMES)) {
     fs.writeFileSync(path.join(out, theme, `${name}.gif`), gif(scene.frames, scene.delay, theme));
   }
 }
