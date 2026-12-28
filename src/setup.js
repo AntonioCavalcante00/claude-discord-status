@@ -70,7 +70,7 @@ function hookCommand(runtime, hookFile, platform = process.platform) {
   if (platform !== 'win32') return { command: `ELECTRON_RUN_AS_NODE=1 ${quote(runtime)} ${quote(hookFile)}` };
   const launcher = hookFile.replace(/js$/, 'cmd');
   // Caminho simples: a mesma linha funciona no Git Bash e no PowerShell.
-  if (/^[\w:\\.-]+$/.test(launcher)) return { command: slashes(launcher) };
+  if (/^[\w:\\.~-]+$/.test(launcher)) return { command: slashes(launcher) };
   return { command: `& '${launcher.replace(/'/g, "''")}'`, shell: 'powershell' };
 }
 
