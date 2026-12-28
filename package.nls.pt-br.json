@@ -10,5 +10,7 @@
   "imageBaseUrl": "Endereço público da pasta com os GIFs (https). O Discord busca a imagem nesse endereço. Deixe vazio para não usar imagem.",
   "language": "Idioma do menu, das mensagens e do status no Discord. \"auto\" segue o idioma do VS Code.",
   "showIdle": "Continuar mostrando o mascote, dormindo, quando o Claude Code estiver ocioso.",
+  "showMood": "Deixar o mascote mudar de humor enquanto pensa: café de manhã, cansado depois de 4 horas de uso, com sono de madrugada. Quem vê seu perfil vê isso.",
+  "showSeason": "Enfeitar o mascote no Natal (1 a 26 de dezembro) e no Ano Novo (27 de dezembro a 2 de janeiro).",
   "showRepository": "Mostrar um botão que abre o repositório do projeto no GitHub, GitLab ou Bitbucket. Só para repositórios públicos: a extensão abre a página do repositório para conferir."
 }

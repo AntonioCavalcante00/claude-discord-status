@@ -217,3 +217,63 @@ test('Windows: atalho sem acentos e comando seguro', () => {
   assert.deepStrictEqual(setup.hookCommand(code, "C:\\Users\\D'Ávila\\hook.js", 'win32'),
     { command: "& 'C:\\Users\\D''Ávila\\hook.cmd'", shell: 'powershell' });
 });
+
+test('resumo do dia: soma o tempo sem as pausas e não guarda nomes', () => {
+  const { readToday, todayText } = require('../src/activity');
+  const { TEXTS } = require('../src/i18n');
+  const min = 60 * 1000;
+  const file = path.join(process.env.CLAUDE_STATUS_DIR, 'usage.json');
+  const t0 = new Date(2040, 0, 10, 9).getTime();
+  const at = (minutes, cwd, event = 'UserPromptSubmit') => handle({ session_id: 'd', hook_event_name: event, cwd }, t0 + minutes * min);
+  at(0, '/x/loja');
+  at(8, '/x/loja');
+  at(38, '/x/clienteX'); // pausa de 30 min não conta
+  at(45, '/x/clienteX');
+  at(45, '/x/so-abriu', 'SessionStart');
+  assert.deepStrictEqual(readToday(file, t0 + 45 * min), { minutes: 15, projects: 2 });
+  assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /loja|clienteX/);
+  assert.strictEqual(readToday(file, t0 + 24 * 60 * min), null); // no dia seguinte, zera
+  at(24 * 60, '/x/loja');
+  assert.deepStrictEqual(readToday(file, t0 + 24 * 60 * min), { minutes: 1, projects: 1 });
+
+  // O arquivo da versão anterior, sem o resumo, continua funcionando.
+  fs.writeFileSync(file, JSON.stringify({ startedAt: t0, updatedAt: t0 }));
+  assert.strictEqual(readToday(file, t0), null);
+  at(5, '/x/loja');
+  assert.deepStrictEqual(readToday(file, t0 + 5 * min), { minutes: 5, projects: 1 });
+
+  assert.strictEqual(todayText({ minutes: 300, projects: 3 }, 'pt'), 'Hoje: 5 h com o Claude em 3 projetos');
+  assert.strictEqual(todayText({ minutes: 61, projects: 1 }, 'en'), 'Today: 1 h 1 min with Claude in 1 project');
+  for (const id of Object.keys(TEXTS)) assert.match(todayText({ minutes: 5, projects: 2 }, id), /5 min.*2/);
+});
+
+test('humor: muda pela hora e pelo tempo, só enquanto pensa', () => {
+  const { moodFor } = require('../src/activity');
+  const at = (hour, used) => {
+    const now = new Date(2040, 0, 10, hour).getTime();
+    return moodFor(now - used * 60 * 60 * 1000, now);
+  };
+  assert.deepStrictEqual([at(0, 0), at(4, 6), at(5, 0), at(9, 4), at(9, 3), at(10, 0), at(15, 4)],
+    ['sleepy', 'sleepy', 'coffee', 'tired', 'coffee', null, 'tired']);
+  const show = (state, mood) => buildActivity({ state, startedAt: 0 }, { mood, imageBaseUrl: 'https://e.com' });
+  assert.strictEqual(show('thinking', 'coffee').assets.large_image, 'https://e.com/coffee.gif');
+  assert.strictEqual(show('thinking', null).assets.large_image, 'https://e.com/thinking.gif');
+  assert.strictEqual(show('permission', 'tired').details, 'Claude precisa de permissão');
+});
+
+test('festas: datas certas e todas as animações enfeitadas', () => {
+  const { seasonFor } = require('../src/activity');
+  const { TEXTS } = require('../src/i18n');
+  const on = (month, day) => seasonFor(new Date(2040, month - 1, day, 12).getTime());
+  assert.deepStrictEqual([on(11, 30), on(12, 1), on(12, 26), on(12, 27), on(12, 31), on(1, 2), on(1, 3)],
+    [null, 'christmas', 'christmas', 'newyear', 'newyear', 'newyear', null]);
+  for (const season of ['christmas', 'newyear']) {
+    for (const state of Object.keys(TEXTS.pt.verbs)) {
+      const { assets } = buildActivity({ state, startedAt: 0 }, { season, imageBaseUrl: 'https://e.com' });
+      assert.ok(assets.large_image.startsWith(`https://e.com/${season}/`));
+      assert.ok(fs.existsSync(path.join(__dirname, '../media', new URL(assets.large_image).pathname)), assets.large_image);
+    }
+  }
+  const long = { state: 'writing', file: 'a'.repeat(300), startedAt: 0 };
+  assert.ok(buildActivity(long, { showFileName: true, season: 'newyear' }).details.length <= 128);
+});

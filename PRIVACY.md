@@ -2,7 +2,7 @@
 
 [Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md) | **English**
 
-Last updated: December 28, 2026. Applies to version 0.4.0.
+Last updated: December 28, 2026. Applies to version 0.5.0.
 
 This document explains what the **PairCoding** extension does with your
 data. It was written with Brazil's General Data Protection Law (LGPD, Law
@@ -20,6 +20,8 @@ data. It was written with Brazil's General Data Protection Law (LGPD, Law
 | --- | --- | --- |
 | State (editing, running tests…) | Build the status | Yes |
 | Time you started using it | Show elapsed time | Yes |
+| Time of day on your computer | Choose the mascot's mood; not stored | Only the mood, unless you turn it off |
+| Total time today and a short code for each project | Show the daily summary in VS Code | No |
 | Time of last activity | Tell whether the session is still active | No |
 | Claude Code session identifier | Tell sessions apart | No |
 | File name, without its path | Show in the status | Only if you turn it on |
@@ -39,8 +41,11 @@ this in `src/hook.js`.
 - **Session records:** in `~/.claude-discord-status/`. They are deleted when the
   session ends. If a session stops unexpectedly, its record may remain until you
   delete the data.
-- **Usage time:** in `~/.claude-discord-status/usage.json`, with only the start time
-  and the last activity. It stays there until you delete the data.
+- **Usage time:** in `~/.claude-discord-status/usage.json`, with the start
+  time, the last activity and the daily summary. The summary holds the date, the total
+  time and a code calculated from each project folder name. The name itself is not in
+  this file, but someone who guesses it could confirm the guess. The summary is replaced
+  on the next day you use Claude Code; the file stays until you delete the data.
 - **Hooks:** in `~/.claude/settings.json`. Before changing that file, the
   extension saves a copy next to it, `settings.json.claude-status.bak`, with the
   same contents. The copy is deleted on removal.
@@ -67,6 +72,8 @@ that, you can:
 - **stop publishing:** turn off **Discord status** in the menu;
 - **disappear when idle:** turn off **Show when idle** in the menu. Otherwise, the
   status shows that VS Code is open even when Claude is not working;
+- **hide your routine:** turn off **Mascot moods** in the menu. The moods can reveal that it
+  is morning or late at night for you, or that you have been working for hours;
 - **hide names:** keep the file and project settings off;
 - **hide a project:** add its folder to `claudeStatus.hiddenProjects`;
 - **see the data:** open the files in `~/.claude-discord-status/`;

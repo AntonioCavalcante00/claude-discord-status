@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 const fs = require('fs');
+const path = require('path');
 const vscode = require('vscode');
 const { DATA_DIR, SESSIONS_DIR, LEADER_FILE } = require('./paths');
-const { readSessions, pickSession, buildActivity } = require('./activity');
+const { readSessions, pickSession, buildActivity, moodFor, seasonFor, readToday, todayText } = require('./activity');
 const { DiscordIPC } = require('./discord');
 const setup = require('./setup');
 const { isPublic } = require('./repository');
@@ -31,6 +32,11 @@ function activate(context) {
   const language = () => pickLanguage(config().get('language'), vscode.env.language);
   const t = () => TEXTS[language()];
   const say = (text) => { bar.text = `$(broadcast) Claude: ${text}`; };
+
+  const summary = () => {
+    const today = readToday(path.join(DATA_DIR, 'usage.json'));
+    return today && todayText(today, language());
+  };
 
   // Só uma janela do VS Code publica: a última que teve foco.
   const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
@@ -61,6 +67,7 @@ function activate(context) {
 
   async function tick() {
     const options = config();
+    bar.tooltip = summary() || 'PairCoding';
     if (!options.get('enabled')) { disconnect(); return say(t().off); }
     if (!setup.isInstalled()) return say(t().notConnected);
     if (!client) await connect();
@@ -73,6 +80,8 @@ function activate(context) {
     const sleeping = options.get('showIdle') ? { state: 'sleeping', startedAt: idleSince } : null;
 
     const link = options.get('showRepository') && working?.repository;
+    // Quem usa imagens próprias pode não ter a versão de festa delas.
+    const ownImages = options.get('imageBaseUrl') !== options.inspect('imageBaseUrl')?.defaultValue;
     const activity = isLeader()
       ? buildActivity(working || sleeping, {
         showFileName: options.get('showFileName'),
@@ -80,6 +89,8 @@ function activate(context) {
         hiddenProjects: options.get('hiddenProjects'),
         imageBaseUrl: options.get('imageBaseUrl'),
         language: language(),
+        mood: working && options.get('showMood') ? moodFor(working.startedAt) : null,
+        season: options.get('showSeason') && !ownImages ? seasonFor() : null,
         repository: link && !options.get('hiddenProjects').includes(working.project) && isPublic(link) ? link : null,
       })
       : null;
@@ -131,13 +142,17 @@ function activate(context) {
   async function menu() {
     const text = t();
     const onOff = (key) => (config().get(key) ? text.on : text.off);
+    const today = summary();
     const items = [
+      ...(today ? [{ label: `$(calendar) ${today}`, run: () => {} }] : []),
       ...(setup.isInstalled() ? [] : [{ label: text.menuConnect, run: connectClaude }]),
       { label: `${text.menuStatus}: ${onOff('enabled')}`, run: () => set('enabled', !config().get('enabled')) },
       { label: `${text.menuFile}: ${onOff('showFileName')}`, run: () => set('showFileName', !config().get('showFileName')) },
       { label: `${text.menuProject}: ${onOff('showProjectName')}`, run: () => set('showProjectName', !config().get('showProjectName')) },
       { label: `${text.menuRepository}: ${onOff('showRepository')}`, run: () => set('showRepository', !config().get('showRepository')) },
       { label: `${text.menuIdle}: ${onOff('showIdle')}`, run: () => set('showIdle', !config().get('showIdle')) },
+      { label: `${text.menuMood}: ${onOff('showMood')}`, run: () => set('showMood', !config().get('showMood')) },
+      { label: `${text.menuSeason}: ${onOff('showSeason')}`, run: () => set('showSeason', !config().get('showSeason')) },
       { label: `${text.menuLanguage}: ${text.name}`, run: chooseLanguage },
     ];
     (await vscode.window.showQuickPick(items, { title: 'PairCoding' }))?.run();

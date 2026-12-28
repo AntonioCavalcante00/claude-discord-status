@@ -9,3 +9,5 @@ paircoding-icon.png
 *.png
 !media/icon.png
 .gitattributes
+media/christmas/**
+media/newyear/**

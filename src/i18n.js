@@ -19,7 +19,8 @@ const TEXTS = {
     removeFailed: 'Não foi possível remover',
     menuConnect: 'Conectar ao Claude Code', menuStatus: 'Status no Discord',
     menuFile: 'Mostrar nome do arquivo', menuProject: 'Mostrar nome do projeto',
-    menuIdle: 'Mostrar quando ocioso',
+    menuIdle: 'Mostrar quando ocioso', menuMood: 'Mascote com humor', menuSeason: 'Clima de Natal e Ano Novo',
+    today: (time, n) => `Hoje: ${time} com o Claude em ${n} ${n === 1 ? 'projeto' : 'projetos'}`,
     menuRepository: 'Mostrar botão do repositório', repositoryButton: 'Ver repositório',
     project: 'Projeto',
     // [com nome do arquivo, sem nome do arquivo]
@@ -37,6 +38,9 @@ const TEXTS = {
       done: [null, 'Claude terminou a tarefa'],
       sleeping: [null, 'Claude está dormindo'],
       mcp: [null, 'Claude está usando ferramentas MCP'],
+      coffee: [null, 'Claude está pensando com um café'],
+      tired: [null, 'Claude está cansado, mas pensando'],
+      sleepy: [null, 'Claude está pensando com sono'],
     },
   },
   en: {
@@ -54,7 +58,8 @@ const TEXTS = {
     removeFailed: 'Could not remove',
     menuConnect: 'Connect to Claude Code', menuStatus: 'Discord status',
     menuFile: 'Show file name', menuProject: 'Show project name',
-    menuIdle: 'Show when idle',
+    menuIdle: 'Show when idle', menuMood: 'Mascot moods', menuSeason: 'Christmas and New Year look',
+    today: (time, n) => `Today: ${time} with Claude in ${n} ${n === 1 ? 'project' : 'projects'}`,
     menuRepository: 'Show repository button', repositoryButton: 'View repository',
     project: 'Project',
     verbs: {
@@ -71,6 +76,9 @@ const TEXTS = {
       done: [null, 'Claude finished the task'],
       sleeping: [null, 'Claude is sleeping'],
       mcp: [null, 'Claude is using MCP tools'],
+      coffee: [null, 'Claude is thinking over coffee'],
+      tired: [null, 'Claude is tired but still thinking'],
+      sleepy: [null, 'Claude is thinking half asleep'],
     },
   },
   es: {
@@ -88,7 +96,8 @@ const TEXTS = {
     removeFailed: 'No se pudo desconectar',
     menuConnect: 'Conectar con Claude Code', menuStatus: 'Estado en Discord',
     menuFile: 'Mostrar nombre del archivo', menuProject: 'Mostrar nombre del proyecto',
-    menuIdle: 'Mostrar cuando esté inactivo',
+    menuIdle: 'Mostrar cuando esté inactivo', menuMood: 'Mascota con humor', menuSeason: 'Ambiente de Navidad y Año Nuevo',
+    today: (time, n) => `Hoy: ${time} con Claude en ${n} ${n === 1 ? 'proyecto' : 'proyectos'}`,
     menuRepository: 'Mostrar botón del repositorio', repositoryButton: 'Ver repositorio',
     project: 'Proyecto',
     verbs: {
@@ -105,6 +114,9 @@ const TEXTS = {
       done: [null, 'Claude terminó la tarea'],
       sleeping: [null, 'Claude está durmiendo'],
       mcp: [null, 'Claude está usando herramientas MCP'],
+      coffee: [null, 'Claude está pensando con un café'],
+      tired: [null, 'Claude está cansado, pero sigue pensando'],
+      sleepy: [null, 'Claude está pensando con sueño'],
     },
   },
   fr: {
@@ -122,7 +134,8 @@ const TEXTS = {
     removeFailed: 'Déconnexion impossible',
     menuConnect: 'Se connecter à Claude Code', menuStatus: 'Statut Discord',
     menuFile: 'Afficher le nom du fichier', menuProject: 'Afficher le nom du projet',
-    menuIdle: 'Afficher en cas d’inactivité',
+    menuIdle: 'Afficher en cas d’inactivité', menuMood: 'Humeurs de la mascotte', menuSeason: 'Ambiance de Noël et du Nouvel An',
+    today: (time, n) => `Aujourd’hui : ${time} avec Claude sur ${n} ${n === 1 ? 'projet' : 'projets'}`,
     menuRepository: 'Afficher le bouton du dépôt', repositoryButton: 'Voir le dépôt',
     project: 'Projet',
     verbs: {
@@ -139,6 +152,9 @@ const TEXTS = {
       done: [null, 'Claude a terminé la tâche'],
       sleeping: [null, 'Claude dort'],
       mcp: [null, 'Claude utilise des outils MCP'],
+      coffee: [null, 'Claude réfléchit avec un café'],
+      tired: [null, 'Claude est fatigué mais réfléchit encore'],
+      sleepy: [null, 'Claude réfléchit à moitié endormi'],
     },
   },
   de: {
@@ -156,7 +172,8 @@ const TEXTS = {
     removeFailed: 'Trennen nicht möglich',
     menuConnect: 'Mit Claude Code verbinden', menuStatus: 'Discord-Status',
     menuFile: 'Dateinamen anzeigen', menuProject: 'Projektnamen anzeigen',
-    menuIdle: 'Bei Inaktivität anzeigen',
+    menuIdle: 'Bei Inaktivität anzeigen', menuMood: 'Launen des Maskottchens', menuSeason: 'Weihnachts- und Neujahrslook',
+    today: (time, n) => `Heute: ${time} mit Claude in ${n} ${n === 1 ? 'Projekt' : 'Projekten'}`,
     menuRepository: 'Repository-Button anzeigen', repositoryButton: 'Repository ansehen',
     project: 'Projekt',
     verbs: {
@@ -173,6 +190,9 @@ const TEXTS = {
       done: [null, 'Claude ist mit der Aufgabe fertig'],
       sleeping: [null, 'Claude schläft'],
       mcp: [null, 'Claude nutzt MCP-Werkzeuge'],
+      coffee: [null, 'Claude denkt bei einem Kaffee nach'],
+      tired: [null, 'Claude ist müde, denkt aber weiter'],
+      sleepy: [null, 'Claude denkt im Halbschlaf nach'],
     },
   },
 };

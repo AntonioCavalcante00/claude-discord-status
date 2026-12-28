@@ -10,5 +10,7 @@
   "imageBaseUrl": "Public address of the folder with the GIFs (https). Discord fetches the image from it. Leave empty to use no image.",
   "language": "Language of the menu, messages and Discord status. \"auto\" follows the VS Code language.",
   "showIdle": "Keep showing the mascot, asleep, while Claude Code is idle.",
+  "showMood": "Let the mascot change mood while thinking: coffee in the morning, tired after 4 hours of use, sleepy after midnight. Anyone who can see your profile sees it.",
+  "showSeason": "Dress up the mascot for Christmas (December 1 to 26) and New Year (December 27 to January 2).",
   "showRepository": "Show a button that opens the project repository on GitHub, GitLab or Bitbucket. Public repositories only: the extension opens the repository page to check."
 }

@@ -1,5 +1,21 @@
 # Changelog / Versões
 
+## 0.5.0
+
+- Mascot moods while Claude is thinking: coffee in the morning, tired after 4 hours of
+  use and sleepy after midnight. To turn them off, use **Mascot moods** in the menu.
+- Christmas look from December 1 to 26 and New Year look from December 27 to January 2,
+  on every animation. To turn them off, use **Christmas and New Year look** in the menu.
+- Daily summary in the menu and on the status bar, such as "Today: 5 h with Claude in 3
+  projects". It appears only in VS Code and does not store project names.
+
+**Português:** o mascote muda de humor enquanto o Claude pensa: toma café de manhã, fica
+cansado depois de 4 horas de uso e com sono de madrugada. Para desligar, use **Mascote
+com humor** no menu. Todas as animações ganham clima de Natal (1 a 26 de dezembro) e de
+Ano Novo (27 de dezembro a 2 de janeiro); para desligar, use **Clima de Natal e Ano
+Novo** no menu. Novo resumo do dia no menu e na barra inferior, como "Hoje: 5 h com
+o Claude em 3 projetos". Ele aparece só no VS Code e não guarda o nome dos projetos.
+
 ## 0.4.0
 
 - Windows and Linux support, checked by automated tests on both systems.

@@ -40,8 +40,10 @@ function pipePaths() {
 
 function open(file) {
   return new Promise((resolve, reject) => {
-    const socket = net.createConnection(file, () => resolve(socket));
-    socket.once('error', reject);
+    const socket = net.createConnection(file, () => { clearTimeout(limit); resolve(socket); });
+    // Sem resposta, desiste: a extensão tenta de novo depois.
+    const limit = setTimeout(() => { socket.destroy(); reject(new Error('sem resposta')); }, 3000);
+    socket.once('error', (error) => { clearTimeout(limit); reject(error); });
   });
 }
 

@@ -2,11 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Chamado pelo Claude Code a cada evento. Guarda SOMENTE: estado, nome do
-// arquivo, nome da pasta do projeto, endereço do repositório e horários. Nunca conteúdo, comandos,
+// arquivo, nome da pasta do projeto, endereço do repositório, horários e o
+// resumo do dia (tempo e um código por projeto). Nunca conteúdo, comandos,
 // prompts ou caminhos completos. Arquivo autossuficiente: é copiado para
 // ~/.claude-discord-status/.
 const fs = require('fs');
 const os = require('os');
+const crypto = require('crypto');
 const path = require('path');
 
 const DIR = process.env.CLAUDE_STATUS_DIR || path.join(os.homedir(), '.claude-discord-status');
@@ -76,13 +78,30 @@ function writeJson(file, data) {
 // O tempo de uso é um só para todas as conversas e projetos. Só recomeça depois
 // de uma pausa longa.
 const USAGE_BREAK = 60 * 60 * 1000;
+const PAUSE = 10 * 60 * 1000; // pausas maiores não entram na soma do dia
 
-function usageStart(sessionStart, now) {
+function dayOf(time) {
+  const d = new Date(time);
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+// Resumo do dia: tempo somado e um código curto por projeto, sem o nome.
+function addToDay(usage, project, now) {
+  const date = dayOf(now);
+  const day = usage.day?.date === date ? usage.day : { date, ms: 0, projects: [] };
+  const gap = now - usage.updatedAt;
+  const ms = day.ms + (gap > 0 && gap < PAUSE ? gap : 0);
+  const code = project && crypto.createHash('sha256').update(project).digest('hex').slice(0, 8);
+  const projects = code && !day.projects.includes(code) ? [...day.projects, code] : day.projects;
+  return { date, ms, projects };
+}
+
+function usageStart(sessionStart, now, project) {
   const file = path.join(DIR, 'usage.json');
   let usage = { startedAt: sessionStart || now, updatedAt: now };
   try { usage = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
   const startedAt = now - usage.updatedAt < USAGE_BREAK ? usage.startedAt : now;
-  writeJson(file, { startedAt, updatedAt: now });
+  writeJson(file, { startedAt, updatedAt: now, day: addToDay(usage, project, now) });
   return startedAt;
 }
 
@@ -129,18 +148,22 @@ function handle(input, now = Date.now()) {
   const target = input.hook_event_name === 'PreToolUse' &&
     (input.tool_input?.file_path || input.tool_input?.notebook_path);
 
+  const project = projectName(input.cwd);
+  // Só abrir uma conversa ainda não conta como projeto do dia.
+  const worked = input.hook_event_name === 'SessionStart' ? null : project;
+
   fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
   writeJson(file, {
     state,
     file: target ? path.basename(target) : null,
-    project: projectName(input.cwd),
+    project,
     repository: repositoryOf(input.cwd),
-    startedAt: usageStart(previous.startedAt, now),
+    startedAt: usageStart(previous.startedAt, now, worked),
     updatedAt: now,
   });
 }
 
-module.exports = { handle, stateFor, projectName, webAddress, repositoryOf };
+module.exports = { handle, stateFor, projectName, webAddress, repositoryOf, dayOf };
 
 if (require.main === module) {
   let raw = '';

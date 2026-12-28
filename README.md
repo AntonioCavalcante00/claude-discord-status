@@ -32,9 +32,31 @@ thinking, editing, reading, running a command or waiting for you.
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/done.gif" width="72" alt="Mascot celebrating"> | Finished replying | Claude finished the task |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/sleeping.gif" width="72" alt="Mascot asleep in bed"> | Idle, with VS Code open | Claude is sleeping |
 
+While Claude is thinking, the mascot can also change mood. To always show the normal
+one, turn off **Mascot moods** in the menu.
+
+| Animation | When | Text |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/coffee.gif" width="72" alt="Mascot drinking coffee"> | From 5 to 10 a.m. | Claude is thinking over coffee |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/tired.gif" width="72" alt="Tired mascot with a low battery"> | After 4 hours of use | Claude is tired but still thinking |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/sleepy.gif" width="72" alt="Sleepy mascot in a nightcap"> | From midnight to 5 a.m. | Claude is thinking half asleep |
+
+On holidays, every animation dresses up, following your computer's date. To turn this
+off, use **Christmas and New Year look** in the menu.
+
+| Christmas: December 1 to 26 🎄 | New Year: December 27 to January 2 🎆 |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/typing.gif" width="72" alt="Mascot in a Santa hat, with snow"> <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/christmas/coffee.gif" width="72" alt="Mascot in a Santa hat drinking coffee"> | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/typing.gif" width="72" alt="Mascot in a party hat, with fireworks"> <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/newyear/done.gif" width="72" alt="Mascot celebrating with fireworks"> |
+
 The status also shows how long you have been using Claude Code. The timer carries
 on across conversations and projects, and restarts after a one-hour break. File and project names
 appear only if you turn them on.
+
+## Daily summary
+
+Click **Claude:** in the status bar, or hover over it, to see your day: for example,
+"Today: 5 h with Claude in 3 projects". Breaks longer than 10 minutes are not
+counted. The summary appears only in VS Code and never goes to Discord.
 
 ## Requirements
 
@@ -67,6 +89,8 @@ bar and choose **Connect to Claude Code**.
 | `claudeStatus.showProjectName` | off | Shows the project folder name |
 | `claudeStatus.showRepository` | off | Shows a **View repository** button, for public repositories only |
 | `claudeStatus.showIdle` | on | Shows the sleeping mascot while idle |
+| `claudeStatus.showMood` | on | Lets the mascot change mood while thinking |
+| `claudeStatus.showSeason` | on | Dresses up the mascot for Christmas and New Year (not with a custom `imageBaseUrl`) |
 | `claudeStatus.hiddenProjects` | empty | Project folders that never appear |
 | `claudeStatus.imageBaseUrl` | this repository | Address of the animations; empty turns images off |
 
@@ -86,9 +110,9 @@ sends your status to **Discord**, through the Discord app on your computer.
 | Question | Answer |
 | --- | --- |
 | When is data sent? | Automatically in the background while VS Code is open, and only after you click **Connect**. Turn it off anytime with **Discord status** in the menu. |
-| What is sent to Discord? | The current state (such as "Claude is thinking"), a start time, the VS Code process number, the Application ID and the animation address. The file name, project folder name and repository link are sent **only if you turn them on**. |
+| What is sent to Discord? | The current state (such as "Claude is thinking"), a start time, the VS Code process number, the Application ID and the animation address. With mascot moods on, the status can reveal that it is morning or late at night for you. The file name, project folder name and repository link are sent **only if you turn them on**. |
 | What is never stored or sent? | Your code, commands, prompts, conversations, credentials and full file paths. Claude Code passes event data to the extension, which reads it in memory and keeps only the items listed here. |
-| What stays on your computer? | In `~/.claude-discord-status/`: the state, file name, project folder name, repository address, session identifier and times. Session records are deleted when the session ends. The usage timer stays until you delete the data. |
+| What stays on your computer? | In `~/.claude-discord-status/`: the state, file name, project folder name, repository address, session identifier and times. Session records are deleted when the session ends. The usage timer and the daily summary (total time and a short code for each project, without its name) stay until you delete the data; the summary starts over each day. |
 | Who receives it, and where? | Discord, a company based in the United States, which shows the status to people who can see your profile. [Discord's privacy policy](https://discord.com/privacy) covers storage, retention and location. Discord loads the animations from GitHub. |
 | Does it access the internet? | Only if you turn on the repository button. It then opens the project page on GitHub, GitLab or Bitbucket, without your account, to check that it is public. That site sees the request and your IP address. |
 | Is it anonymized? | No. The status appears on your Discord profile. |

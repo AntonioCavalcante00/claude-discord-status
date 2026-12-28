@@ -9,6 +9,10 @@ const SIZE = 32;
 const SCALE = 16; // 512x512
 const PALETTE = ['#1e1f2b', '#e8825a', '#b85c3c', '#ffffff', '#1a1a1a', '#6b6f85', '#c9ccd8', '#5ee08a'];
 const [BG, BODY, SHADE, WHITE, DARK, GREY, LIGHT, GREEN] = PALETTE.keys();
+// Cores extras, usadas só nos GIFs de festa (16 cores em vez de 8).
+const [RED, GOLD] = [8, 9];
+const PARTY_PALETTE = [...PALETTE, '#e23b3b', '#ffd34d', ...Array(6).fill('#000000')];
+let season = null; // null, 'christmas' ou 'newyear'
 
 function canvas() {
   const px = new Uint8Array(SIZE * SIZE).fill(BG);
@@ -18,8 +22,44 @@ function canvas() {
   return { px, rect };
 }
 
+// Gorro de Natal ou chapéu de festa, no lugar da antena.
+function hat(rect, dy) {
+  if (season === 'christmas') {
+    rect(15, dy, 9, 1, RED); rect(12, 1 + dy, 13, 2, RED); rect(10, 3 + dy, 12, 2, RED);
+    rect(9, 5 + dy, 14, 2, WHITE); rect(24, 3 + dy, 3, 3, WHITE);
+  } else if (season === 'newyear') {
+    rect(15, dy, 2, 1, WHITE); rect(13, 1 + dy, 6, 2, RED); rect(12, 3 + dy, 8, 2, GOLD); rect(11, 5 + dy, 10, 2, RED);
+  }
+}
+
+// Versão pequena, com 5 pixels de largura.
+function smallHat(rect, x, y) {
+  if (!season) return;
+  rect(x + 2, y, 1, 1, WHITE); rect(x + 1, y + 1, 3, 1, RED);
+  rect(x, y + 2, 5, 1, season === 'christmas' ? RED : GOLD); rect(x, y + 3, 5, 1, season === 'christmas' ? WHITE : RED);
+}
+
+// Neve ou fogos, só onde o fundo está vazio.
+function backdrop({ px }, f) {
+  const dot = (x, y, c) => { if (x >= 0 && x < SIZE && y >= 0 && y < SIZE && px[y * SIZE + x] === BG) px[y * SIZE + x] = c; };
+  if (season === 'christmas') {
+    for (const [k, x] of [1, 5, 9, 23, 27, 30].entries()) {
+      for (const y of [0, 16]) dot(x + (f % 2), (y + k * 5 + f * 4) % SIZE, k % 2 ? LIGHT : WHITE);
+    }
+  } else if (season === 'newyear') {
+    for (const [cx, cy, late, color] of [[4, 5, 0, GOLD], [28, 16, 2, RED], [3, 21, 1, GREEN]]) {
+      const r = (f + late) % 4;
+      if (r === 0) dot(cx, cy, WHITE);
+      else for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
+        const reach = x && y ? Math.max(1, r - 1) : r;
+        dot(cx + x * reach, cy + y * reach, r === 3 ? GOLD : color);
+      }
+    }
+  }
+}
+
 // Bichinho redondo com uma antena.
-function mascot(rect, { dy = 0, eyes = 'open', look = 0 } = {}) {
+function mascot(rect, { dy = 0, eyes = 'open', look = 0, bare = false } = {}) {
   rect(15, 3 + dy, 2, 3, SHADE);
   rect(14, 2 + dy, 4, 2, BODY);
   rect(10, 6 + dy, 12, 1, BODY);
@@ -31,8 +71,10 @@ function mascot(rect, { dy = 0, eyes = 'open', look = 0 } = {}) {
     else {
       rect(x, 11 + dy, 3, 4, WHITE);
       rect(x + 1 + look, 12 + dy, 1, 2, DARK);
+      if (eyes === 'half') rect(x, 11 + dy, 3, 2, SHADE); // pálpebra caída
     }
   }
+  if (!bare) hat(rect, dy);
 }
 
 const SCENES = {
@@ -106,6 +148,7 @@ const SCENES = {
       rect(x + 5, y, 3, 1, color); rect(x + 6, y + 1, 1, 2, k ? GREY : SHADE);
       rect(x + 2, y + 3, 9, 1, color); rect(x, y + 4, 13, 9, color); rect(x + 1, y + 13, 11, 1, k ? GREY : SHADE);
       for (const e of [3, 8]) { rect(x + e, y + 6, 2, 3, WHITE); rect(x + e + (k ? 0 : 1), y + 7, 1, 2, DARK); }
+      smallHat(rect, x + 4, y - 1);
     }
     // Uma mensagem passa de um para o outro.
     rect(4, 25, 9, 4, GREY); rect(19, 25, 9, 4, GREY);
@@ -148,9 +191,42 @@ const SCENES = {
     rect(11, 15, 1, 2, DARK); rect(11, 19, 1, 2, DARK);
     // Cobertor que sobe e desce com a respiração.
     rect(15, 13 - breath, 14, 10 + breath, GREEN); rect(15, 13 - breath, 2, 10 + breath, WHITE);
+    smallHat(rect, 27, 16); // pendurado no pé da cama
     if (f > 0) z(12, 8, 4, LIGHT);
     if (f > 1) z(17, 4, 4, LIGHT);
     if (f > 2) z(23, 0, 5, WHITE);
+  }) },
+  coffee: { delay: 45, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    const sip = f === 2;
+    mascot(rect, { eyes: sip ? 'closed' : 'open' });
+    // Caneca que sobe para o gole, com vapor.
+    const y = sip ? 16 : 23;
+    rect(11, y, 9, 7, WHITE); rect(12, y, 7, 1, DARK); rect(20, y + 1, 2, 1, WHITE);
+    rect(21, y + 2, 1, 2, WHITE); rect(20, y + 4, 2, 1, WHITE); rect(14, y + 3, 3, 2, BODY);
+    rect(9, y + 2, 3, 3, BODY); rect(9, y + 4, 3, 1, SHADE);
+    if (!sip) for (const [k, x] of [24, 27].entries()) {
+      const shift = (f + k) % 2;
+      rect(x + shift, 20, 1, 2, LIGHT); rect(x + 1 - shift, 22, 1, 2, LIGHT); rect(x + shift, 24, 1, 2, LIGHT);
+    }
+  }) },
+  tired: { delay: 50, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    mascot(rect, { dy: f === 1 || f === 2 ? 2 : 1, eyes: f === 2 ? 'closed' : 'half' });
+    rect(26, 7 + f * 2, 1, 1, LIGHT); rect(25, 8 + f * 2, 3, 2, LIGHT); // gota de suor
+    // Bateria quase no fim, piscando.
+    rect(9, 24, 13, 7, LIGHT); rect(22, 26, 2, 3, LIGHT); rect(10, 25, 11, 5, DARK);
+    if (f % 2 === 0) rect(11, 26, 2, 3, BODY);
+  }) },
+  sleepy: { delay: 55, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    const dy = [3, 4, 6, 3][f];
+    // Lua e estrelas.
+    rect(3, 2, 3, 1, LIGHT); rect(2, 3, 2, 3, LIGHT); rect(3, 6, 3, 1, LIGHT);
+    rect(28, 14, 1, 1, f % 2 ? WHITE : GREY); rect(2, 13, 1, 1, f % 2 ? GREY : WHITE);
+    mascot(rect, { dy, eyes: f === 2 ? 'closed' : 'half', bare: true });
+    const cap = season === 'christmas' ? RED : GREEN;
+    // Touca de dormir.
+    rect(9, 5 + dy, 14, 2, WHITE); rect(10, 3 + dy, 12, 2, cap); rect(12, 1 + dy, 10, 2, cap);
+    rect(15, dy - 1, 9, 2, cap); rect(22, 1 + dy, 3, 2, cap); rect(24, 3 + dy, 3, 3, WHITE);
+    rect(9, 29, 14, 1, SHADE);
   }) },
   done: { delay: 25, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
     const dy = [3, 1, 0, 1][f];
@@ -196,21 +272,29 @@ function lzw(pixels, minSize) {
 
 const u16 = (n) => [n & 255, n >> 8];
 
-function gif(frames, delay) {
+function paint(draw, f, theme) {
+  season = theme;
+  const art = canvas();
+  draw(art);
+  backdrop(art, f);
+  return art;
+}
+
+function gif(frames, delay, theme = null) {
+  const bits = theme ? 4 : 3;
   const side = SIZE * SCALE;
-  const bytes = [...Buffer.from('GIF89a'), ...u16(side), ...u16(side), 0xf2, 0, 0];
-  for (const hex of PALETTE) bytes.push(...Buffer.from(hex.slice(1), 'hex'));
+  const bytes = [...Buffer.from('GIF89a'), ...u16(side), ...u16(side), 0xef + bits, 0, 0];
+  for (const hex of theme ? PARTY_PALETTE : PALETTE) bytes.push(...Buffer.from(hex.slice(1), 'hex'));
   bytes.push(0x21, 0xff, 11, ...Buffer.from('NETSCAPE2.0'), 3, 1, 0, 0, 0); // repete para sempre
-  for (const draw of frames) {
-    const art = canvas();
-    draw(art);
+  for (const [f, draw] of frames.entries()) {
+    const art = paint(draw, f, theme);
     const big = new Uint8Array(side * side);
     for (let y = 0; y < side; y++) {
       for (let x = 0; x < side; x++) big[y * side + x] = art.px[((y / SCALE) | 0) * SIZE + ((x / SCALE) | 0)];
     }
     bytes.push(0x21, 0xf9, 4, 4, ...u16(delay), 0, 0);
-    bytes.push(0x2c, 0, 0, 0, 0, ...u16(side), ...u16(side), 0, 3);
-    const data = lzw(big, 3);
+    bytes.push(0x2c, 0, 0, 0, 0, ...u16(side), ...u16(side), 0, bits);
+    const data = lzw(big, bits);
     for (let i = 0; i < data.length; i += 255) {
       const block = data.slice(i, i + 255);
       bytes.push(block.length, ...block);
@@ -222,8 +306,11 @@ function gif(frames, delay) {
 }
 
 const out = path.join(__dirname, '..', 'media');
-fs.mkdirSync(out, { recursive: true });
+for (const theme of ['christmas', 'newyear']) fs.mkdirSync(path.join(out, theme), { recursive: true });
 for (const [name, scene] of Object.entries(SCENES)) {
   fs.writeFileSync(path.join(out, `${name}.gif`), gif(scene.frames, scene.delay));
+  for (const theme of ['christmas', 'newyear']) {
+    fs.writeFileSync(path.join(out, theme, `${name}.gif`), gif(scene.frames, scene.delay, theme));
+  }
 }
 console.log('GIFs gerados em media/');
