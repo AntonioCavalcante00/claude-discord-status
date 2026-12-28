@@ -23,7 +23,7 @@ git clone https://github.com/AntonioCavalcante00/claude-discord-status.git
 cd claude-discord-status
 npm test
 npm run package
-code --install-extension paircoding-0.3.0.vsix --force
+code --install-extension paircoding-0.4.0.vsix --force
 ```
 
 Then reload the VS Code window.
@@ -37,6 +37,7 @@ Then reload the VS Code window.
 | `src/setup.js` | Installs and removes the hooks |
 | `src/activity.js` | Picks the session and builds the text |
 | `src/discord.js` | Talks to the Discord app |
+| `src/repository.js` | Checks that a repository is public |
 | `src/i18n.js` | Texts in every language |
 | `src/paths.js` | Paths of the files used |
 | `src/uninstall.js` | Cleanup on uninstall |

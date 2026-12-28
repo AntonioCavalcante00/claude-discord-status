@@ -10,7 +10,7 @@ const TEXTS = {
     active: 'no Discord', idle: 'ocioso', on: 'ligado',
     askTitle: 'Conectar ao Claude Code?',
     askDetail: 'A extensão vai adicionar hooks em ~/.claude/settings.json (com cópia de segurança). ' +
-      'Ela anota neste computador só o estado, o nome do arquivo, o nome da pasta do projeto e horários. ' +
+      'Ela anota neste computador só o estado, o nome do arquivo, o nome da pasta do projeto, o endereço do repositório e horários. ' +
       'Nunca código, comandos ou conversas. Os nomes só aparecem no Discord se você ativar.',
     askButton: 'Conectar',
     connected: 'Conectado. Abra uma sessão nova do Claude Code.',
@@ -20,6 +20,7 @@ const TEXTS = {
     menuConnect: 'Conectar ao Claude Code', menuStatus: 'Status no Discord',
     menuFile: 'Mostrar nome do arquivo', menuProject: 'Mostrar nome do projeto',
     menuIdle: 'Mostrar quando ocioso',
+    menuRepository: 'Mostrar botão do repositório', repositoryButton: 'Ver repositório',
     project: 'Projeto',
     // [com nome do arquivo, sem nome do arquivo]
     verbs: {
@@ -35,6 +36,7 @@ const TEXTS = {
       permission: [null, 'Claude precisa de permissão'],
       done: [null, 'Claude terminou a tarefa'],
       sleeping: [null, 'Claude está dormindo'],
+      mcp: [null, 'Claude está usando ferramentas MCP'],
     },
   },
   en: {
@@ -43,7 +45,7 @@ const TEXTS = {
     active: 'on Discord', idle: 'idle', on: 'on',
     askTitle: 'Connect to Claude Code?',
     askDetail: 'The extension will add hooks to ~/.claude/settings.json (keeping a backup). ' +
-      'On this computer it records only the state, file name, project folder name and times. ' +
+      'On this computer it records only the state, file name, project folder name, repository address and times. ' +
       'Never code, commands or conversations. Names appear on Discord only if you turn them on.',
     askButton: 'Connect',
     connected: 'Connected. Start a new Claude Code session.',
@@ -53,6 +55,7 @@ const TEXTS = {
     menuConnect: 'Connect to Claude Code', menuStatus: 'Discord status',
     menuFile: 'Show file name', menuProject: 'Show project name',
     menuIdle: 'Show when idle',
+    menuRepository: 'Show repository button', repositoryButton: 'View repository',
     project: 'Project',
     verbs: {
       writing: ['Claude is editing', 'Claude is writing code'],
@@ -67,6 +70,7 @@ const TEXTS = {
       permission: [null, 'Claude needs permission'],
       done: [null, 'Claude finished the task'],
       sleeping: [null, 'Claude is sleeping'],
+      mcp: [null, 'Claude is using MCP tools'],
     },
   },
   es: {
@@ -75,7 +79,7 @@ const TEXTS = {
     active: 'en Discord', idle: 'inactivo', on: 'activado',
     askTitle: '¿Conectar con Claude Code?',
     askDetail: 'La extensión añadirá hooks a ~/.claude/settings.json (con copia de seguridad). ' +
-      'En este equipo solo anota el estado, el nombre del archivo, el nombre de la carpeta del proyecto y horarios. ' +
+      'En este equipo solo anota el estado, el nombre del archivo, el nombre de la carpeta del proyecto, la dirección del repositorio y horarios. ' +
       'Nunca código, comandos ni conversaciones. Los nombres solo aparecen en Discord si los activas.',
     askButton: 'Conectar',
     connected: 'Conectado. Abre una sesión nueva de Claude Code.',
@@ -85,6 +89,7 @@ const TEXTS = {
     menuConnect: 'Conectar con Claude Code', menuStatus: 'Estado en Discord',
     menuFile: 'Mostrar nombre del archivo', menuProject: 'Mostrar nombre del proyecto',
     menuIdle: 'Mostrar cuando esté inactivo',
+    menuRepository: 'Mostrar botón del repositorio', repositoryButton: 'Ver repositorio',
     project: 'Proyecto',
     verbs: {
       writing: ['Claude está editando', 'Claude está escribiendo código'],
@@ -99,6 +104,7 @@ const TEXTS = {
       permission: [null, 'Claude necesita permiso'],
       done: [null, 'Claude terminó la tarea'],
       sleeping: [null, 'Claude está durmiendo'],
+      mcp: [null, 'Claude está usando herramientas MCP'],
     },
   },
   fr: {
@@ -107,7 +113,7 @@ const TEXTS = {
     active: 'sur Discord', idle: 'inactif', on: 'activé',
     askTitle: 'Se connecter à Claude Code ?',
     askDetail: "L'extension va ajouter des hooks à ~/.claude/settings.json (avec une copie de sauvegarde). " +
-      "Sur cet ordinateur, elle note seulement l'état, le nom du fichier, le nom du dossier du projet et les horaires. " +
+      "Sur cet ordinateur, elle note seulement l'état, le nom du fichier, le nom du dossier du projet, l'adresse du dépôt et les horaires. " +
       "Jamais de code, de commandes ni de conversations. Les noms n'apparaissent sur Discord que si vous les activez.",
     askButton: 'Connecter',
     connected: 'Connecté. Ouvrez une nouvelle session Claude Code.',
@@ -117,6 +123,7 @@ const TEXTS = {
     menuConnect: 'Se connecter à Claude Code', menuStatus: 'Statut Discord',
     menuFile: 'Afficher le nom du fichier', menuProject: 'Afficher le nom du projet',
     menuIdle: 'Afficher en cas d’inactivité',
+    menuRepository: 'Afficher le bouton du dépôt', repositoryButton: 'Voir le dépôt',
     project: 'Projet',
     verbs: {
       writing: ['Claude modifie', 'Claude écrit du code'],
@@ -131,6 +138,7 @@ const TEXTS = {
       permission: [null, 'Claude a besoin d’une autorisation'],
       done: [null, 'Claude a terminé la tâche'],
       sleeping: [null, 'Claude dort'],
+      mcp: [null, 'Claude utilise des outils MCP'],
     },
   },
   de: {
@@ -139,7 +147,7 @@ const TEXTS = {
     active: 'auf Discord', idle: 'inaktiv', on: 'an',
     askTitle: 'Mit Claude Code verbinden?',
     askDetail: 'Die Erweiterung fügt Hooks zu ~/.claude/settings.json hinzu (mit Sicherungskopie). ' +
-      'Auf diesem Computer speichert sie nur Status, Dateiname, Name des Projektordners und Zeiten. ' +
+      'Auf diesem Computer speichert sie nur Status, Dateiname, Name des Projektordners, Adresse des Repositorys und Zeiten. ' +
       'Niemals Code, Befehle oder Unterhaltungen. Namen erscheinen nur auf Discord, wenn du sie einschaltest.',
     askButton: 'Verbinden',
     connected: 'Verbunden. Starte eine neue Claude-Code-Sitzung.',
@@ -149,6 +157,7 @@ const TEXTS = {
     menuConnect: 'Mit Claude Code verbinden', menuStatus: 'Discord-Status',
     menuFile: 'Dateinamen anzeigen', menuProject: 'Projektnamen anzeigen',
     menuIdle: 'Bei Inaktivität anzeigen',
+    menuRepository: 'Repository-Button anzeigen', repositoryButton: 'Repository ansehen',
     project: 'Projekt',
     verbs: {
       writing: ['Claude bearbeitet', 'Claude schreibt Code'],
@@ -163,6 +172,7 @@ const TEXTS = {
       permission: [null, 'Claude braucht eine Freigabe'],
       done: [null, 'Claude ist mit der Aufgabe fertig'],
       sleeping: [null, 'Claude schläft'],
+      mcp: [null, 'Claude nutzt MCP-Werkzeuge'],
     },
   },
 };

@@ -27,6 +27,7 @@ está fazendo: pensando, editando, lendo, rodando um comando ou esperando você.
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/testing.gif" width="72" alt="Mascote com tubos de ensaio"> | Rodando testes | Claude está rodando os testes |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/git.gif" width="72" alt="Mascote guardando um documento"> | Fazendo commit ou push | Claude está salvando no Git |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/team.gif" width="72" alt="Dois mascotes"> | Usando outros agentes | Claude está trabalhando em equipe |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/mcp.gif" width="72" alt="Mascote ligando um cabo na tomada"> | Usando ferramentas externas (MCP) | Claude está usando ferramentas MCP |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/permission.gif" width="72" alt="Mascote levantando a mão"> | Precisa da sua aprovação | Claude precisa de permissão |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/done.gif" width="72" alt="Mascote comemorando"> | Terminou de responder | Claude terminou a tarefa |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/sleeping.gif" width="72" alt="Mascote dormindo na cama"> | Ocioso, com o VS Code aberto | Claude está dormindo |
@@ -61,6 +62,7 @@ escolha **Conectar ao Claude Code**.
 | `claudeStatus.language` | `auto` | Idioma: `auto` (o do VS Code), `pt`, `en`, `es`, `fr` ou `de` |
 | `claudeStatus.showFileName` | desligado | Mostra o nome do arquivo |
 | `claudeStatus.showProjectName` | desligado | Mostra o nome da pasta do projeto |
+| `claudeStatus.showRepository` | desligado | Mostra o botão **Ver repositório**, só para repositórios públicos |
 | `claudeStatus.showIdle` | ligado | Mostra o mascote dormindo quando ocioso |
 | `claudeStatus.hiddenProjects` | vazio | Pastas de projeto que nunca aparecem |
 | `claudeStatus.imageBaseUrl` | este repositório | Endereço das animações; vazio desliga a imagem |
@@ -73,15 +75,24 @@ escolha **Conectar ao Claude Code**.
 | procurando o Discord | Abra o app de desktop do Discord |
 | ocioso | Abra uma sessão nova do Claude Code e envie uma mensagem |
 
-## Privacidade
+## Privacidade e uso de dados
 
-Seu código, comandos, prompts e conversas **não são guardados nem enviados**.
-O autor não recebe nenhum dado: não há servidor, conta nem telemetria.
+O autor não recebe nenhum dado: não há servidor, conta nem telemetria. A extensão
+envia o seu status ao **Discord**, pelo app do Discord no seu computador.
+
+| Pergunta | Resposta |
+| --- | --- |
+| Quando os dados são enviados? | Automaticamente, em segundo plano, com o VS Code aberto, e só depois que você clica em **Conectar**. Desligue quando quiser em **Status no Discord**, no menu. |
+| O que vai para o Discord? | O estado atual (como "Claude está pensando"), um horário de início, o número do processo do VS Code, o Application ID e o endereço da animação. O nome do arquivo, o da pasta do projeto e o link do repositório vão **só se você ativar**. |
+| O que nunca é guardado nem enviado? | Seu código, comandos, prompts, conversas, credenciais e caminhos completos. O Claude Code entrega os dados do evento à extensão, que os lê na memória e guarda só os itens listados aqui. |
+| O que fica no seu computador? | Em `~/.claude-discord-status/`: o estado, o nome do arquivo, o da pasta do projeto, o endereço do repositório, o identificador da sessão e horários. Os registros são apagados quando a sessão termina. O tempo de uso fica até você apagar os dados. |
+| Quem recebe, e onde? | O Discord, empresa com sede nos Estados Unidos, que mostra o status a quem pode ver seu perfil. A [política do Discord](https://discord.com/privacy) trata de armazenamento, prazo e local. O Discord carrega as animações do GitHub. |
+| Ela acessa a internet? | Só se você ligar o botão do repositório. Nesse caso, abre a página do projeto no GitHub, GitLab ou Bitbucket, sem usar sua conta, para conferir se é pública. O site vê o acesso e o seu endereço IP. |
+| Os dados são anônimos? | Não. O status aparece no seu perfil do Discord. |
+| O que muda no seu computador? | Depois que você clica em **Conectar**, são adicionados hooks em `~/.claude/settings.json`, com cópia de segurança. **PairCoding: Desconectar e apagar dados**, na Paleta de Comandos, remove tudo. |
 
 Nomes de arquivo e projeto podem revelar um cliente ou uma pessoa. Deixe essas
-opções desligadas em trabalho sigiloso.
-
-Veja os detalhes e a LGPD em
+opções desligadas em trabalho sigiloso. Mais detalhes em
 [PRIVACIDADE.md](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md).
 
 ## Remover

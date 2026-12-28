@@ -7,6 +7,7 @@ const { DATA_DIR, SESSIONS_DIR, LEADER_FILE } = require('./paths');
 const { readSessions, pickSession, buildActivity } = require('./activity');
 const { DiscordIPC } = require('./discord');
 const setup = require('./setup');
+const { isPublic } = require('./repository');
 const { TEXTS, pickLanguage } = require('./i18n');
 
 // App do Discord usado por todos. É um identificador público, não uma senha.
@@ -71,6 +72,7 @@ function activate(context) {
     else idleSince = idleSince || Date.now();
     const sleeping = options.get('showIdle') ? { state: 'sleeping', startedAt: idleSince } : null;
 
+    const link = options.get('showRepository') && working?.repository;
     const activity = isLeader()
       ? buildActivity(working || sleeping, {
         showFileName: options.get('showFileName'),
@@ -78,6 +80,7 @@ function activate(context) {
         hiddenProjects: options.get('hiddenProjects'),
         imageBaseUrl: options.get('imageBaseUrl'),
         language: language(),
+        repository: link && !options.get('hiddenProjects').includes(working.project) && isPublic(link) ? link : null,
       })
       : null;
     say(activity && working ? t().active : t().idle);
@@ -133,6 +136,7 @@ function activate(context) {
       { label: `${text.menuStatus}: ${onOff('enabled')}`, run: () => set('enabled', !config().get('enabled')) },
       { label: `${text.menuFile}: ${onOff('showFileName')}`, run: () => set('showFileName', !config().get('showFileName')) },
       { label: `${text.menuProject}: ${onOff('showProjectName')}`, run: () => set('showProjectName', !config().get('showProjectName')) },
+      { label: `${text.menuRepository}: ${onOff('showRepository')}`, run: () => set('showRepository', !config().get('showRepository')) },
       { label: `${text.menuIdle}: ${onOff('showIdle')}`, run: () => set('showIdle', !config().get('showIdle')) },
       { label: `${text.menuLanguage}: ${text.name}`, run: chooseLanguage },
     ];

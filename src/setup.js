@@ -8,7 +8,8 @@ const { DATA_DIR, HOOK_FILE, SETTINGS_FILE } = require('./paths');
 
 const EVENTS = ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'PostToolUseFailure', 'Notification', 'Stop', 'SessionEnd'];
 
-const isOurs = (hook) => String(hook.command || '').includes(HOOK_FILE);
+const slashes = (value) => value.replace(/\\/g, '/');
+const isOurs = (hook) => slashes(String(hook.command || '')).includes(slashes(HOOK_FILE).replace(/js$/, ''));
 
 function readSettings(file) {
   let text;
@@ -50,16 +51,39 @@ function withoutOurs(settings) {
 
 const quote = (value) => `"${value.replace(/(["\\$`])/g, '\\$1')}"`;
 
+// No Windows, um pequeno hook.cmd define a variável e abre o Node do VS Code.
+function windowsLauncher(runtime, env = process.env) {
+  let program = runtime.replace(/%/g, '%%');
+  // %LOCALAPPDATA% evita problemas com acentos no nome do usuário.
+  for (const name of ['LOCALAPPDATA', 'USERPROFILE']) {
+    const base = env[name];
+    if (base && runtime.toLowerCase().startsWith(`${base.toLowerCase()}\\`)) {
+      program = `%${name}%${runtime.slice(base.length).replace(/%/g, '%%')}`;
+      break;
+    }
+  }
+  return `@echo off\r\nset ELECTRON_RUN_AS_NODE=1\r\n"${program}" "%~dp0hook.js"\r\n`;
+}
+
+function hookCommand(runtime, hookFile, platform = process.platform) {
+  // Usa o Node embutido no VS Code, então ninguém precisa instalar o Node.
+  if (platform !== 'win32') return { command: `ELECTRON_RUN_AS_NODE=1 ${quote(runtime)} ${quote(hookFile)}` };
+  const launcher = hookFile.replace(/js$/, 'cmd');
+  // Caminho simples: a mesma linha funciona no Git Bash e no PowerShell.
+  if (/^[\w:\\.-]+$/.test(launcher)) return { command: slashes(launcher) };
+  return { command: `& '${launcher.replace(/'/g, "''")}'`, shell: 'powershell' };
+}
+
 function install({ runtime = process.execPath, settingsFile = SETTINGS_FILE } = {}) {
   const settings = withoutOurs(readSettings(settingsFile));
   fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
   fs.copyFileSync(path.join(__dirname, 'hook.js'), HOOK_FILE);
 
-  // Usa o Node embutido no VS Code, então ninguém precisa instalar o Node.
-  const command = `ELECTRON_RUN_AS_NODE=1 ${quote(runtime)} ${quote(HOOK_FILE)}`;
+  if (process.platform === 'win32') fs.writeFileSync(HOOK_FILE.replace(/js$/, 'cmd'), windowsLauncher(runtime));
+
   settings.hooks = settings.hooks || {};
   for (const event of EVENTS) {
-    const hook = { type: 'command', command, timeout: 5 };
+    const hook = { type: 'command', ...hookCommand(runtime, HOOK_FILE), timeout: 10 };
     if (event !== 'SessionEnd') hook.async = true;
     (settings.hooks[event] = settings.hooks[event] || []).push({ hooks: [hook] });
   }
@@ -79,4 +103,4 @@ function uninstall({ settingsFile = SETTINGS_FILE } = {}) {
   fs.rmSync(DATA_DIR, { recursive: true, force: true });
 }
 
-module.exports = { install, uninstall, isInstalled, EVENTS };
+module.exports = { install, uninstall, isInstalled, hookCommand, windowsLauncher, EVENTS };

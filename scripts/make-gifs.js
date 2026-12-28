@@ -118,6 +118,19 @@ const SCENES = {
     rect(25, 3 - up, 5, 4, BODY); rect(25, 2 - up, 1, 1, BODY); rect(27, 2 - up, 1, 1, BODY); rect(29, 2 - up, 1, 1, BODY);
     rect(15, 23, 2, 4, up ? WHITE : LIGHT); rect(15, 28, 2, 2, up ? WHITE : LIGHT);
   }) },
+  mcp: { delay: 35, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    const x = [3, 7, 12, 12][f];
+    const on = f > 1;
+    mascot(rect, { look: on ? 0 : 1, eyes: f === 3 ? 'closed' : 'open' });
+    // Tomada à direita e plugue chegando pela esquerda; ao encaixar, acende.
+    rect(20, 21, 9, 10, GREY); rect(21, 22, 7, 8, LIGHT);
+    rect(21, 24, 2, 1, DARK); rect(21, 27, 2, 1, DARK);
+    rect(25, 25, 2, 2, on ? GREEN : DARK);
+    rect(x + 5, 24, 4, 1, WHITE); rect(x + 5, 27, 4, 1, WHITE);
+    rect(0, 25, x, 2, SHADE); rect(x, 23, 5, 6, BODY); rect(x + 5, 23, 1, 6, SHADE);
+    if (f === 2) for (const [sx, sy] of [[18, 21], [19, 30], [30, 22], [30, 29], [16, 30]]) rect(sx, sy, 1, 1, WHITE);
+    if (f === 3) for (const [sx, sy] of [[17, 21], [30, 20], [31, 25], [30, 31]]) rect(sx, sy, 1, 1, GREEN);
+  }) },
   sleeping: { delay: 60, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
     const breath = f === 1 || f === 2 ? 1 : 0;
     const z = (x, y, n, c) => { // letra Z de n x n

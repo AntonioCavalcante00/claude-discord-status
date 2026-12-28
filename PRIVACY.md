@@ -2,7 +2,7 @@
 
 [Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md) | **English**
 
-Last updated: December 27, 2026. Applies to version 0.3.0.
+Last updated: December 28, 2026. Applies to version 0.4.0.
 
 This document explains what the **PairCoding** extension does with your
 data. It was written with Brazil's General Data Protection Law (LGPD, Law
@@ -24,6 +24,7 @@ data. It was written with Brazil's General Data Protection Law (LGPD, Law
 | Claude Code session identifier | Tell sessions apart | No |
 | File name, without its path | Show in the status | Only if you turn it on |
 | Project folder name | Show in the status and hide projects | Only if you turn it on |
+| Repository address, without user or password | Show the repository button | Only if you turn it on and the repository is public |
 | VS Code process number | Keep two windows from publishing at once | Yes, to the local app |
 | Application ID (the same for everyone) | Identify the application shown | Yes |
 
@@ -50,6 +51,9 @@ this in `src/hook.js`.
 - **Discord:** receives the status through the app on your computer and shows it
   to anyone who can see your profile. From then on,
   [Discord's privacy policy](https://discord.com/privacy) applies.
+- **GitHub, GitLab or Bitbucket:** only if you turn on the repository button. The
+  extension opens the project page, without your account, to check that it is public.
+  The site sees the request and your IP address.
 - **GitHub:** hosts the animations. Discord fetches them from the address in
   `claudeStatus.imageBaseUrl`. Leave it empty to use no images.
 

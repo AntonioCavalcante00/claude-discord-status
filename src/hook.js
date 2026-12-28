@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Chamado pelo Claude Code a cada evento. Guarda SOMENTE: estado, nome do
-// arquivo, nome da pasta do projeto e horários. Nunca conteúdo, comandos,
+// arquivo, nome da pasta do projeto, endereço do repositório e horários. Nunca conteúdo, comandos,
 // prompts ou caminhos completos. Arquivo autossuficiente: é copiado para
 // ~/.claude-discord-status/.
 const fs = require('fs');
@@ -38,6 +38,8 @@ function stateFor(input) {
   switch (input.hook_event_name) {
     case 'PreToolUse': {
       if (input.agent_id) return 'team'; // ferramenta usada por outro agente
+      // Ferramentas de MCP se chamam mcp__servidor__ferramenta. O nome não é guardado.
+      if (String(input.tool_name).startsWith('mcp__')) return 'mcp';
       const state = TOOLS[input.tool_name] || 'thinking';
       return state === 'terminal' ? commandState(input.tool_input?.command) : state;
     }
@@ -55,14 +57,20 @@ function stateFor(input) {
 function projectName(cwd) {
   if (!cwd) return null;
   // Worktrees do Claude ficam em <projeto>/.claude/worktrees/<nome>.
-  return path.basename(cwd.split(`${path.sep}.claude${path.sep}worktrees${path.sep}`)[0]);
+  return path.basename(cwd.split(/[\\/]\.claude[\\/]worktrees[\\/]/)[0]);
 }
 
 // Grava em um arquivo temporário e troca: quem lê nunca vê um arquivo pela metade.
 function writeJson(file, data) {
   const tmp = `${file}.${process.pid}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(data), { mode: 0o600 });
-  fs.renameSync(tmp, file);
+  // No Windows, a troca falha se alguém estiver lendo o arquivo naquele instante.
+  for (let tries = 3; ; tries--) {
+    try { return fs.renameSync(tmp, file); } catch (error) {
+      if (tries === 1) { fs.rmSync(tmp, { force: true }); throw error; }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 30);
+    }
+  }
 }
 
 // O tempo de uso é um só para todas as conversas e projetos. Só recomeça depois
@@ -76,6 +84,34 @@ function usageStart(sessionStart, now) {
   const startedAt = now - usage.updatedAt < USAGE_BREAK ? usage.startedAt : now;
   writeJson(file, { startedAt, updatedAt: now });
   return startedAt;
+}
+
+// Transforma o endereço do Git em um link, sem usuário, senha ou token.
+function webAddress(remote) {
+  const match = /^(?:https?:\/\/|ssh:\/\/|git:\/\/)?(?:[^@/]+@)?(github\.com|gitlab\.com|bitbucket\.org)(?::\d+\/|[:/])([\w./-]+?)(?:\.git)?\/?$/i
+    .exec(String(remote || '').trim());
+  if (!match || !match[2].includes('/') || match[2].includes('..')) return null;
+  return `https://${match[1].toLowerCase()}/${match[2]}`;
+}
+
+// Procura o endereço "origin" na pasta do projeto ou nas pastas acima.
+function repositoryOf(cwd) {
+  try {
+    let dir = cwd;
+    while (!fs.existsSync(path.join(dir, '.git'))) {
+      if (path.dirname(dir) === dir) return null;
+      dir = path.dirname(dir);
+    }
+    let git = path.join(dir, '.git');
+    if (fs.statSync(git).isFile()) { // worktree: aponta para a pasta principal
+      git = path.resolve(dir, fs.readFileSync(git, 'utf8').replace(/^gitdir:\s*/, '').trim());
+      const common = path.join(git, 'commondir');
+      if (fs.existsSync(common)) git = path.resolve(git, fs.readFileSync(common, 'utf8').trim());
+    }
+    const origin = fs.readFileSync(path.join(git, 'config'), 'utf8').split(/^\s*\[/m)
+      .find((section) => section.startsWith('remote "origin"]'));
+    return webAddress(/^\s*url\s*=\s*(.+)$/m.exec(origin || '')?.[1]);
+  } catch { return null; }
 }
 
 function handle(input, now = Date.now()) {
@@ -98,12 +134,13 @@ function handle(input, now = Date.now()) {
     state,
     file: target ? path.basename(target) : null,
     project: projectName(input.cwd),
+    repository: repositoryOf(input.cwd),
     startedAt: usageStart(previous.startedAt, now),
     updatedAt: now,
   });
 }
 
-module.exports = { handle, stateFor, projectName };
+module.exports = { handle, stateFor, projectName, webAddress, repositoryOf };
 
 if (require.main === module) {
   let raw = '';

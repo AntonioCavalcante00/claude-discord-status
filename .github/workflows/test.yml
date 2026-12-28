@@ -1,0 +1,44 @@
+# Testa nos três sistemas, usando o Node embutido no próprio VS Code.
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Baixar o VS Code (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL https://update.code.visualstudio.com/latest/linux-x64/stable | tar xz -C "$RUNNER_TEMP"
+          echo "TEST_RUNTIME=$RUNNER_TEMP/VSCode-linux-x64/code" >> "$GITHUB_ENV"
+      - name: Baixar o VS Code (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/code.zip" https://update.code.visualstudio.com/latest/win32-x64-archive/stable
+          mkdir "$RUNNER_TEMP/Microsoft VS Code"
+          tar.exe --version | head -1
+          /c/Windows/System32/tar.exe -xf "$(cygpath -w "$RUNNER_TEMP/code.zip")" -C "$(cygpath -w "$RUNNER_TEMP/Microsoft VS Code")"
+          echo "TEST_RUNTIME=$(cygpath -w "$RUNNER_TEMP/Microsoft VS Code/Code.exe")" >> "$GITHUB_ENV"
+      - name: Testar
+        shell: bash
+        run: |
+          set -o pipefail
+          echo "VS Code: ${TEST_RUNTIME:-node}"
+          npm test 2>&1 | tee saida.txt || {
+            # Mostra a falha no resumo do GitHub.
+            grep -A25 '^✖ failing tests' saida.txt | head -60 | sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g;s/^/::error::/' || true
+            exit 1
+          }

@@ -31,8 +31,11 @@ function pipePaths() {
   const ids = [...Array(10).keys()];
   if (process.platform === 'win32') return ids.map((i) => `\\\\?\\pipe\\discord-ipc-${i}`);
   const { XDG_RUNTIME_DIR, TMPDIR, TMP, TEMP } = process.env;
-  const base = XDG_RUNTIME_DIR || TMPDIR || TMP || TEMP || '/tmp';
-  return ids.map((i) => path.join(base, `discord-ipc-${i}`));
+  const bases = [...new Set([XDG_RUNTIME_DIR, TMPDIR, TMP, TEMP, '/tmp'].filter(Boolean))];
+  // No Linux, o Discord instalado por Flatpak ou Snap usa uma subpasta.
+  const folders = process.platform === 'linux'
+    ? ['', 'app/com.discordapp.Discord', '.flatpak/com.discordapp.Discord/xdg-run', 'snap.discord'] : [''];
+  return bases.flatMap((base) => folders.flatMap((folder) => ids.map((i) => path.join(base, folder, `discord-ipc-${i}`))));
 }
 
 function open(file) {

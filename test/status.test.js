@@ -16,6 +16,7 @@ const setup = require('../src/setup');
 const { readSessions, pickSession, buildActivity } = require('../src/activity');
 const { DiscordIPC, encode, decode, OP } = require('../src/discord');
 const sessions = path.join(tmp, 'data', 'sessions');
+const windows = process.platform === 'win32';
 
 test('hook guarda só nomes, nunca conteúdo ou caminho completo', () => {
   handle({ session_id: 'a', hook_event_name: 'PreToolUse', tool_name: 'Edit', cwd: '/x/loja/.claude/worktrees/w1',
@@ -49,18 +50,33 @@ test('instala e remove sem mexer no que já existia', () => {
   const settingsFile = path.join(tmp, 'settings.json');
   const original = { model: 'x', hooks: { Stop: [{ hooks: [{ type: 'command', command: 'echo meu' }] }] } };
   fs.writeFileSync(settingsFile, JSON.stringify(original), { mode: 0o600 });
-  setup.install({ settingsFile });
-  setup.install({ settingsFile });
+  const runtime = process.env.TEST_RUNTIME || process.execPath; // no CI, o próprio VS Code
+  setup.install({ settingsFile, runtime });
+  setup.install({ settingsFile, runtime });
   const installed = JSON.parse(fs.readFileSync(settingsFile));
   assert.strictEqual(installed.hooks.Stop.length, 2);
-  assert.strictEqual(fs.statSync(settingsFile).mode & 0o777, 0o600);
+  if (!windows) assert.strictEqual(fs.statSync(settingsFile).mode & 0o777, 0o600);
 
   // Executa o comando instalado exatamente como o Claude Code faria.
-  const command = installed.hooks.PreToolUse[0].hooks[0].command;
-  execFileSync('/bin/sh', ['-c', command], {
-    input: JSON.stringify({ session_id: 'b', hook_event_name: 'PreToolUse', tool_name: 'Bash', cwd: '/x/loja' }),
-  });
-  assert.strictEqual(readSessions(sessions)[0].state, 'terminal');
+  const { command } = installed.hooks.PreToolUse[0].hooks[0];
+  const powershell = ['powershell.exe', ['-NoProfile', '-NonInteractive', '-Command']];
+  const run = ([shell, args], line, id) => {
+    execFileSync(shell, [...args, line], {
+      input: JSON.stringify({ session_id: id, hook_event_name: 'PreToolUse', tool_name: 'Edit', cwd: '/x/loja', tool_input: { file_path: '/x/ação.js' } }),
+    });
+    const saved = JSON.parse(fs.readFileSync(path.join(sessions, `${id}.json`), 'utf8'));
+    assert.deepStrictEqual([saved.state, saved.file], ['writing', 'ação.js'], line);
+  };
+  if (windows) {
+    // Com e sem Git Bash, e com espaço ou acento no nome do usuário.
+    run([process.env.TEST_BASH || 'C:\\Program Files\\Git\\bin\\bash.exe', ['-c']], command, 'bash');
+    run(powershell, command, 'ps');
+    const folder = path.join(tmp, "José d'Ávila", 'dados');
+    fs.cpSync(process.env.CLAUDE_STATUS_DIR, folder, { recursive: true });
+    const special = setup.hookCommand(runtime, path.join(folder, 'hook.js'));
+    assert.strictEqual(special.shell, 'powershell');
+    run(powershell, special.command, 'espaco');
+  } else run(['/bin/sh', ['-c']], command, 'sh');
 
   setup.uninstall({ settingsFile });
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(settingsFile)), original);
@@ -74,9 +90,12 @@ test('JSON quebrado não é sobrescrito', () => {
   assert.strictEqual(fs.readFileSync(settingsFile, 'utf8'), '{ quebrado');
 });
 
-test('conversa com um Discord falso', { skip: process.platform === 'win32' }, async () => {
-  const dir = fs.mkdtempSync('/tmp/cs-');
+test('conversa com um Discord falso', async () => {
+  const dir = fs.mkdtempSync(windows ? path.join(tmp, 'ipc-') : '/tmp/cs-');
   process.env.XDG_RUNTIME_DIR = dir;
+  const linux = process.platform === 'linux' ? 'app/com.discordapp.Discord' : ''; // como no Flatpak
+  fs.mkdirSync(path.join(dir, linux), { recursive: true });
+  const address = windows ? '\\\\?\\pipe\\discord-ipc-0' : path.join(dir, linux, 'discord-ipc-0');
   const received = [];
   let done;
   const got = new Promise((resolve) => { done = resolve; });
@@ -87,7 +106,7 @@ test('conversa com um Discord falso', { skip: process.platform === 'win32' }, as
       else done();
     }
   }));
-  await new Promise((r) => server.listen(path.join(dir, 'discord-ipc-0'), r));
+  await new Promise((r) => server.listen(address, r));
   const client = new DiscordIPC('123456789012345678');
   client.on('ready', () => client.setActivity({ details: 'oi' }));
   await client.connect();
@@ -130,6 +149,7 @@ test('novos status: guarda só a categoria, nunca o comando', () => {
   for (const c of ['ls', 'git status', 'cat jest.config.js', 'pip install pytest', 'echo git push', '']) assert.strictEqual(bash(c), 'terminal', c);
 
   assert.strictEqual(stateFor({ hook_event_name: 'PreToolUse', tool_name: 'WebSearch' }), 'web');
+  assert.strictEqual(stateFor({ hook_event_name: 'PreToolUse', tool_name: 'mcp__clienteX__buscar' }), 'mcp');
   assert.strictEqual(stateFor({ hook_event_name: 'PreToolUse', tool_name: 'Read', agent_id: 'x' }), 'team');
   assert.strictEqual(stateFor({ hook_event_name: 'Notification', notification_type: 'permission_prompt' }), 'permission');
   assert.strictEqual(stateFor({ hook_event_name: 'Stop' }), 'done');
@@ -160,4 +180,40 @@ test('tempo de uso continua entre conversas e recomeça após pausa longa', () =
   handle({ session_id: 'p1', hook_event_name: 'SessionEnd' });
   assert.strictEqual(at('p2', t0 + 100 * min), t0); // outro projeto, mesmo contador
   assert.strictEqual(at('p2', t0 + 161 * min), t0 + 161 * min); // pausa de mais de 1 h
+});
+
+test('repositório: link sem credenciais, achado na pasta ou na worktree', () => {
+  const { webAddress, repositoryOf } = require('../src/hook');
+  const link = 'https://github.com/ana/loja';
+  for (const url of ['git@github.com:ana/loja.git', 'https://ana:SEGREDO@github.com/ana/loja.git', 'ssh://git@github.com/ana/loja',
+    'ssh://git@github.com:22/ana/loja.git', 'https://github.com/ana/loja/']) assert.strictEqual(webAddress(url), link, url);
+  for (const url of ['', '/Users/ana/loja', 'https://git.empresa.com/ana/loja', 'https://github.com.golpe.com/ana/loja', 'https://golpe.com/github.com/a/b']) {
+    assert.strictEqual(webAddress(url), null, url);
+  }
+  const repo = path.join(tmp, 'loja');
+  execFileSync('git', ['init', '-q', repo]);
+  execFileSync('git', ['-C', repo, 'remote', 'add', 'outro', 'https://github.com/x/errado']);
+  execFileSync('git', ['-C', repo, 'remote', 'add', 'origin', 'https://ana:SEGREDO@github.com/ana/loja.git']);
+  execFileSync('git', ['-C', repo, '-c', 'user.name=a', '-c', 'user.email=a@a', 'commit', '-q', '--allow-empty', '-m', 'x']);
+  execFileSync('git', ['-C', repo, 'worktree', 'add', '-q', path.join(tmp, 'wt')]);
+  fs.mkdirSync(path.join(repo, 'src'));
+  assert.strictEqual(repositoryOf(path.join(repo, 'src')), link);
+  assert.strictEqual(repositoryOf(path.join(tmp, 'wt')), link);
+
+  const session = { state: 'thinking', startedAt: 0, repository: link };
+  assert.strictEqual(buildActivity(session, {}).buttons, undefined); // desligado por padrão
+  assert.deepStrictEqual(buildActivity(session, { repository: link }).buttons, [{ label: 'Ver repositório', url: link }]);
+  for (const text of Object.values(require('../src/i18n').TEXTS)) assert.ok(text.repositoryButton.length <= 32);
+});
+
+test('Windows: atalho sem acentos e comando seguro', () => {
+  const env = { LOCALAPPDATA: 'C:\\Users\\José\\AppData\\Local' };
+  const code = 'C:\\Users\\José\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe';
+  const launcher = setup.windowsLauncher(code, env);
+  assert.match(launcher, /"%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\Code\.exe" "%~dp0hook\.js"/);
+  assert.doesNotMatch(launcher, /José/);
+  assert.deepStrictEqual(setup.hookCommand(code, 'C:\\Users\\ana\\.claude-discord-status\\hook.js', 'win32'),
+    { command: 'C:/Users/ana/.claude-discord-status/hook.cmd' });
+  assert.deepStrictEqual(setup.hookCommand(code, "C:\\Users\\D'Ávila\\hook.js", 'win32'),
+    { command: "& 'C:\\Users\\D''Ávila\\hook.cmd'", shell: 'powershell' });
 });

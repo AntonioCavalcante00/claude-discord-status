@@ -1,5 +1,5 @@
 {
-  "description": "Shows what Claude Code is doing in your Discord status. Unofficial project.",
+  "description": "Shows what Claude Code is doing in your Discord status. After you connect, it sends the status to Discord automatically through the desktop app; file and project names only if you turn them on. No telemetry. Unofficial project.",
   "menu": "PairCoding: Options",
   "connect": "PairCoding: Connect to Claude Code",
   "remove": "PairCoding: Disconnect and delete data",
@@ -9,5 +9,6 @@
   "hiddenProjects": "Project folders that never appear on Discord.",
   "imageBaseUrl": "Public address of the folder with the GIFs (https). Discord fetches the image from it. Leave empty to use no image.",
   "language": "Language of the menu, messages and Discord status. \"auto\" follows the VS Code language.",
-  "showIdle": "Keep showing the mascot, asleep, while Claude Code is idle."
+  "showIdle": "Keep showing the mascot, asleep, while Claude Code is idle.",
+  "showRepository": "Show a button that opens the project repository on GitHub, GitLab or Bitbucket. Public repositories only: the extension opens the repository page to check."
 }

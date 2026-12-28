@@ -12,7 +12,7 @@ const WAITING_TTL = 5 * 60 * 1000;
 const IMAGES = {
   writing: 'typing', reading: 'reading', terminal: 'terminal', thinking: 'thinking', waiting: 'waiting',
   web: 'web', testing: 'testing', git: 'git', team: 'team', permission: 'permission', done: 'done',
-  sleeping: 'sleeping',
+  sleeping: 'sleeping', mcp: 'mcp',
 };
 const IDLE = ['waiting', 'permission', 'done'];
 
@@ -37,7 +37,7 @@ function pickSession(sessions, now = Date.now()) {
 const clip = (text) => (text.length > 128 ? `${text.slice(0, 127)}…` : text);
 
 function buildActivity(session, options) {
-  const { showFileName, showProjectName, hiddenProjects = [], imageBaseUrl, language = 'pt' } = options;
+  const { showFileName, showProjectName, hiddenProjects = [], imageBaseUrl, language = 'pt', repository } = options;
   if (!session || hiddenProjects.includes(session.project)) return null;
   const [withFile, generic] = TEXTS[language].verbs[session.state];
   const activity = {
@@ -51,6 +51,7 @@ function buildActivity(session, options) {
       large_text: generic,
     };
   }
+  if (repository) activity.buttons = [{ label: TEXTS[language].repositoryButton, url: repository }];
   return activity;
 }
 
