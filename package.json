@@ -2,7 +2,7 @@
   "name": "paircoding",
   "displayName": "PairCoding",
   "description": "%description%",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "AntonioDev",
   "author": { "name": "Antonio Cavalcante" },
   "icon": "media/icon.png",
@@ -29,6 +29,7 @@
         "claudeStatus.language": { "type": "string", "enum": ["auto", "pt", "en", "es", "fr", "de"], "enumItemLabels": ["Auto", "Português (Brasil)", "English", "Español", "Français", "Deutsch"], "default": "auto", "scope": "application", "description": "%language%" },
         "claudeStatus.showFileName": { "type": "boolean", "default": false, "scope": "application", "description": "%showFileName%" },
         "claudeStatus.showProjectName": { "type": "boolean", "default": false, "scope": "application", "description": "%showProjectName%" },
+        "claudeStatus.showIdle": { "type": "boolean", "default": true, "scope": "application", "description": "%showIdle%" },
         "claudeStatus.hiddenProjects": { "type": "array", "items": { "type": "string" }, "default": [], "scope": "application", "description": "%hiddenProjects%" },
         "claudeStatus.imageBaseUrl": { "type": "string", "default": "https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media", "scope": "application", "description": "%imageBaseUrl%" }
       }

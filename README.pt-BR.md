@@ -29,8 +29,10 @@ está fazendo: pensando, editando, lendo, rodando um comando ou esperando você.
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/team.gif" width="72" alt="Dois mascotes"> | Usando outros agentes | Claude está trabalhando em equipe |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/permission.gif" width="72" alt="Mascote levantando a mão"> | Precisa da sua aprovação | Claude precisa de permissão |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/done.gif" width="72" alt="Mascote comemorando"> | Terminou de responder | Claude terminou a tarefa |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/sleeping.gif" width="72" alt="Mascote dormindo na cama"> | Ocioso, com o VS Code aberto | Claude está dormindo |
 
-O status também mostra há quanto tempo a sessão está aberta. O nome do arquivo
+O status também mostra há quanto tempo você está usando o Claude Code. O tempo
+continua entre conversas e projetos e recomeça depois de uma pausa de uma hora. O nome do arquivo
 e o do projeto só aparecem se você ativar.
 
 ## Requisitos
@@ -59,6 +61,7 @@ escolha **Conectar ao Claude Code**.
 | `claudeStatus.language` | `auto` | Idioma: `auto` (o do VS Code), `pt`, `en`, `es`, `fr` ou `de` |
 | `claudeStatus.showFileName` | desligado | Mostra o nome do arquivo |
 | `claudeStatus.showProjectName` | desligado | Mostra o nome da pasta do projeto |
+| `claudeStatus.showIdle` | ligado | Mostra o mascote dormindo quando ocioso |
 | `claudeStatus.hiddenProjects` | vazio | Pastas de projeto que nunca aparecem |
 | `claudeStatus.imageBaseUrl` | este repositório | Endereço das animações; vazio desliga a imagem |
 

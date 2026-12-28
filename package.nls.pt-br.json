@@ -8,5 +8,6 @@
   "showProjectName": "Mostrar o nome da pasta do projeto (visível para quem vê seu perfil).",
   "hiddenProjects": "Pastas de projeto que nunca aparecem no Discord.",
   "imageBaseUrl": "Endereço público da pasta com os GIFs (https). O Discord busca a imagem nesse endereço. Deixe vazio para não usar imagem.",
-  "language": "Idioma do menu, das mensagens e do status no Discord. \"auto\" segue o idioma do VS Code."
+  "language": "Idioma do menu, das mensagens e do status no Discord. \"auto\" segue o idioma do VS Code.",
+  "showIdle": "Continuar mostrando o mascote, dormindo, quando o Claude Code estiver ocioso."
 }

@@ -29,8 +29,10 @@ thinking, editing, reading, running a command or waiting for you.
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/team.gif" width="72" alt="Two mascots"> | Using other agents | Claude is working as a team |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/permission.gif" width="72" alt="Mascot raising a hand"> | Needs your approval | Claude needs permission |
 | <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/done.gif" width="72" alt="Mascot celebrating"> | Finished replying | Claude finished the task |
+| <img src="https://raw.githubusercontent.com/AntonioCavalcante00/claude-discord-status/main/media/sleeping.gif" width="72" alt="Mascot asleep in bed"> | Idle, with VS Code open | Claude is sleeping |
 
-The status also shows how long the session has been open. File and project names
+The status also shows how long you have been using Claude Code. The timer carries
+on across conversations and projects, and restarts after a one-hour break. File and project names
 appear only if you turn them on.
 
 ## Requirements
@@ -59,6 +61,7 @@ bar and choose **Connect to Claude Code**.
 | `claudeStatus.language` | `auto` | Language: `auto` (same as VS Code), `pt`, `en`, `es`, `fr` or `de` |
 | `claudeStatus.showFileName` | off | Shows the file name |
 | `claudeStatus.showProjectName` | off | Shows the project folder name |
+| `claudeStatus.showIdle` | on | Shows the sleeping mascot while idle |
 | `claudeStatus.hiddenProjects` | empty | Project folders that never appear |
 | `claudeStatus.imageBaseUrl` | this repository | Address of the animations; empty turns images off |
 

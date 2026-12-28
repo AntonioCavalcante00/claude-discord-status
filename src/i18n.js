@@ -19,6 +19,7 @@ const TEXTS = {
     removeFailed: 'Não foi possível remover',
     menuConnect: 'Conectar ao Claude Code', menuStatus: 'Status no Discord',
     menuFile: 'Mostrar nome do arquivo', menuProject: 'Mostrar nome do projeto',
+    menuIdle: 'Mostrar quando ocioso',
     project: 'Projeto',
     // [com nome do arquivo, sem nome do arquivo]
     verbs: {
@@ -33,6 +34,7 @@ const TEXTS = {
       team: [null, 'Claude está trabalhando em equipe'],
       permission: [null, 'Claude precisa de permissão'],
       done: [null, 'Claude terminou a tarefa'],
+      sleeping: [null, 'Claude está dormindo'],
     },
   },
   en: {
@@ -50,6 +52,7 @@ const TEXTS = {
     removeFailed: 'Could not remove',
     menuConnect: 'Connect to Claude Code', menuStatus: 'Discord status',
     menuFile: 'Show file name', menuProject: 'Show project name',
+    menuIdle: 'Show when idle',
     project: 'Project',
     verbs: {
       writing: ['Claude is editing', 'Claude is writing code'],
@@ -63,6 +66,7 @@ const TEXTS = {
       team: [null, 'Claude is working as a team'],
       permission: [null, 'Claude needs permission'],
       done: [null, 'Claude finished the task'],
+      sleeping: [null, 'Claude is sleeping'],
     },
   },
   es: {
@@ -80,6 +84,7 @@ const TEXTS = {
     removeFailed: 'No se pudo desconectar',
     menuConnect: 'Conectar con Claude Code', menuStatus: 'Estado en Discord',
     menuFile: 'Mostrar nombre del archivo', menuProject: 'Mostrar nombre del proyecto',
+    menuIdle: 'Mostrar cuando esté inactivo',
     project: 'Proyecto',
     verbs: {
       writing: ['Claude está editando', 'Claude está escribiendo código'],
@@ -93,6 +98,7 @@ const TEXTS = {
       team: [null, 'Claude está trabajando en equipo'],
       permission: [null, 'Claude necesita permiso'],
       done: [null, 'Claude terminó la tarea'],
+      sleeping: [null, 'Claude está durmiendo'],
     },
   },
   fr: {
@@ -110,6 +116,7 @@ const TEXTS = {
     removeFailed: 'Déconnexion impossible',
     menuConnect: 'Se connecter à Claude Code', menuStatus: 'Statut Discord',
     menuFile: 'Afficher le nom du fichier', menuProject: 'Afficher le nom du projet',
+    menuIdle: 'Afficher en cas d’inactivité',
     project: 'Projet',
     verbs: {
       writing: ['Claude modifie', 'Claude écrit du code'],
@@ -123,6 +130,7 @@ const TEXTS = {
       team: [null, 'Claude travaille en équipe'],
       permission: [null, 'Claude a besoin d’une autorisation'],
       done: [null, 'Claude a terminé la tâche'],
+      sleeping: [null, 'Claude dort'],
     },
   },
   de: {
@@ -140,6 +148,7 @@ const TEXTS = {
     removeFailed: 'Trennen nicht möglich',
     menuConnect: 'Mit Claude Code verbinden', menuStatus: 'Discord-Status',
     menuFile: 'Dateinamen anzeigen', menuProject: 'Projektnamen anzeigen',
+    menuIdle: 'Bei Inaktivität anzeigen',
     project: 'Projekt',
     verbs: {
       writing: ['Claude bearbeitet', 'Claude schreibt Code'],
@@ -153,6 +162,7 @@ const TEXTS = {
       team: [null, 'Claude arbeitet im Team'],
       permission: [null, 'Claude braucht eine Freigabe'],
       done: [null, 'Claude ist mit der Aufgabe fertig'],
+      sleeping: [null, 'Claude schläft'],
     },
   },
 };

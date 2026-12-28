@@ -147,3 +147,17 @@ test('novos status: guarda só a categoria, nunca o comando', () => {
     assert.ok(fs.existsSync(path.join(__dirname, '../media', path.basename(assets.large_image))), state);
   }
 });
+
+test('tempo de uso continua entre conversas e recomeça após pausa longa', () => {
+  const min = 60 * 1000;
+  const t0 = Date.now() + 10 * 60 * min; // longe dos horários dos outros testes
+  const at = (id, time, event = 'UserPromptSubmit') => {
+    handle({ session_id: id, hook_event_name: event, cwd: `/x/${id}` }, time);
+    return JSON.parse(fs.readFileSync(path.join(process.env.CLAUDE_STATUS_DIR, 'sessions', `${id}.json`), 'utf8')).startedAt;
+  };
+  assert.strictEqual(at('p1', t0), t0);
+  assert.strictEqual(at('p1', t0 + 50 * min), t0);
+  handle({ session_id: 'p1', hook_event_name: 'SessionEnd' });
+  assert.strictEqual(at('p2', t0 + 100 * min), t0); // outro projeto, mesmo contador
+  assert.strictEqual(at('p2', t0 + 161 * min), t0 + 161 * min); // pausa de mais de 1 h
+});

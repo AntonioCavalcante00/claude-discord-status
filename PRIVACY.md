@@ -2,7 +2,7 @@
 
 [Português](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACIDADE.md) | **English**
 
-Last updated: December 27, 2026. Applies to version 0.2.0.
+Last updated: December 27, 2026. Applies to version 0.3.0.
 
 This document explains what the **PairCoding** extension does with your
 data. It was written with Brazil's General Data Protection Law (LGPD, Law
@@ -19,7 +19,7 @@ data. It was written with Brazil's General Data Protection Law (LGPD, Law
 | Data | Purpose | Sent to Discord? |
 | --- | --- | --- |
 | State (editing, running tests…) | Build the status | Yes |
-| Session start time | Show elapsed time | Yes |
+| Time you started using it | Show elapsed time | Yes |
 | Time of last activity | Tell whether the session is still active | No |
 | Claude Code session identifier | Tell sessions apart | No |
 | File name, without its path | Show in the status | Only if you turn it on |
@@ -38,6 +38,8 @@ this in `src/hook.js`.
 - **Session records:** in `~/.claude-discord-status/`. They are deleted when the
   session ends. If a session stops unexpectedly, its record may remain until you
   delete the data.
+- **Usage time:** in `~/.claude-discord-status/usage.json`, with only the start time
+  and the last activity. It stays there until you delete the data.
 - **Hooks:** in `~/.claude/settings.json`. Before changing that file, the
   extension saves a copy next to it, `settings.json.claude-status.bak`, with the
   same contents. The copy is deleted on removal.
@@ -59,6 +61,8 @@ The status starts only after you confirm the connection to Claude Code. After
 that, you can:
 
 - **stop publishing:** turn off **Discord status** in the menu;
+- **disappear when idle:** turn off **Show when idle** in the menu. Otherwise, the
+  status shows that VS Code is open even when Claude is not working;
 - **hide names:** keep the file and project settings off;
 - **hide a project:** add its folder to `claudeStatus.hiddenProjects`;
 - **see the data:** open the files in `~/.claude-discord-status/`;

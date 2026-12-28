@@ -58,6 +58,26 @@ function projectName(cwd) {
   return path.basename(cwd.split(`${path.sep}.claude${path.sep}worktrees${path.sep}`)[0]);
 }
 
+// Grava em um arquivo temporário e troca: quem lê nunca vê um arquivo pela metade.
+function writeJson(file, data) {
+  const tmp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(data), { mode: 0o600 });
+  fs.renameSync(tmp, file);
+}
+
+// O tempo de uso é um só para todas as conversas e projetos. Só recomeça depois
+// de uma pausa longa.
+const USAGE_BREAK = 60 * 60 * 1000;
+
+function usageStart(sessionStart, now) {
+  const file = path.join(DIR, 'usage.json');
+  let usage = { startedAt: sessionStart || now, updatedAt: now };
+  try { usage = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
+  const startedAt = now - usage.updatedAt < USAGE_BREAK ? usage.startedAt : now;
+  writeJson(file, { startedAt, updatedAt: now });
+  return startedAt;
+}
+
 function handle(input, now = Date.now()) {
   const id = String(input.session_id || '').replace(/[^\w-]/g, '');
   if (!id) return;
@@ -74,15 +94,13 @@ function handle(input, now = Date.now()) {
     (input.tool_input?.file_path || input.tool_input?.notebook_path);
 
   fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify({
+  writeJson(file, {
     state,
     file: target ? path.basename(target) : null,
     project: projectName(input.cwd),
-    startedAt: previous.startedAt || now,
+    startedAt: usageStart(previous.startedAt, now),
     updatedAt: now,
-  }), { mode: 0o600 });
-  fs.renameSync(tmp, file);
+  });
 }
 
 module.exports = { handle, stateFor, projectName };

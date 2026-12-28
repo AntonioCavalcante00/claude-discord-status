@@ -8,5 +8,6 @@
   "showProjectName": "Show the project folder name (visible to anyone who can see your profile).",
   "hiddenProjects": "Project folders that never appear on Discord.",
   "imageBaseUrl": "Public address of the folder with the GIFs (https). Discord fetches the image from it. Leave empty to use no image.",
-  "language": "Language of the menu, messages and Discord status. \"auto\" follows the VS Code language."
+  "language": "Language of the menu, messages and Discord status. \"auto\" follows the VS Code language.",
+  "showIdle": "Keep showing the mascot, asleep, while Claude Code is idle."
 }

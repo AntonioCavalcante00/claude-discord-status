@@ -118,6 +118,27 @@ const SCENES = {
     rect(25, 3 - up, 5, 4, BODY); rect(25, 2 - up, 1, 1, BODY); rect(27, 2 - up, 1, 1, BODY); rect(29, 2 - up, 1, 1, BODY);
     rect(15, 23, 2, 4, up ? WHITE : LIGHT); rect(15, 28, 2, 2, up ? WHITE : LIGHT);
   }) },
+  sleeping: { delay: 60, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
+    const breath = f === 1 || f === 2 ? 1 : 0;
+    const z = (x, y, n, c) => { // letra Z de n x n
+      rect(x, y, n, 1, c); rect(x, y + n - 1, n, 1, c);
+      for (let k = 1; k < n - 1; k++) rect(x + n - 1 - k, y + k, 1, 1, c);
+    };
+    // Lua na janela.
+    rect(3, 2, 3, 1, LIGHT); rect(2, 3, 2, 3, LIGHT); rect(3, 6, 3, 1, LIGHT);
+    // Cama, colchão e travesseiro.
+    rect(1, 13, 2, 17, GREY); rect(29, 20, 2, 10, GREY); rect(3, 25, 26, 3, GREY); rect(3, 23, 26, 2, LIGHT);
+    rect(3, 14, 5, 9, WHITE);
+    // Mascote deitado, com a antena para o travesseiro.
+    rect(4, 17, 2, 2, SHADE); rect(3, 16, 1, 4, BODY);
+    rect(6, 14, 1, 8, BODY); rect(7, 13, 11, 10, BODY);
+    rect(11, 15, 1, 2, DARK); rect(11, 19, 1, 2, DARK);
+    // Cobertor que sobe e desce com a respiração.
+    rect(15, 13 - breath, 14, 10 + breath, GREEN); rect(15, 13 - breath, 2, 10 + breath, WHITE);
+    if (f > 0) z(12, 8, 4, LIGHT);
+    if (f > 1) z(17, 4, 4, LIGHT);
+    if (f > 2) z(23, 0, 5, WHITE);
+  }) },
   done: { delay: 25, frames: [0, 1, 2, 3].map((f) => ({ rect }) => {
     const dy = [3, 1, 0, 1][f];
     for (const [k, [x, c]] of [[2, GREEN], [6, WHITE], [27, LIGHT], [30, GREEN], [4, BODY], [28, BODY]].entries()) {

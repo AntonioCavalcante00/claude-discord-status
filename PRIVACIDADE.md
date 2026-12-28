@@ -2,7 +2,7 @@
 
 **Português** | [English](https://github.com/AntonioCavalcante00/claude-discord-status/blob/main/PRIVACY.md)
 
-Última atualização: 27 de dezembro de 2026. Vale para a versão 0.2.0.
+Última atualização: 27 de dezembro de 2026. Vale para a versão 0.3.0.
 
 Este documento explica o que a extensão **PairCoding** faz com seus
 dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
@@ -19,7 +19,7 @@ dados, tendo como referência a Lei Geral de Proteção de Dados (Lei nº
 | Dado | Para quê | Vai para o Discord? |
 | --- | --- | --- |
 | Estado (editando, rodando testes…) | Montar o status | Sim |
-| Horário de início da sessão | Mostrar o tempo decorrido | Sim |
+| Horário de início do uso | Mostrar o tempo decorrido | Sim |
 | Horário da última atividade | Saber se a sessão ainda está ativa | Não |
 | Identificador da sessão do Claude Code | Separar uma sessão da outra | Não |
 | Nome do arquivo, sem o caminho | Mostrar no status | Só se você ativar |
@@ -38,6 +38,8 @@ nunca o comando. Você pode conferir em `src/hook.js`.
 - **Registros de sessão:** em `~/.claude-discord-status/`. São apagados quando a
   sessão termina. Se ela for interrompida de forma inesperada, o registro pode
   permanecer até você apagar os dados.
+- **Tempo de uso:** em `~/.claude-discord-status/usage.json`, só com o horário de
+  início e o da última atividade. Fica lá até você apagar os dados.
 - **Hooks:** em `~/.claude/settings.json`. Antes de alterar esse arquivo, a
   extensão cria ao lado a cópia `settings.json.claude-status.bak`, com o mesmo
   conteúdo. A cópia é apagada na remoção.
@@ -59,6 +61,8 @@ A extensão não vende dados, não exibe anúncios e não usa telemetria.
 O status só começa depois que você confirma a conexão com o Claude Code. Depois disso, você pode:
 
 - **parar de publicar:** desligue **Status no Discord** no menu;
+- **sumir quando ocioso:** desligue **Mostrar quando ocioso** no menu. Se ficar
+  ligado, o status mostra que o VS Code está aberto mesmo sem o Claude trabalhar;
 - **esconder nomes:** deixe desligadas as opções de arquivo e projeto;
 - **ocultar um projeto:** adicione a pasta em `claudeStatus.hiddenProjects`;
 - **ver os dados:** abra os arquivos em `~/.claude-discord-status/`;

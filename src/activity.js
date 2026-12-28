@@ -12,6 +12,7 @@ const WAITING_TTL = 5 * 60 * 1000;
 const IMAGES = {
   writing: 'typing', reading: 'reading', terminal: 'terminal', thinking: 'thinking', waiting: 'waiting',
   web: 'web', testing: 'testing', git: 'git', team: 'team', permission: 'permission', done: 'done',
+  sleeping: 'sleeping',
 };
 const IDLE = ['waiting', 'permission', 'done'];
 

@@ -20,6 +20,7 @@ function activate(context) {
   let lastSent = 'null';
   let lastSentAt = 0;
   let lastAttempt = 0;
+  let idleSince = 0;
 
   const bar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left);
   bar.command = 'claudeStatus.menu';
@@ -64,8 +65,14 @@ function activate(context) {
     if (!client) await connect();
     if (!client?.ready) return say(t().searching);
 
+    // Sem sessão ativa, o mascote dorme (se a opção estiver ligada).
+    const working = pickSession(readSessions(SESSIONS_DIR));
+    if (working) idleSince = 0;
+    else idleSince = idleSince || Date.now();
+    const sleeping = options.get('showIdle') ? { state: 'sleeping', startedAt: idleSince } : null;
+
     const activity = isLeader()
-      ? buildActivity(pickSession(readSessions(SESSIONS_DIR)), {
+      ? buildActivity(working || sleeping, {
         showFileName: options.get('showFileName'),
         showProjectName: options.get('showProjectName'),
         hiddenProjects: options.get('hiddenProjects'),
@@ -73,7 +80,7 @@ function activate(context) {
         language: language(),
       })
       : null;
-    say(activity ? t().active : t().idle);
+    say(activity && working ? t().active : t().idle);
 
     const json = JSON.stringify(activity);
     if (json !== lastSent && Date.now() - lastSentAt >= MIN_SEND_GAP && client.setActivity(activity)) {
@@ -126,6 +133,7 @@ function activate(context) {
       { label: `${text.menuStatus}: ${onOff('enabled')}`, run: () => set('enabled', !config().get('enabled')) },
       { label: `${text.menuFile}: ${onOff('showFileName')}`, run: () => set('showFileName', !config().get('showFileName')) },
       { label: `${text.menuProject}: ${onOff('showProjectName')}`, run: () => set('showProjectName', !config().get('showProjectName')) },
+      { label: `${text.menuIdle}: ${onOff('showIdle')}`, run: () => set('showIdle', !config().get('showIdle')) },
       { label: `${text.menuLanguage}: ${text.name}`, run: chooseLanguage },
     ];
     (await vscode.window.showQuickPick(items, { title: 'PairCoding' }))?.run();

@@ -1,5 +1,16 @@
 # Changelog / Versões
 
+## 0.3.0
+
+- The mascot now sleeps in bed while Claude Code is idle, instead of disappearing.
+  To go back to disappearing, turn off **Show when idle** in the menu.
+- The timer no longer resets when you switch conversations or projects. It restarts
+  only after a one-hour break.
+
+**Português:** quando o Claude Code está ocioso, o mascote agora dorme na cama em vez
+de sumir. Para voltar a sumir, desligue **Mostrar quando ocioso** no menu. O tempo também não zera mais ao trocar de
+conversa ou projeto: só recomeça depois de uma pausa de uma hora.
+
 ## 0.2.0
 
 - Six new statuses, each with its own animation: searching the web, running tests,
